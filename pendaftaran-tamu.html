@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Tamu/Logistik - PTSP Griya Maxima Permai</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #8B0000, #DC143C, #FF6B6B, #FFB6C1, #FFF5EE);
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .header h1 {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 0.85em;
+            opacity: 0.9;
+            color: #FFD700;
+        }
+
+        /* Form Container */
+        .form-container {
+            padding: 20px;
+        }
+
+        .form-section {
+            background: #FFF5EE;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid #DC143C;
+        }
+
+        .form-section h2 {
+            color: #8B0000;
+            font-size: 1.1em;
+            margin-bottom: 15حد;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-section h2 i {
+            font-size: 1.2em;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group label .required {
+            color: #DC143C;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #DC143C;
+            outline: none;
+            box-shadow: 0 0 5px rgba(220,20,60,0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Radio and Checkbox */
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .radio-item,
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-item:hover,
+        .checkbox-item:hover {
+            border-color: #DC143C;
+            background: #FFF5EE;
+        }
+
+        .radio-item input[type="radio"],
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .radio-item input[type="radio"]:checked + label,
+        .checkbox-item input[type="checkbox"]:checked + label {
+            color: #8B0000;
+            font-weight: bold;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #FFE4E1, #FFF5EE);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #FFD700;
+        }
+
+        .info-box h3 {
+            color: #8B0000;
+            font-size: 1em;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-box p {
+            color: #666;
+            font-size: 0.85em;
+            line-height: 1.5;
+        }
+
+        .info-box ul {
+            margin-top: 10px;
+            margin-left: 20px;
+        }
+
+        .info-box ul li {
+            color: #666;
+            font-size: 0.85em;
+            margin-bottom: 5px;
+        }
+
+        /* Submit Button */
+        .submit-section {
+            padding: 20px;
+            background: white;
+            position: sticky;
+            bottom: 80px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(139,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139,0,0,0.4);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.95);
+        }
+
+        .submit-btn i {
+            font-size: 1.2em;
+        }
+
+        /* Toggle Section */
+        .toggle-section {
+            background: white;
+            border: 2px solid #DC143C;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .toggle-header {
+            background: linear-gradient(135deg, #DC143C, #8B0000);
+            color: white;
+            padding: 12px 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .toggle-header:hover {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+        }
+
+        .toggle-content {
+            padding: 15px;
+            display: none;
+        }
+
+        .toggle-content.active {
+            display: block;
+        }
+
+        .toggle-arrow {
+            transition: transform 0.3s;
+        }
+
+        .toggle-arrow.active {
+            transform: rotate(180deg);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 400px;
+            width: 100%;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            padding: 15px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            padding: 12px 8px;
+            border-radius: 15px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            transform: translateY(-3px);
+            color: #8B0000;
+        }
+
+        .nav-btn i {
+            display: block;
+            font-size: 1.2em;
+            margin-bottom: 3px;
+        }
+
+        .nav-btn span {
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px;
+            text-align: center;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .app-container {
+                max-width: 100%;
+            }
+            
+            .header {
+                padding: 15px;
+            }
+            
+            .form-container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1>Pendaftaran Tamu/Logistik</h1>
+            <p>Formulir pencatatan tamu dan barang masuk</p>
+        </div>
+
+        <!-- Success Message -->
+        <div class="success-message" id="successMessage">
+            <i class="fas fa-check-circle"></i>
+            <h3>Pendaftaran Berhasil!</h3>
+            <p>Data tamu/logistik telah tersimpan</p>
+        </div>
+
+        <!-- Info Box -->
+        <div class="form-container">
+            <div class="info-box">
+                <h3><i class="fas fa-info-circle"></i> Informasi Penting</h3>
+                <p>Semua tamu dan pengiriman barang wajib didaftarkan untuk keamanan lingkungan.</p>
+                <ul>
+                    <li>Tamu wajib melapor maksimal 1x24 jam sebelum kedatangan</li>
+                    <li>Pengiriman barang besar wajib dikonfirmasi</li>
+                    <li>Data akan diverifikasi oleh keamanan</li>
+                </ul>
+            </div>
+
+            <!-- Form -->
+            <form id="registrationForm">
+                <!-- Jenis Pendaftaran -->
+                <div class="form-section">
+                    <h2><i class="fas fa-clipboard-check"></i> Jenis Pendaftaran</h2>
+                    
+                    <div class="form-group">
+                        <label>Pilih Jenis <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="tamu" name="jenis" value="tamu" checked onclick="toggleLogistik(false)">
+                                <label for="tamu">Tamu</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="logistik" name="jenis" value="logistik" onclick="toggleLogistik(true)">
+                                <label for="logistik">Logistik/Barang</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="keduanya" name="jenis" value="keduanya" onclick="toggleLogistik(true)">
+                                <label for="keduanya">Keduanya</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Pendaftar -->
+                <div class="form-section">
+                    <h2><i class="fas fa-user"></i> Data Pendaftar</h2>
+                    
+                    <div class="form-group">
+                        <label>Nama Warga Pendaftar <span class="required">*</span></label>
+                        <input type="text" name="nama_pendaftar" required placeholder="Masukkan nama lengkap Anda">
+                    </div>
+
+                    <div class="form-group">
+                        <label>No. Rumah <span class="required">*</span></label>
+                        <input type="text" name="no_rumah_pendaftar" required placeholder="Contoh: B-12">
+                    </div>
+
+                    <div class="form-group">
+                        <label>No. HP/WA <span class="required">*</span></label>
+                        <input type="tel" name="hp_pendaftar" required placeholder="08xx-xxxx-xxxx">
+                    </div>
+                </div>
+
+                <!-- Data Tamu -->
+                <div class="form-section" id="dataTamuSection">
+                    <h2><i class="fas fa-address-book"></i> Data Tamu</h2>
+                    
+                    <div class="form-group">
+                        <label>Nama Tamu <span class="required">*</span></label>
+                        <input type="text" name="nama_tamu" placeholder="Masukkan nama lengkap tamu">
+                    </div>
+
+                    <div class="form-group">
+                        <label>No. KTP/Identitas <span class="required">*</span></label>
+                        <input type="text" name="ktp_tamu" placeholder="Nomor KTP atau identitas lainnya">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Asal/Alamat <span class="required">*</span></label>
+                        <input type="text" name="asal_tamu" placeholder="Alamat asal tamu">
+                    </div>
+
+                    <div class="form-group">
+                        <label>No. HP Tamu</label>
+                        <input type="tel" name="hp_tamu" placeholder="08xx-xxxx-xxxx">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Jumlah Orang <span class="required">*</span></label>
+                        <input type="number" name="jumlah_tamu" min="1" value="1">
+                    </div>
+                </div>
+
+                <!-- Data Logistik (Hidden by default) -->
+                <div class="toggle-section" id="dataLogistikSection" style="display: none;">
+                    <div class="toggle-header" onclick="toggleSection('logistikContent', 'logistikArrow')">
+                        <h3><i class="fas fa-box"></i> Data Logistik/Barang</h3>
+                        <i class="fas fa-chevron-down toggle-arrow" id="logistikArrow"></i>
+                    </div>
+                    <div class="toggle-content" id="logistikContent">
+                        <div class="form-group">
+                            <label>Jenis Barang <span class="required">*</span></label>
+                            <select name="jenis_barang">
+                                <option value="">-- Pilih Jenis --</option>
+                                <option value="paket">Paket/Dokumen</option>
+                                <option value="elektronik">Elektronik</option>
+                                <option value="furniture">Furniture</option>
+                                <option value="material">Material Bangunan</option>
+                                <option value="makanan">Makanan/Katering</option>
+                                <option value="lainnya">Lainnya</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Pengirim/Ekspedisi <span class="required">*</span></label>
+                            <input type="text" name="pengirim" placeholder="Nama pengirim atau jasa ekspedisi">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Jumlah/Volume</label>
+                            <input type="text" name="volume_barang" placeholder="Contoh: 3 box, 1 kontainer">
+                        </div>
+
+                        <div class="form-group">
+                            <label>No. Resi/Surat Jalan</label>
+                            <input type="text" name="no_resi" placeholder="Nomor resi atau surat jalan">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detail Kunjungan -->
+                <div class="form-section">
+                    <h2><i class="fas fa-calendar-alt"></i> Detail Kunjungan</h2>
+                    
+                    <div class="form-group">
+                        <label>Tanggal Kedatangan <span class="required">*</span></label>
+                        <input type="date" name="tanggal_datang" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estimasi Waktu <span class="required">*</span></label>
+                        <input type="time" name="waktu_datang" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Durasi Kunjungan</label>
+                        <select name="durasi">
+                            <option value="kurang_1jam">Kurang dari 1 jam</option>
+                            <option value="1_3jam">1-3 jam</option>
+                            <option value="3_6jam">3-6 jam</option>
+                            <option value="1hari">1 hari</option>
+                            <option value="2_3hari">2-3 hari</option>
+                            <option value="lebih_3hari">Lebih dari 3 hari</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Rumah Tujuan <span class="required">*</span></label>
+                        <input type="text" name="rumah_tujuan" required placeholder="Contoh: C-15">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Keperluan <span class="required">*</span></label>
+                        <textarea name="keperluan" required placeholder="Jelaskan keperluan kunjungan..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kendaraan</label>
+                        <select name="kendaraan">
+                            <option value="tidak_ada">Tidak ada</option>
+                            <option value="motor">Motor</option>
+                            <option value="mobil">Mobil</option>
+                            <option value="pickup">Pickup/Van</option>
+                            <option value="truk">Truk</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>No. Polisi Kendaraan</label>
+                        <input type="text" name="nopol" placeholder="BA 1234 CD">
+                    </div>
+                </div>
+
+                <!-- Catatan Tambahan -->
+                <div class="form-section">
+                    <h2><i class="fas fa-sticky-note"></i> Catatan Tambahan</h2>
+                    
+                    <div class="form-group">
+                        <textarea name="catatan" rows="3" placeholder="Informasi tambahan (opsional)..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="setuju" name="setuju" required>
+                            <label for="setuju">Saya bertanggung jawab atas tamu/barang yang saya daftarkan</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="submit-section">
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        Kirim Pendaftaran
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-container">
+            <button class="nav-btn" onclick="window.location.href='index.html'">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </button>
+            <a href="https://wa.me/628226890039" class="nav-btn">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <button class="nav-btn" onclick="showSekretariat()">
+                <i class="fas fa-building"></i>
+                <span>Sekretariat</span>
+            </button>
+            <a href="lapor.html" class="nav-btn">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Lapor</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Logistik Section
+        function toggleLogistik(show) {
+            const logistikSection = document.getElementById('dataLogistikSection');
+            if (show) {
+                logistikSection.style.display = 'block';
+            } else {
+                logistikSection.style.display = 'none';
+            }
+        }
+
+        // Toggle Section Content
+        function toggleSection(contentId, arrowId) {
+            const content = document.getElementById(contentId);
+            const arrow = document.getElementById(arrowId);
+            
+            content.classList.toggle('active');
+            arrow.classList.toggle('active');
+        }
+
+        // Show Sekretariat Info
+        function showSekretariat() {
+            const message = `Kantor Sekretariat:\nKomplek Griya Maxima Permai\nJorong Ganting, Nagari Sijunjung\nKecamatan Sijunjung\nKabupaten Sijunjung\n\nJam Operasional:\nBuka Setiap Hari\n08.00 - 21.00 WIB\n\n*Untuk keperluan mendadak silakan konfirmasi terlebih dahulu\n\nHotline WhatsApp: 0822-6890-039`;
+            alert(message);
+        }
+
+        // Form Submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate checkbox
+            const checkbox = document.getElementById('setuju');
+            if (!checkbox.checked) {
+                alert('Harap centang persetujuan terlebih dahulu');
+                return;
+            }
+            
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Reset form after 3 seconds
+            setTimeout(() => {
+                this.reset();
+                successMsg.style.display = 'none';
+                
+                // Optional: Send to WhatsApp
+                const message = "Halo Admin, saya telah mengisi formulir Pendaftaran Tamu/Logistik di website PTSP Griya Maxima Permai. Mohon untuk diproses. Terima kasih.";
+                if (confirm('Pendaftaran berhasil! Apakah Anda ingin mengirim notifikasi ke Admin via WhatsApp?')) {
+                    window.open(`https://wa.me/628226890039?text=${encodeURIComponent(message)}`, '_blank');
+                }
+            }, 3000);
+        });
+
+        // Auto-set minimum date to today
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.querySelector('input[name="tanggal_datang"]');
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('min', today);
+            dateInput.value = today;
+        });
+    </script>
+</body>
+</html>

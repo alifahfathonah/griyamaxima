@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembaruan Data Warga - PTSP Griya Maxima Permai</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #8B0000, #DC143C, #FF6B6B, #FFB6C1, #FFF5EE);
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .app-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-button {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .back-button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            border: 3px solid #FFD700;
+            overflow: hidden;
+            background: white;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header h1 {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            padding: 25px 20px;
+            border-bottom: 3px solid #DC143C;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid #DC143C;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(220,20,60,0.1);
+        }
+
+        .search-button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-button:hover {
+            background: linear-gradient(135deg, #DC143C, #FF6B6B);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .search-status {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 0.9em;
+            display: none;
+        }
+
+        .search-status.success {
+            background: #e8f5e9;
+            color: #2E7D32;
+            border: 1px solid #4CAF50;
+            display: block;
+        }
+
+        .search-status.error {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #f44336;
+            display: block;
+        }
+
+        .search-status.loading {
+            background: #fff3e0;
+            color: #e65100;
+            border: 1px solid #ff9800;
+            display: block;
+        }
+
+        /* Demo Info Box - Removed for production */
+        .demo-info {
+            display: none;
+        }
+
+        /* Form Container */
+        .form-container {
+            padding: 25px 20px;
+            display: none;
+        }
+
+        .form-container.active {
+            display: block;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #8B0000;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #DC143C;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .required {
+            color: #DC143C;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #DC143C;
+            box-shadow: 0 0 0 3px rgba(220,20,60,0.1);
+        }
+
+        .form-input:disabled,
+        .form-select:disabled {
+            background: #f5f5f5;
+            color: #666;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        /* Input with icon */
+        .input-with-icon {
+            position: relative;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            border-left: 4px solid #DC143C;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .info-box h3 {
+            color: #8B0000;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .info-box ul li {
+            margin-bottom: 5px;
+        }
+
+        /* Read-only badge */
+        .readonly-badge {
+            display: inline-block;
+            background: #ffc107;
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 0.75em;
+            margin-left: 5px;
+        }
+
+        /* Change indicator */
+        .change-indicator {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 0.75em;
+            margin-left: 5px;
+            display: none;
+        }
+
+        .change-indicator.active {
+            display: inline-block;
+        }
+
+        /* Radio buttons */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .radio-item input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .radio-item label {
+            cursor: pointer;
+            font-size: 0.9em;
+            color: #333;
+        }
+
+        /* Digital Signature */
+        .signature-container {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+            margin-bottom: 10px;
+        }
+
+        #signatureCanvas {
+            width: 100%;
+            height: 200px;
+            display: block;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .signature-tools {
+            background: #f5f5f5;
+            padding: 10px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-tool {
+            padding: 8px 15px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-tool:hover {
+            background: linear-gradient(135deg, #FFE4E1, #FFF5EE);
+            border-color: #DC143C;
+            color: #8B0000;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139,0,0,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139,0,0,0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #696969, #808080);
+            color: white;
+            box-shadow: 0 4px 15px rgba(105,105,105,0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(105,105,105,0.4);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 600px;
+            width: 100%;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            padding: 15px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            padding: 12px 8px;
+            border-radius: 15px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+            font-size: 0.85em;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            transform: translateY(-3px);
+            color: #8B0000;
+        }
+
+        .nav-btn i {
+            display: block;
+            font-size: 1.2em;
+            margin-bottom: 3px;
+        }
+
+        .nav-btn span {
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        /* Data preview card */
+        .data-preview {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border: 2px solid #4CAF50;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .data-preview h3 {
+            color: #2E7D32;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .data-preview-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .data-preview-item:last-child {
+            border-bottom: none;
+        }
+
+        .data-preview-label {
+            font-weight: bold;
+            color: #333;
+            font-size: 0.85em;
+        }
+
+        .data-preview-value {
+            color: #666;
+            font-size: 0.85em;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .app-container {
+                max-width: 100%;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .back-button {
+                padding: 8px 12px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                Kembali
+            </a>
+            <div class="logo">
+                <img src="maxima.png" alt="Logo Griya Maxima Permai">
+            </div>
+            <h1>Pembaruan Data Warga</h1>
+            <p>Update Informasi Data Warga Terdaftar</p>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <h2 style="color: #8B0000; margin-bottom: 15px; font-size: 1.1em;">
+                <i class="fas fa-search"></i> Cari Data Warga
+            </h2>
+            <div class="search-box">
+                <input type="text" 
+                       id="searchNIK" 
+                       class="search-input" 
+                       placeholder="Masukkan NIK (16 digit)" 
+                       maxlength="16" 
+                       pattern="[0-9]{16}">
+                <button class="search-button" onclick="searchWarga()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <div id="searchStatus" class="search-status"></div>
+        </div>
+
+        <!-- Form Container (Hidden by default) -->
+        <div class="form-container" id="formContainer">
+            <!-- Success Message -->
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i> Data berhasil diperbarui!
+            </div>
+
+            <!-- Data Preview Card -->
+            <div class="data-preview" id="dataPreview" style="display: none;">
+                <h3><i class="fas fa-user-check"></i> Data Warga Ditemukan</h3>
+                <div class="data-preview-item">
+                    <span class="data-preview-label">NIK:</span>
+                    <span class="data-preview-value" id="previewNIK">-</span>
+                </div>
+                <div class="data-preview-item">
+                    <span class="data-preview-label">Nama:</span>
+                    <span class="data-preview-value" id="previewNama">-</span>
+                </div>
+                <div class="data-preview-item">
+                    <span class="data-preview-label">Terdaftar Sejak:</span>
+                    <span class="data-preview-value" id="previewTanggal">-</span>
+                </div>
+            </div>
+
+            <!-- Info Box -->
+            <div class="info-box">
+                <h3><i class="fas fa-info-circle"></i> Informasi Pembaruan</h3>
+                <ul>
+                    <li>Data dengan tanda <span class="readonly-badge">Tidak Dapat Diubah</span> bersifat permanen</li>
+                    <li>Perubahan data akan langsung tersimpan ke database SQLite</li>
+                    <li>Pastikan data yang diperbarui adalah benar dan valid</li>
+                    <li>Riwayat perubahan akan tercatat di sistem</li>
+                </ul>
+            </div>
+
+            <form id="updateForm">
+                <!-- Data Pribadi Section -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-user"></i>
+                        Data Pribadi
+                    </h2>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            NIK (Nomor Induk Kependudukan) 
+                            <span class="readonly-badge">Tidak Dapat Diubah</span>
+                        </label>
+                        <input type="text" id="nik" class="form-input" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Nama Lengkap 
+                            <span class="readonly-badge">Tidak Dapat Diubah</span>
+                        </label>
+                        <input type="text" id="nama" class="form-input" disabled>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                Tempat Lahir 
+                                <span class="readonly-badge">Tidak Dapat Diubah</span>
+                            </label>
+                            <input type="text" id="tempatLahir" class="form-input" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                Tanggal Lahir 
+                                <span class="readonly-badge">Tidak Dapat Diubah</span>
+                            </label>
+                            <input type="date" id="tanggalLahir" class="form-input" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                Jenis Kelamin <span class="required">*</span>
+                                <span class="change-indicator" id="changeGender">Diubah</span>
+                            </label>
+                            <select id="jenisKelamin" class="form-select" required onchange="markAsChanged(this, 'changeGender')">
+                                <option value="">Pilih...</option>
+                                <option value="L">Laki-laki</option>
+                                <option value="P">Perempuan</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                Status Perkawinan <span class="required">*</span>
+                                <span class="change-indicator" id="changeStatus">Diubah</span>
+                            </label>
+                            <select id="statusPerkawinan" class="form-select" required onchange="markAsChanged(this, 'changeStatus')">
+                                <option value="">Pilih...</option>
+                                <option value="belum">Belum Menikah</option>
+                                <option value="menikah">Menikah</option>
+                                <option value="cerai">Cerai</option>
+                                <option value="duda">Duda</option>
+                                <option value="janda">Janda</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Pekerjaan <span class="required">*</span>
+                            <span class="change-indicator" id="changePekerjaan">Diubah</span>
+                        </label>
+                        <input type="text" id="pekerjaan" class="form-input" 
+                               placeholder="Contoh: PNS, Wiraswasta, Karyawan Swasta" 
+                               required onchange="markAsChanged(this, 'changePekerjaan')">
+                    </div>
+                </div>
+
+                <!-- Kontak Section -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-phone-alt"></i>
+                        Informasi Kontak
+                    </h2>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Nomor WhatsApp <span class="required">*</span>
+                            <span class="change-indicator" id="changeWhatsapp">Diubah</span>
+                        </label>
+                        <input type="tel" id="whatsapp" class="form-input" 
+                               placeholder="Contoh: 08123456789" 
+                               required onchange="markAsChanged(this, 'changeWhatsapp')">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Email
+                            <span class="change-indicator" id="changeEmail">Diubah</span>
+                        </label>
+                        <input type="email" id="email" class="form-input" 
+                               placeholder="alamat@email.com" 
+                               onchange="markAsChanged(this, 'changeEmail')">
+                    </div>
+                </div>
+
+                <!-- Alamat Section -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-home"></i>
+                        Alamat Rumah di Perumahan
+                    </h2>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                Blok <span class="required">*</span>
+                                <span class="change-indicator" id="changeBlok">Diubah</span>
+                            </label>
+                            <input type="text" id="blok" class="form-input" 
+                                   placeholder="Contoh: A" 
+                                   required onchange="markAsChanged(this, 'changeBlok')">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                Nomor Rumah <span class="required">*</span>
+                                <span class="change-indicator" id="changeNomor">Diubah</span>
+                            </label>
+                            <input type="text" id="nomorRumah" class="form-input" 
+                                   placeholder="Contoh: 12" 
+                                   required onchange="markAsChanged(this, 'changeNomor')">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Status Kepemilikan <span class="required">*</span>
+                            <span class="change-indicator" id="changeKepemilikan">Diubah</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="milik" name="status" value="milik" required 
+                                       onchange="markAsChanged(this, 'changeKepemilikan')">
+                                <label for="milik">Milik Sendiri</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="sewa" name="status" value="sewa" required 
+                                       onchange="markAsChanged(this, 'changeKepemilikan')">
+                                <label for="sewa">Sewa/Kontrak</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="lainnya" name="status" value="lainnya" required 
+                                       onchange="markAsChanged(this, 'changeKepemilikan')">
+                                <label for="lainnya">Lainnya</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Jumlah Anggota Keluarga <span class="required">*</span>
+                            <span class="change-indicator" id="changeJumlah">Diubah</span>
+                        </label>
+                        <input type="number" id="jumlahKeluarga" class="form-input" 
+                               min="1" placeholder="Termasuk kepala keluarga" 
+                               required onchange="markAsChanged(this, 'changeJumlah')">
+                    </div>
+                </div>
+
+                <!-- Upload Dokumen Section -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-file-upload"></i>
+                        Update Link Dokumen (Opsional)
+                    </h2>
+
+                    <div class="info-box" style="margin-bottom: 20px;">
+                        <h3><i class="fas fa-cloud"></i> Update Dokumen</h3>
+                        <p style="color: #666; font-size: 0.9em;">
+                            Kosongkan jika tidak ingin mengubah dokumen yang sudah ada
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Link Google Drive - Foto KTP (Update)
+                            <span class="change-indicator" id="changeKTP">Diubah</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-link" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #8B0000;"></i>
+                            <input type="url" id="linkKTP" class="form-input" style="padding-left: 40px;" 
+                                   placeholder="Kosongkan jika tidak ingin mengubah" 
+                                   pattern="https://drive\.google\.com/.*" 
+                                   onchange="markAsChanged(this, 'changeKTP')">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Link Google Drive - Foto Kartu Keluarga (Update)
+                            <span class="change-indicator" id="changeKK">Diubah</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-link" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #8B0000;"></i>
+                            <input type="url" id="linkKK" class="form-input" style="padding-left: 40px;" 
+                                   placeholder="Kosongkan jika tidak ingin mengubah" 
+                                   pattern="https://drive\.google\.com/.*" 
+                                   onchange="markAsChanged(this, 'changeKK')">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Link Google Drive - Dokumen Kepemilikan/Sewa (Update)
+                            <span class="change-indicator" id="changeDokumen">Diubah</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-link" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #8B0000;"></i>
+                            <input type="url" id="linkDokumen" class="form-input" style="padding-left: 40px;" 
+                                   placeholder="Kosongkan jika tidak ingin mengubah" 
+                                   pattern="https://drive\.google\.com/.*" 
+                                   onchange="markAsChanged(this, 'changeDokumen')">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Link Google Drive - Pas Foto (Update)
+                            <span class="change-indicator" id="changeFoto">Diubah</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-link" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #8B0000;"></i>
+                            <input type="url" id="linkFoto" class="form-input" style="padding-left: 40px;" 
+                                   placeholder="Kosongkan jika tidak ingin mengubah" 
+                                   pattern="https://drive\.google\.com/.*" 
+                                   onchange="markAsChanged(this, 'changeFoto')">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Digital Signature Section -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-signature"></i>
+                        Konfirmasi Perubahan
+                    </h2>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Tanda Tangan Digital <span class="required">*</span>
+                        </label>
+                        <div class="signature-container">
+                            <canvas id="signatureCanvas"></canvas>
+                            <div class="signature-tools">
+                                <button type="button" class="btn-tool" onclick="clearSignature()">
+                                    <i class="fas fa-eraser"></i> Hapus
+                                </button>
+                                <button type="button" class="btn-tool" onclick="undoSignature()">
+                                    <i class="fas fa-undo"></i> Undo
+                                </button>
+                            </div>
+                        </div>
+                        <div class="file-info">
+                            <i class="fas fa-info-circle"></i> Tanda tangan sebagai konfirmasi perubahan data
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                Alasan Perubahan <span class="required">*</span>
+                            </label>
+                            <textarea id="alasanPerubahan" class="form-textarea" 
+                                      placeholder="Jelaskan alasan pembaruan data..." 
+                                      required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                Tanggal Pembaruan <span class="required">*</span>
+                            </label>
+                            <input type="date" class="form-input" id="updateDate" required disabled>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database Integration Notice -->
+                <div class="info-box" style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-left-color: #4CAF50;">
+                    <h3><i class="fas fa-database"></i> Sistem Database</h3>
+                    <p style="color: #2E7D32; font-size: 0.9em;">
+                        Perubahan data akan otomatis tersimpan ke database SQLite.
+                        Riwayat perubahan akan tercatat dengan timestamp untuk audit trail.
+                    </p>
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                        <i class="fas fa-times"></i>
+                        Batal
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <i class="fas fa-save"></i>
+                        Simpan Perubahan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-btn">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="https://wa.me/628226890039" class="nav-btn">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <button class="nav-btn" onclick="showSekretariat()">
+                <i class="fas fa-building"></i>
+                <span>Sekretariat</span>
+            </button>
+            <a href="lapor.html" class="nav-btn">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Lapor</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const API_BASE_URL = 'update_warga_api.php';
+        
+        // Store original data for comparison
+        let originalData = {};
+
+        // Function to show Sekretariat info
+        function showSekretariat() {
+            const message = `Kantor Sekretariat:\nKomplek Griya Maxima Permai\nJorong Ganting, Nagari Sijunjung\nKecamatan Sijunjung\nKabupaten Sijunjung\n\nJam Operasional:\nBuka Setiap Hari\n08.00 - 21.00 WIB\n\n*Untuk keperluan mendadak silakan konfirmasi terlebih dahulu\n\nHotline WhatsApp: 0822-6890-039`;
+            alert(message);
+        }
+
+        // Set today's date
+        document.getElementById('updateDate').valueAsDate = new Date();
+
+        // Search function with real API call
+        async function searchWarga() {
+            const nikInput = document.getElementById('searchNIK').value;
+            const statusDiv = document.getElementById('searchStatus');
+            const formContainer = document.getElementById('formContainer');
+            
+            console.log('Searching for NIK:', nikInput);
+            
+            // Validate NIK
+            if (nikInput.length !== 16) {
+                statusDiv.className = 'search-status error';
+                statusDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> NIK harus 16 digit';
+                formContainer.classList.remove('active');
+                return;
+            }
+
+            // Show loading
+            statusDiv.className = 'search-status loading';
+            statusDiv.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mencari data di database...';
+
+            try {
+                // Call real API
+                const response = await fetch(`${API_BASE_URL}?action=search&nik=${encodeURIComponent(nikInput)}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const result = await response.json();
+                console.log('API Response:', result);
+                
+                if (result.success) {
+                    // Data found
+                    statusDiv.className = 'search-status success';
+                    statusDiv.innerHTML = '<i class="fas fa-check-circle"></i> Data warga ditemukan! Silakan perbarui data di bawah.';
+                    
+                    // Show form
+                    formContainer.classList.add('active');
+                    
+                    // Populate form with existing data
+                    populateForm(result.data);
+                    
+                    // Show data preview
+                    showDataPreview(result.data);
+                    
+                    // Store original data for comparison
+                    originalData = {...result.data};
+                    
+                    // Scroll to form
+                    setTimeout(() => {
+                        document.getElementById('dataPreview').scrollIntoView({ behavior: 'smooth' });
+                    }, 300);
+                } else {
+                    // Data not found
+                    statusDiv.className = 'search-status error';
+                    statusDiv.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${result.message}`;
+                    formContainer.classList.remove('active');
+                }
+            } catch (error) {
+                console.error('Error searching data:', error);
+                statusDiv.className = 'search-status error';
+                statusDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Terjadi kesalahan saat mengakses database. Silakan coba lagi.';
+                formContainer.classList.remove('active');
+            }
+        }
+
+        // Populate form with existing data
+        function populateForm(data) {
+            console.log('Populating form with data:', data);
+            
+            // Read-only fields
+            document.getElementById('nik').value = data.nik || '';
+            document.getElementById('nama').value = data.nama || '';
+            document.getElementById('tempatLahir').value = data.tempatLahir || '';
+            document.getElementById('tanggalLahir').value = data.tanggalLahir || '';
+            
+            // Editable fields
+            document.getElementById('jenisKelamin').value = data.jenisKelamin || '';
+            document.getElementById('statusPerkawinan').value = data.statusPerkawinan || '';
+            document.getElementById('pekerjaan').value = data.pekerjaan || '';
+            document.getElementById('whatsapp').value = data.whatsapp || '';
+            document.getElementById('email').value = data.email || '';
+            document.getElementById('blok').value = data.blok || '';
+            document.getElementById('nomorRumah').value = data.nomorRumah || '';
+            document.getElementById('jumlahKeluarga').value = data.jumlahKeluarga || '';
+            
+            // Document links
+            document.getElementById('linkKTP').value = data.linkKTP || '';
+            document.getElementById('linkKK').value = data.linkKK || '';
+            document.getElementById('linkDokumen').value = data.linkDokumen || '';
+            document.getElementById('linkFoto').value = data.linkFoto || '';
+            
+            // Set radio button
+            if (data.statusKepemilikan) {
+                const radioButton = document.querySelector(`input[name="status"][value="${data.statusKepemilikan}"]`);
+                if (radioButton) {
+                    radioButton.checked = true;
+                }
+            }
+            
+            // Clear all change indicators
+            document.querySelectorAll('.change-indicator').forEach(indicator => {
+                indicator.classList.remove('active');
+            });
+        }
+
+        // Show data preview
+        function showDataPreview(data) {
+            const preview = document.getElementById('dataPreview');
+            preview.style.display = 'block';
+            
+            document.getElementById('previewNIK').textContent = data.nik || '-';
+            document.getElementById('previewNama').textContent = data.nama || '-';
+            
+            const tanggalDaftar = data.tanggalDaftar ? new Date(data.tanggalDaftar).toLocaleDateString('id-ID') : '-';
+            document.getElementById('previewTanggal').textContent = tanggalDaftar;
+        }
+
+        // Mark field as changed
+        function markAsChanged(element, indicatorId) {
+            const indicator = document.getElementById(indicatorId);
+            const fieldName = element.id || element.name;
+            
+            // Compare with original value
+            let originalValue = originalData[fieldName] || originalData[element.name] || '';
+            let currentValue = element.type === 'radio' ? 
+                document.querySelector(`input[name="${element.name}"]:checked`)?.value || '' : 
+                element.value;
+            
+            if (originalValue !== currentValue && currentValue !== '') {
+                indicator.classList.add('active');
+            } else {
+                indicator.classList.remove('active');
+            }
+        }
+
+        // Reset form
+        function resetForm() {
+            if (confirm('Batalkan perubahan dan kembali ke pencarian?')) {
+                document.getElementById('formContainer').classList.remove('active');
+                document.getElementById('searchNIK').value = '';
+                document.getElementById('searchStatus').className = 'search-status';
+                document.getElementById('searchStatus').style.display = 'none';
+                clearSignature();
+            }
+        }
+
+        // Digital Signature Canvas
+        const canvas = document.getElementById('signatureCanvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let paths = [];
+        let currentPath = [];
+
+        // Set canvas size
+        function resizeCanvas() {
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = 200;
+            redrawCanvas();
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Drawing functions
+        function startDrawing(e) {
+            isDrawing = true;
+            currentPath = [];
+            const point = getPoint(e);
+            currentPath.push(point);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const point = getPoint(e);
+            currentPath.push(point);
+            
+            ctx.beginPath();
+            ctx.moveTo(currentPath[currentPath.length - 2]?.x || point.x, 
+                      currentPath[currentPath.length - 2]?.y || point.y);
+            ctx.lineTo(point.x, point.y);
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+        }
+
+        function stopDrawing() {
+            if (isDrawing && currentPath.length > 0) {
+                paths.push([...currentPath]);
+            }
+            isDrawing = false;
+        }
+
+        function getPoint(e) {
+            const rect = canvas.getBoundingClientRect();
+            const x = (e.clientX || e.touches?.[0]?.clientX || 0) - rect.left;
+            const y = (e.clientY || e.touches?.[0]?.clientY || 0) - rect.top;
+            return { x, y };
+        }
+
+        // Mouse events
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseout', stopDrawing);
+
+        // Touch events
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            startDrawing(e);
+        });
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            draw(e);
+        });
+        canvas.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            stopDrawing();
+        });
+
+        // Clear signature
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            paths = [];
+            currentPath = [];
+        }
+
+        // Undo last stroke
+        function undoSignature() {
+            paths.pop();
+            redrawCanvas();
+        }
+
+        // Redraw canvas
+        function redrawCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            paths.forEach(path => {
+                ctx.beginPath();
+                path.forEach((point, index) => {
+                    if (index === 0) {
+                        ctx.moveTo(point.x, point.y);
+                    } else {
+                        ctx.lineTo(point.x, point.y);
+                    }
+                });
+                ctx.strokeStyle = '#000';
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+            });
+        }
+
+        // Form submission with real API call
+        document.getElementById('updateForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const originalBtnText = submitBtn.innerHTML;
+            
+            // Check if signature exists
+            if (paths.length === 0) {
+                alert('Mohon bubuhkan tanda tangan digital untuk konfirmasi perubahan');
+                return;
+            }
+            
+            // Check if any changes were made
+            const changedFields = document.querySelectorAll('.change-indicator.active');
+            if (changedFields.length === 0) {
+                alert('Tidak ada perubahan data yang terdeteksi');
+                return;
+            }
+
+            // Check if required fields are filled
+            const requiredFields = this.querySelectorAll('[required]');
+            for (let field of requiredFields) {
+                if (!field.value.trim()) {
+                    alert(`Field ${field.previousElementSibling.textContent} harus diisi`);
+                    field.focus();
+                    return;
+                }
+            }
+            
+            try {
+                // Disable submit button
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+                
+                // Convert signature to base64
+                const signatureData = canvas.toDataURL('image/png');
+                
+                // Collect form data
+                const updateData = {
+                    jenisKelamin: document.getElementById('jenisKelamin').value,
+                    statusPerkawinan: document.getElementById('statusPerkawinan').value,
+                    pekerjaan: document.getElementById('pekerjaan').value,
+                    whatsapp: document.getElementById('whatsapp').value,
+                    email: document.getElementById('email').value,
+                    blok: document.getElementById('blok').value,
+                    nomorRumah: document.getElementById('nomorRumah').value,
+                    statusKepemilikan: document.querySelector('input[name="status"]:checked')?.value || '',
+                    jumlahKeluarga: document.getElementById('jumlahKeluarga').value,
+                    linkKTP: document.getElementById('linkKTP').value,
+                    linkKK: document.getElementById('linkKK').value,
+                    linkDokumen: document.getElementById('linkDokumen').value,
+                    linkFoto: document.getElementById('linkFoto').value
+                };
+
+                // Remove empty fields to avoid updating with empty values
+                Object.keys(updateData).forEach(key => {
+                    if (updateData[key] === '') {
+                        delete updateData[key];
+                    }
+                });
+
+                const requestData = {
+                    nik: document.getElementById('nik').value,
+                    data: updateData,
+                    signature: signatureData,
+                    alasanPerubahan: document.getElementById('alasanPerubahan').value,
+                    changedFields: Array.from(changedFields).map(f => f.id.replace('change', ''))
+                };
+
+                console.log('Sending update request:', requestData);
+
+                // Call API
+                const response = await fetch(`${API_BASE_URL}?action=update`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(requestData)
+                });
+
+                const result = await response.json();
+                console.log('Update result:', result);
+
+                if (result.success) {
+                    // Show success message
+                    const successMsg = document.getElementById('successMessage');
+                    successMsg.style.display = 'block';
+                    successMsg.innerHTML = `
+                        <i class="fas fa-check-circle"></i> 
+                        Data berhasil diperbarui ke database! 
+                        Total ${result.updatedFields || changedFields.length} field yang diperbarui.
+                    `;
+                    
+                    // Scroll to top
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    
+                    // Clear change indicators
+                    document.querySelectorAll('.change-indicator').forEach(indicator => {
+                        indicator.classList.remove('active');
+                    });
+                    
+                    // Update original data
+                    originalData = {...originalData, ...updateData};
+                    
+                    // Redirect after delay
+                    setTimeout(() => {
+                        if (confirm('Data berhasil diperbarui di database. Kembali ke halaman utama?')) {
+                            window.location.href = 'index.html';
+                        }
+                    }, 3000);
+                } else {
+                    alert(`Gagal memperbarui data: ${result.message}`);
+                }
+                
+            } catch (error) {
+                console.error('Error updating data:', error);
+                alert('Terjadi kesalahan saat menyimpan data. Silakan coba lagi.');
+            } finally {
+                // Re-enable submit button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            }
+        });
+
+        // NIK input validation
+        document.getElementById('searchNIK').addEventListener('input', function(e) {
+            const value = e.target.value;
+            if (!/^\d*$/.test(value)) {
+                e.target.value = value.replace(/\D/g, '');
+            }
+        });
+
+        // Enter key to search
+        document.getElementById('searchNIK').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchWarga();
+            }
+        });
+
+        // Auto-run search if NIK is provided in URL (for testing)
+        window.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const testNIK = urlParams.get('nik');
+            if (testNIK) {
+                document.getElementById('searchNIK').value = testNIK;
+                searchWarga();
+            }
+        });
+
+        console.log('Update Warga System initialized with database integration');
+    </script>
+</body>
+</html>

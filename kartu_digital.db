@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS kartu_digital (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    reg_number TEXT UNIQUE NOT NULL,
+    nik TEXT NOT NULL,
+    nama TEXT NOT NULL,
+    blok TEXT,
+    nomor_rumah TEXT,
+    whatsapp TEXT,
+    photo_url TEXT, -- URL foto yang diupload (jika disimpan di server)
+    qr_data TEXT,   -- Data JSON yang digunakan untuk QR code
+    generated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);

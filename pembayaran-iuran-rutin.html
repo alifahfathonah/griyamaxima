@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran Iuran Rutin - PTSP Griya Maxima Permai</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #8B0000, #DC143C, #FF6B6B, #FFB6C1, #FFF5EE);
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .header h1 {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* Alert Box */
+        .alert {
+            margin: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            padding: 20px;
+            margin: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #DC143C;
+        }
+
+        .info-box h2 {
+            color: #8B0000;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .info-box .amount {
+            font-size: 1.5em;
+            color: #DC143C;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-box li {
+            padding: 5px 0;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .info-box li i {
+            color: #DC143C;
+            margin-right: 8px;
+        }
+
+        /* Form Section */
+        .form-section {
+            padding: 20px;
+        }
+
+        .form-section h2 {
+            color: #8B0000;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #DC143C;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .form-group label span {
+            color: #DC143C;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #DC143C;
+            box-shadow: 0 0 0 3px rgba(220,20,60,0.1);
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Date Time Input */
+        .datetime-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* Search Box */
+        .search-box {
+            position: relative;
+        }
+
+        .search-input-group {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .search-input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 2px solid #DC143C;
+            border-radius: 8px;
+            margin-top: 5px;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .search-result-item {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+            font-size: 0.85em;
+            transition: background 0.3s;
+        }
+
+        .search-result-item:hover {
+            background: #FFF5EE;
+        }
+
+        .search-result-item strong {
+            color: #8B0000;
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .payment-method {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .payment-method:hover {
+            border-color: #DC143C;
+            background: #FFF5EE;
+        }
+
+        .payment-method.selected {
+            border-color: #DC143C;
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+        }
+
+        .payment-method i {
+            font-size: 1.5em;
+            color: #8B0000;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .payment-method span {
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        /* Payment Detail Section */
+        .payment-detail {
+            background: #FFF5EE;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .payment-detail.active {
+            display: block;
+        }
+
+        .payment-detail h3 {
+            color: #8B0000;
+            font-size: 1em;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #DC143C;
+            padding-bottom: 5px;
+        }
+
+        /* Bank Options */
+        .bank-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .bank-option {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85em;
+        }
+
+        .bank-option:hover {
+            border-color: #DC143C;
+            background: #FFE4E1;
+        }
+
+        .bank-option.selected {
+            border-color: #DC143C;
+            background: linear-gradient(135deg, #FFE4E1, #FFF5EE);
+            font-weight: bold;
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed #DC143C;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            background: #FFF5EE;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .upload-area:hover {
+            background: #FFE4E1;
+            border-color: #8B0000;
+        }
+
+        .upload-area.has-file {
+            border-style: solid;
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+        }
+
+        .upload-area i {
+            font-size: 2em;
+            color: #DC143C;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .upload-area p {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .upload-area span {
+            color: #8B0000;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .upload-area input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            cursor: pointer;
+        }
+
+        .file-preview {
+            margin-top: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .file-preview.active {
+            display: block;
+        }
+
+        .file-preview img {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 5px;
+        }
+
+        .file-preview .file-name {
+            color: #8B0000;
+            font-size: 0.85em;
+            margin-top: 5px;
+            word-break: break-all;
+        }
+
+        /* Summary Section */
+        .summary-section {
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            padding: 20px;
+            margin: 20px;
+            border-radius: 15px;
+            border: 2px solid #DC143C;
+        }
+
+        .summary-section h3 {
+            color: #8B0000;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(139,0,0,0.1);
+            font-size: 0.9em;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            color: #8B0000;
+            font-size: 1.1em;
+            margin-top: 10px;
+            padding-top: 15px;
+            border-top: 2px solid #DC143C;
+        }
+
+        .summary-item label {
+            color: #666;
+        }
+
+        .summary-item span {
+            color: #333;
+            font-weight: bold;
+        }
+
+        /* Payment History */
+        .payment-history {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .payment-history.show {
+            display: block;
+        }
+
+        .payment-history h3 {
+            color: #8B0000;
+            margin-bottom: 10px;
+        }
+
+        .history-item {
+            background: white;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            border-left: 3px solid #4CAF50;
+        }
+
+        .history-item .date {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .history-item .amount {
+            color: #DC143C;
+            font-weight: bold;
+        }
+
+        /* Buttons */
+        .button-group {
+            padding: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139,0,0,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139,0,0,0.4);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #666;
+            border: 2px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #e8e8e8;
+            border-color: #ccc;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            box-shadow: 0 4px 15px rgba(76,175,80,0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76,175,80,0.4);
+        }
+
+        /* Invoice Button */
+        .invoice-btn {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0 20px 20px;
+            display: none;
+            width: calc(100% - 40px);
+            text-align: center;
+        }
+
+        .invoice-btn.show {
+            display: block;
+        }
+
+        .invoice-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(33,150,243,0.4);
+        }
+
+        .invoice-btn i {
+            margin-right: 8px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 400px;
+            width: 100%;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            padding: 15px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            padding: 12px 8px;
+            border-radius: 15px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            transform: translateY(-3px);
+            color: #8B0000;
+        }
+
+        .nav-btn i {
+            display: block;
+            font-size: 1.2em;
+            margin-bottom: 3px;
+        }
+
+        .nav-btn span {
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 350px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-icon {
+            font-size: 3em;
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+
+        .modal-icon.warning {
+            color: #FFA500;
+        }
+
+        .modal h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .modal p {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .modal .btn {
+            width: 100%;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            margin: 20px auto;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #DC143C;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .spinner.active {
+            display: block;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .app-container {
+                max-width: 100%;
+            }
+            
+            .header {
+                padding: 15px;
+            }
+            
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+            
+            .datetime-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .bank-options {
+                grid-template-columns: 1fr;
+            }
+
+            .search-input-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1><i class="fas fa-money-bill-wave"></i> Pembayaran Iuran Rutin</h1>
+            <p>Griya Maxima Permai</p>
+        </div>
+
+        <!-- Alert Messages -->
+        <div class="alert alert-success" id="alertSuccess">
+            <i class="fas fa-check-circle"></i> <span id="successMessage"></span>
+        </div>
+        <div class="alert alert-danger" id="alertDanger">
+            <i class="fas fa-exclamation-circle"></i> <span id="errorMessage"></span>
+        </div>
+        <div class="alert alert-warning" id="alertWarning">
+            <i class="fas fa-exclamation-triangle"></i> <span id="warningMessage"></span>
+        </div>
+
+        <!-- Info Box -->
+        <div class="info-box">
+            <h2>Informasi Iuran Rutin</h2>
+            <div class="amount">Rp 5.000</div>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> Per pertemuan warga</li>
+                <li><i class="fas fa-check-circle"></i> Per KK / Per rumah</li>
+                <li><i class="fas fa-check-circle"></i> Dibayarkan setiap pertemuan</li>
+                <li><i class="fas fa-check-circle"></i> Untuk operasional lingkungan</li>
+            </ul>
+        </div>
+
+        <!-- Payment History (will show if user has previous payments) -->
+        <div class="payment-history" id="paymentHistory">
+            <h3><i class="fas fa-history"></i> Riwayat Pembayaran Terakhir</h3>
+            <div id="historyList">
+                <!-- History items will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-section">
+            <h2>Form Pembayaran Iuran</h2>
+
+            <!-- Data Warga -->
+            <div class="form-group">
+                <label>Cari Data Warga <span>*</span></label>
+                <div class="search-box">
+                    <div class="search-input-group">
+                        <input type="text" id="searchInput" placeholder="Cari berdasarkan NIK atau Nama" onkeyup="searchWarga()">
+                        <div class="search-input-row">
+                            <input type="text" id="nikSearch" placeholder="atau masukkan NIK" onkeyup="searchWarga()">
+                            <input type="text" id="phoneSearch" placeholder="atau No. HP" onkeyup="searchWarga()">
+                        </div>
+                    </div>
+                    <div class="search-results" id="searchResults">
+                        <!-- Search results akan muncul di sini -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>NIK <span>*</span></label>
+                <input type="text" id="nik" placeholder="Otomatis terisi" readonly style="background: #f9f9f9;">
+            </div>
+
+            <div class="form-group">
+                <label>Nama Kepala Keluarga <span>*</span></label>
+                <input type="text" id="namaKK" placeholder="Otomatis terisi" readonly style="background: #f9f9f9;">
+            </div>
+
+            <div class="form-group">
+                <label>Alamat Rumah <span>*</span></label>
+                <input type="text" id="alamat" placeholder="Otomatis terisi" readonly style="background: #f9f9f9;">
+            </div>
+
+            <div class="form-group">
+                <label>No. HP <span>*</span></label>
+                <input type="text" id="phone" placeholder="Otomatis terisi" readonly style="background: #f9f9f9;">
+            </div>
+
+            <!-- Tanggal Pertemuan -->
+            <div class="form-group">
+                <label>Tanggal Pertemuan <span>*</span></label>
+                <input type="date" id="tanggalPertemuan" required onchange="checkDuplicatePayment()">
+            </div>
+
+            <!-- Periode Pembayaran -->
+            <div class="form-group">
+                <label>Periode Pembayaran <span>*</span></label>
+                <select id="periode" onchange="checkDuplicatePayment()">
+                    <option value="">-- Pilih Periode --</option>
+                    <option value="Januari 2025">Januari 2025</option>
+                    <option value="Februari 2025">Februari 2025</option>
+                    <option value="Maret 2025">Maret 2025</option>
+                    <option value="April 2025">April 2025</option>
+                    <option value="Mei 2025">Mei 2025</option>
+                    <option value="Juni 2025">Juni 2025</option>
+                    <option value="Juli 2025">Juli 2025</option>
+                    <option value="Agustus 2025">Agustus 2025</option>
+                    <option value="September 2025">September 2025</option>
+                    <option value="Oktober 2025">Oktober 2025</option>
+                    <option value="November 2025">November 2025</option>
+                    <option value="Desember 2025">Desember 2025</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Jumlah Pertemuan <span>*</span></label>
+                <select id="jumlahPertemuan" onchange="hitungTotal()">
+                    <option value="1">1 Pertemuan</option>
+                    <option value="2">2 Pertemuan</option>
+                    <option value="3">3 Pertemuan</option>
+                    <option value="4">4 Pertemuan</option>
+                </select>
+            </div>
+
+            <!-- Metode Pembayaran -->
+            <div class="form-group">
+                <label>Metode Pembayaran <span>*</span></label>
+                <div class="payment-methods">
+                    <div class="payment-method" onclick="selectPayment('manual', this)">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <span>Manual/Tunai</span>
+                    </div>
+                    <div class="payment-method" onclick="selectPayment('transfer', this)">
+                        <i class="fas fa-university"></i>
+                        <span>Transfer Bank</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detail Pembayaran Manual -->
+            <div class="payment-detail" id="manualDetail">
+                <h3><i class="fas fa-hand-holding-usd"></i> Detail Pembayaran Manual</h3>
+                
+                <div class="form-group">
+                    <label>Diberikan Kepada <span>*</span></label>
+                    <select id="penerimaManual">
+                        <option value="">-- Pilih Penerima --</option>
+                        <option value="Ketua RT">Ketua RT - Bpk. Ahmad</option>
+                        <option value="Sekretaris">Sekretaris - Bpk. Budi</option>
+                        <option value="Bendahara">Bendahara - Ibu Siti</option>
+                        <option value="Pengurus Lainnya">Pengurus Lainnya</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Lokasi Pembayaran <span>*</span></label>
+                    <input type="text" id="lokasiManual" placeholder="Contoh: Rumah Ketua RT, Pos Satpam, dll">
+                </div>
+
+                <div class="form-group">
+                    <label>Tanggal & Waktu Pembayaran <span>*</span></label>
+                    <div class="datetime-group">
+                        <input type="date" id="tanggalManual">
+                        <input type="time" id="waktuManual">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Jumlah Dibayarkan <span>*</span></label>
+                    <input type="number" id="jumlahManual" placeholder="Jumlah dalam Rupiah" onchange="updateSummary()">
+                </div>
+            </div>
+
+            <!-- Detail Pembayaran Transfer -->
+            <div class="payment-detail" id="transferDetail">
+                <h3><i class="fas fa-university"></i> Detail Pembayaran Transfer</h3>
+                
+                <div class="form-group">
+                    <label>Pilih Bank <span>*</span></label>
+                    <div class="bank-options">
+                        <div class="bank-option" onclick="selectBank('BCA', this)">BCA</div>
+                        <div class="bank-option" onclick="selectBank('Mandiri', this)">Mandiri</div>
+                        <div class="bank-option" onclick="selectBank('BNI', this)">BNI</div>
+                        <div class="bank-option" onclick="selectBank('BRI', this)">BRI</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Nomor Rekening Tujuan</label>
+                    <input type="text" id="noRekening" readonly style="background: #f9f9f9;" placeholder="Otomatis terisi setelah pilih bank">
+                </div>
+
+                <div class="form-group">
+                    <label>Nama Rekening</label>
+                    <input type="text" id="namaRekening" readonly style="background: #f9f9f9;" placeholder="Otomatis terisi setelah pilih bank">
+                </div>
+
+                <div class="form-group">
+                    <label>Tanggal Transfer <span>*</span></label>
+                    <input type="date" id="tanggalTransfer">
+                </div>
+
+                <div class="form-group">
+                    <label>Jumlah Transfer <span>*</span></label>
+                    <input type="number" id="jumlahTransfer" placeholder="Jumlah dalam Rupiah" onchange="updateSummary()">
+                </div>
+
+                <div class="form-group">
+                    <label>Link Bukti Transfer (Google Drive) <span>*</span></label>
+                    <input type="url" id="linkBuktiTransfer" placeholder="https://drive.google.com/...">
+                    <small style="color: #666; font-size: 0.8em;">
+                        <i class="fas fa-info-circle"></i> Upload bukti ke Google Drive dan share link-nya
+                    </small>
+                </div>
+
+                <!-- Alternative: Upload Bukti -->
+                <div class="form-group">
+                    <label>Atau Upload Bukti Transfer</label>
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Klik untuk upload bukti transfer</p>
+                        <span>Format: JPG, PNG, PDF (Max. 2MB)</span>
+                        <input type="file" id="buktiTransfer" accept="image/*,.pdf" onchange="previewFile(this)">
+                        <div class="file-preview" id="filePreview">
+                            <img id="previewImg" src="" alt="Preview">
+                            <div class="file-name" id="fileName"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Catatan -->
+            <div class="form-group">
+                <label>Catatan (Opsional)</label>
+                <textarea id="catatan" placeholder="Tambahkan catatan jika diperlukan"></textarea>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="summary-section">
+            <h3>Ringkasan Pembayaran</h3>
+            <div class="summary-item">
+                <label>Iuran per pertemuan:</label>
+                <span>Rp 5.000</span>
+            </div>
+            <div class="summary-item">
+                <label>Jumlah pertemuan:</label>
+                <span id="summaryPertemuan">1 pertemuan</span>
+            </div>
+            <div class="summary-item">
+                <label>Metode Pembayaran:</label>
+                <span id="summaryMetode">-</span>
+            </div>
+            <div class="summary-item">
+                <label>Total Pembayaran:</label>
+                <span id="totalPembayaran">Rp 5.000</span>
+            </div>
+        </div>
+
+        <!-- Button Group -->
+        <div class="button-group">
+            <button class="btn btn-secondary" onclick="resetForm()">
+                <i class="fas fa-redo"></i> Reset
+            </button>
+            <button class="btn btn-primary" id="submitBtn" onclick="submitPayment()">
+                <i class="fas fa-paper-plane"></i> Kirim
+            </button>
+        </div>
+
+        <!-- Invoice Button (shown after successful submission) -->
+        <button class="invoice-btn" id="invoiceBtn" onclick="downloadInvoice()">
+            <i class="fas fa-file-pdf"></i> Download Invoice PDF
+        </button>
+
+        <!-- Spacing for bottom nav -->
+        <div style="height: 20px;"></div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-btn">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="https://wa.me/628226890039" class="nav-btn">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <button class="nav-btn" onclick="window.location.href='riwayat_iuran.php'">
+                <i class="fas fa-history"></i>
+                <span>Riwayat</span>
+            </button>
+            <a href="lapor.html" class="nav-btn">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Lapor</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <i class="fas fa-check-circle modal-icon"></i>
+            <h3>Pembayaran Berhasil!</h3>
+            <p>Data pembayaran iuran Anda telah berhasil dikirim dan akan diproses oleh pengurus.</p>
+            <button class="btn btn-primary" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <!-- Duplicate Payment Modal -->
+    <div class="modal" id="duplicateModal">
+        <div class="modal-content">
+            <i class="fas fa-exclamation-triangle modal-icon warning"></i>
+            <h3>Pembayaran Sudah Ada!</h3>
+            <p id="duplicateMessage">Anda sudah melakukan pembayaran untuk periode ini.</p>
+            <button class="btn btn-primary" onclick="closeDuplicateModal()">OK</button>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="spinner" id="loadingSpinner"></div>
+
+    <script>
+        // Bank account data
+        const bankAccounts = {
+            'BCA': { noRek: '1234567890', nama: 'PENGURUS RT GRIYA MAXIMA' },
+            'Mandiri': { noRek: '0987654321', nama: 'BENDAHARA RT GRIYA MAXIMA' },
+            'BNI': { noRek: '1122334455', nama: 'RT GRIYA MAXIMA PERMAI' },
+            'BRI': { noRek: '5544332211', nama: 'PENGURUS GRIYA MAXIMA' }
+        };
+
+        let selectedPaymentMethod = '';
+        let selectedBank = '';
+        let currentPaymentData = {};
+        let selectedWargaData = null;
+
+        // Enhanced search function to search by NIK, Name, or Phone
+        function searchWarga() {
+            const searchValue = document.getElementById('searchInput').value;
+            const nikInput = document.getElementById('nikSearch').value;
+            const phoneInput = document.getElementById('phoneSearch').value;
+            const searchResults = document.getElementById('searchResults');
+            
+            // Check if we have enough input to search
+            const hasSearchInput = searchValue.length >= 3 || nikInput.length >= 3 || phoneInput.length >= 3;
+            
+            if (!hasSearchInput) {
+                searchResults.classList.remove('active');
+                return;
+            }
+
+            // Determine what to search with - prioritize general search input
+            let searchData = {
+                nik: '',
+                phone: '',
+                nama: ''
+            };
+
+            if (searchValue.length >= 3) {
+                // Check if searchValue looks like NIK (contains mostly numbers)
+                if (/^\d+$/.test(searchValue)) {
+                    searchData.nik = searchValue;
+                } else {
+                    searchData.nama = searchValue;
+                }
+            } else {
+                searchData.nik = nikInput;
+                searchData.phone = phoneInput;
+            }
+
+            // Call PHP backend to search database
+            fetch('api_iuran.php?action=search_warga', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(searchData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.data.length > 0) {
+                    searchResults.innerHTML = data.data.map(warga => `
+                        <div class="search-result-item" onclick='selectWarga(${JSON.stringify(warga)})'>
+                            <strong>NIK: ${warga.nik}</strong><br>
+                            ${warga.nama} - ${warga.alamat}<br>
+                            <small>HP: ${warga.nomor_hp || 'Tidak ada'}</small>
+                        </div>
+                    `).join('');
+                    searchResults.classList.add('active');
+                } else {
+                    searchResults.innerHTML = '<div class="search-result-item">Data tidak ditemukan</div>';
+                    searchResults.classList.add('active');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                searchResults.innerHTML = '<div class="search-result-item">Error mencari data</div>';
+                searchResults.classList.add('active');
+            });
+        }
+
+        // Select warga from search
+        function selectWarga(warga) {
+            selectedWargaData = warga;
+            document.getElementById('nik').value = warga.nik || '';
+            document.getElementById('namaKK').value = warga.nama || '';
+            document.getElementById('alamat').value = warga.alamat || '';
+            document.getElementById('phone').value = warga.nomor_hp || '';
+            document.getElementById('searchResults').classList.remove('active');
+            
+            // Clear search inputs
+            document.getElementById('searchInput').value = '';
+            document.getElementById('nikSearch').value = '';
+            document.getElementById('phoneSearch').value = '';
+            
+            // Load payment history
+            loadPaymentHistory(warga.nik);
+            
+            // Check for duplicate payment
+            checkDuplicatePayment();
+        }
+
+        // Load payment history
+        function loadPaymentHistory(nik) {
+            fetch('api_iuran.php?action=get_history', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ nik: nik })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.data.length > 0) {
+                    const historyDiv = document.getElementById('paymentHistory');
+                    const historyList = document.getElementById('historyList');
+                    
+                    historyList.innerHTML = data.data.slice(0, 3).map(payment => `
+                        <div class="history-item">
+                            <div class="date">${payment.periode} - ${payment.tanggal_pertemuan}</div>
+                            <div>Metode: ${payment.metode_pembayaran}</div>
+                            <div class="amount">Rp ${parseInt(payment.total_pembayaran).toLocaleString('id-ID')}</div>
+                            <div style="color: ${payment.status === 'Terverifikasi' ? '#4CAF50' : '#FFA500'}">
+                                Status: ${payment.status}
+                            </div>
+                        </div>
+                    `).join('');
+                    
+                    historyDiv.classList.add('show');
+                }
+            })
+            .catch(error => {
+                console.error('Error loading history:', error);
+            });
+        }
+
+        // Check for duplicate payment
+        function checkDuplicatePayment() {
+            const nik = document.getElementById('nik').value;
+            const tanggalPertemuan = document.getElementById('tanggalPertemuan').value;
+            const periode = document.getElementById('periode').value;
+            
+            if (!nik || !tanggalPertemuan || !periode) {
+                return;
+            }
+            
+            fetch('api_iuran.php?action=check_duplicate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    nik: nik,
+                    tanggal_pertemuan: tanggalPertemuan,
+                    periode: periode
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.exists) {
+                    // Show warning
+                    showWarning(`Anda sudah melakukan pembayaran untuk pertemuan tanggal ${tanggalPertemuan} periode ${periode}. Status: ${data.payment.status}`);
+                    
+                    // Disable submit button
+                    document.getElementById('submitBtn').disabled = true;
+                    document.getElementById('submitBtn').style.opacity = '0.5';
+                } else {
+                    // Enable submit button
+                    document.getElementById('submitBtn').disabled = false;
+                    document.getElementById('submitBtn').style.opacity = '1';
+                }
+            })
+            .catch(error => {
+                console.error('Error checking duplicate:', error);
+            });
+        }
+
+        // Select payment method
+        function selectPayment(method, element) {
+            selectedPaymentMethod = method;
+            
+            // Remove selected class from all
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked element
+            element.classList.add('selected');
+            
+            // Show/hide payment details
+            document.getElementById('manualDetail').classList.remove('active');
+            document.getElementById('transferDetail').classList.remove('active');
+            
+            if (method === 'manual') {
+                document.getElementById('manualDetail').classList.add('active');
+                document.getElementById('jumlahManual').value = 5000 * document.getElementById('jumlahPertemuan').value;
+            } else if (method === 'transfer') {
+                document.getElementById('transferDetail').classList.add('active');
+                document.getElementById('jumlahTransfer').value = 5000 * document.getElementById('jumlahPertemuan').value;
+            }
+            
+            updateSummary();
+        }
+
+        // Select bank
+        function selectBank(bank, element) {
+            selectedBank = bank;
+            
+            // Remove selected class from all
+            document.querySelectorAll('.bank-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked element
+            element.classList.add('selected');
+            
+            // Fill bank account details
+            document.getElementById('noRekening').value = bankAccounts[bank].noRek;
+            document.getElementById('namaRekening').value = bankAccounts[bank].nama;
+        }
+
+        // Calculate total
+        function hitungTotal() {
+            const jumlahPertemuan = document.getElementById('jumlahPertemuan').value;
+            const total = 5000 * jumlahPertemuan;
+            
+            document.getElementById('summaryPertemuan').textContent = jumlahPertemuan + ' pertemuan';
+            document.getElementById('totalPembayaran').textContent = 'Rp ' + total.toLocaleString('id-ID');
+            
+            // Update payment amount fields
+            if (selectedPaymentMethod === 'manual') {
+                document.getElementById('jumlahManual').value = total;
+            } else if (selectedPaymentMethod === 'transfer') {
+                document.getElementById('jumlahTransfer').value = total;
+            }
+        }
+
+        // Update summary
+        function updateSummary() {
+            const methodText = selectedPaymentMethod === 'manual' ? 'Manual/Tunai' : 
+                              selectedPaymentMethod === 'transfer' ? 'Transfer Bank' : '-';
+            document.getElementById('summaryMetode').textContent = methodText;
+            
+            hitungTotal();
+        }
+
+        // Preview uploaded file
+        function previewFile(input) {
+            const file = input.files[0];
+            const preview = document.getElementById('filePreview');
+            const previewImg = document.getElementById('previewImg');
+            const fileName = document.getElementById('fileName');
+            const uploadArea = document.getElementById('uploadArea');
+            
+            if (file) {
+                // Check file size
+                if (file.size > 2 * 1024 * 1024) {
+                    showError('Ukuran file maksimal 2MB');
+                    input.value = '';
+                    return;
+                }
+                
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    if (file.type.includes('image')) {
+                        previewImg.src = e.target.result;
+                        previewImg.style.display = 'block';
+                    } else {
+                        previewImg.style.display = 'none';
+                    }
+                    
+                    fileName.textContent = file.name;
+                    preview.classList.add('active');
+                    uploadArea.classList.add('has-file');
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Submit payment to database
+        async function submitPayment() {
+            // Validate form
+            const nik = document.getElementById('nik').value;
+            const nama = document.getElementById('namaKK').value;
+            const periode = document.getElementById('periode').value;
+            const tanggalPertemuan = document.getElementById('tanggalPertemuan').value;
+            
+            if (!nik || !nama || !periode || !tanggalPertemuan || !selectedPaymentMethod) {
+                showError('Mohon lengkapi semua data yang diperlukan!');
+                return;
+            }
+            
+            // Additional validation based on payment method
+            if (selectedPaymentMethod === 'manual') {
+                if (!document.getElementById('penerimaManual').value || 
+                    !document.getElementById('lokasiManual').value ||
+                    !document.getElementById('tanggalManual').value ||
+                    !document.getElementById('waktuManual').value) {
+                    showError('Mohon lengkapi detail pembayaran manual!');
+                    return;
+                }
+            } else if (selectedPaymentMethod === 'transfer') {
+                if (!selectedBank || 
+                    !document.getElementById('tanggalTransfer').value ||
+                    (!document.getElementById('linkBuktiTransfer').value && !document.getElementById('buktiTransfer').files[0])) {
+                    showError('Mohon lengkapi detail pembayaran transfer!');
+                    return;
+                }
+            }
+            
+            // Show loading
+            document.getElementById('loadingSpinner').classList.add('active');
+            
+            // Prepare form data
+            const formData = new FormData();
+            formData.append('nik', nik);
+            formData.append('nama', nama);
+            formData.append('alamat', document.getElementById('alamat').value);
+            formData.append('nomor_hp', document.getElementById('phone').value);
+            formData.append('tanggal_pertemuan', tanggalPertemuan);
+            formData.append('periode', periode);
+            formData.append('jumlah_pertemuan', document.getElementById('jumlahPertemuan').value);
+            formData.append('total_pembayaran', 5000 * document.getElementById('jumlahPertemuan').value);
+            formData.append('metode_pembayaran', selectedPaymentMethod);
+            formData.append('catatan', document.getElementById('catatan').value);
+            
+            // Add payment method specific data
+            if (selectedPaymentMethod === 'manual') {
+                formData.append('penerima_manual', document.getElementById('penerimaManual').value);
+                formData.append('lokasi_manual', document.getElementById('lokasiManual').value);
+                formData.append('tanggal_manual', document.getElementById('tanggalManual').value);
+                formData.append('waktu_manual', document.getElementById('waktuManual').value);
+                formData.append('jumlah_manual', document.getElementById('jumlahManual').value);
+            } else if (selectedPaymentMethod === 'transfer') {
+                formData.append('bank_transfer', selectedBank);
+                formData.append('no_rekening', document.getElementById('noRekening').value);
+                formData.append('nama_rekening', document.getElementById('namaRekening').value);
+                formData.append('tanggal_transfer', document.getElementById('tanggalTransfer').value);
+                formData.append('jumlah_transfer', document.getElementById('jumlahTransfer').value);
+                formData.append('link_bukti', document.getElementById('linkBuktiTransfer').value);
+                
+                // Add file if exists
+                const buktiFile = document.getElementById('buktiTransfer').files[0];
+                if (buktiFile) {
+                    formData.append('bukti_transfer', buktiFile);
+                }
+            }
+            
+            // Store for invoice
+            currentPaymentData = {
+                nik: nik,
+                nama: nama,
+                alamat: document.getElementById('alamat').value,
+                tanggalPertemuan: tanggalPertemuan,
+                periode: periode,
+                jumlahPertemuan: document.getElementById('jumlahPertemuan').value,
+                totalPembayaran: 5000 * document.getElementById('jumlahPertemuan').value,
+                metodePembayaran: selectedPaymentMethod
+            };
+            
+            // Submit to backend
+            try {
+                const response = await fetch('api_iuran.php?action=submit_payment', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                // Hide loading
+                document.getElementById('loadingSpinner').classList.remove('active');
+                
+                if (data.success) {
+                    // Store invoice number
+                    currentPaymentData.invoiceNo = data.invoice_no;
+                    
+                    // Show success modal
+                    showSuccess('Pembayaran berhasil disimpan!');
+                    document.getElementById('successModal').classList.add('active');
+                    
+                    // Show invoice button
+                    document.getElementById('invoiceBtn').classList.add('show');
+                    
+                    // Reset form after successful submission
+                    setTimeout(() => {
+                        resetForm();
+                    }, 2000);
+                } else {
+                    showError(data.message || 'Terjadi kesalahan saat menyimpan data');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('loadingSpinner').classList.remove('active');
+                showError('Terjadi kesalahan. Silakan coba lagi.');
+            }
+        }
+
+        // Download Invoice PDF
+        function downloadInvoice() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Header
+            doc.setFontSize(20);
+            doc.text('INVOICE PEMBAYARAN IURAN', 105, 20, { align: 'center' });
+            doc.setFontSize(14);
+            doc.text('GRIYA MAXIMA PERMAI', 105, 30, { align: 'center' });
+            
+            // Invoice Number & Date
+            doc.setFontSize(10);
+            const invoiceNo = currentPaymentData.invoiceNo || 'INV-' + Date.now();
+            doc.text('No. Invoice: ' + invoiceNo, 20, 45);
+            doc.text('Tanggal: ' + new Date().toLocaleDateString('id-ID'), 20, 52);
+            
+            // Line separator
+            doc.line(20, 57, 190, 57);
+            
+            // Warga Information
+            doc.setFontSize(12);
+            doc.text('DATA WARGA', 20, 65);
+            doc.setFontSize(10);
+            doc.text('NIK: ' + currentPaymentData.nik, 20, 72);
+            doc.text('Nama: ' + currentPaymentData.nama, 20, 79);
+            doc.text('Alamat: ' + currentPaymentData.alamat, 20, 86);
+            
+            // Payment Details
+            doc.setFontSize(12);
+            doc.text('DETAIL PEMBAYARAN', 20, 100);
+            doc.setFontSize(10);
+            doc.text('Periode: ' + currentPaymentData.periode, 20, 107);
+            doc.text('Tanggal Pertemuan: ' + currentPaymentData.tanggalPertemuan, 20, 114);
+            doc.text('Jumlah Pertemuan: ' + currentPaymentData.jumlahPertemuan, 20, 121);
+            doc.text('Metode Pembayaran: ' + (currentPaymentData.metodePembayaran === 'manual' ? 'Manual/Tunai' : 'Transfer Bank'), 20, 128);
+            
+            // Total
+            doc.line(20, 140, 190, 140);
+            doc.setFontSize(14);
+            doc.text('TOTAL PEMBAYARAN: Rp ' + currentPaymentData.totalPembayaran.toLocaleString('id-ID'), 20, 150);
+            
+            // Status
+            doc.setFontSize(10);
+            doc.text('Status: Menunggu Verifikasi', 20, 160);
+            
+            // Footer
+            doc.line(20, 170, 190, 170);
+            doc.setFontSize(8);
+            doc.text('Dokumen ini adalah bukti pembayaran iuran yang sah', 105, 175, { align: 'center' });
+            doc.text('Simpan invoice ini sebagai bukti pembayaran Anda', 105, 180, { align: 'center' });
+            doc.text('Untuk informasi lebih lanjut, hubungi pengurus RT', 105, 185, { align: 'center' });
+            
+            // Save the PDF
+            doc.save('Invoice_Iuran_' + invoiceNo + '.pdf');
+        }
+
+        // Show alert messages
+        function showSuccess(message) {
+            const alert = document.getElementById('alertSuccess');
+            document.getElementById('successMessage').textContent = message;
+            alert.classList.add('show');
+            setTimeout(() => alert.classList.remove('show'), 5000);
+        }
+
+        function showError(message) {
+            const alert = document.getElementById('alertDanger');
+            document.getElementById('errorMessage').textContent = message;
+            alert.classList.add('show');
+            setTimeout(() => alert.classList.remove('show'), 5000);
+        }
+
+        function showWarning(message) {
+            const alert = document.getElementById('alertWarning');
+            document.getElementById('warningMessage').textContent = message;
+            alert.classList.add('show');
+            setTimeout(() => alert.classList.remove('show'), 5000);
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('nikSearch').value = '';
+            document.getElementById('phoneSearch').value = '';
+            document.getElementById('nik').value = '';
+            document.getElementById('namaKK').value = '';
+            document.getElementById('alamat').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('tanggalPertemuan').value = '';
+            document.getElementById('periode').value = '';
+            document.getElementById('jumlahPertemuan').value = '1';
+            document.getElementById('catatan').value = '';
+            
+            // Reset manual payment fields
+            document.getElementById('penerimaManual').value = '';
+            document.getElementById('lokasiManual').value = '';
+            document.getElementById('tanggalManual').value = '';
+            document.getElementById('waktuManual').value = '';
+            document.getElementById('jumlahManual').value = '';
+            
+            // Reset transfer payment fields
+            document.getElementById('noRekening').value = '';
+            document.getElementById('namaRekening').value = '';
+            document.getElementById('tanggalTransfer').value = '';
+            document.getElementById('jumlahTransfer').value = '';
+            document.getElementById('linkBuktiTransfer').value = '';
+            document.getElementById('buktiTransfer').value = '';
+            document.getElementById('filePreview').classList.remove('active');
+            document.getElementById('uploadArea').classList.remove('has-file');
+            
+            // Reset selections
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+            document.querySelectorAll('.bank-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            selectedPaymentMethod = '';
+            selectedBank = '';
+            selectedWargaData = null;
+            
+            // Hide payment details
+            document.getElementById('manualDetail').classList.remove('active');
+            document.getElementById('transferDetail').classList.remove('active');
+            
+            // Hide invoice button
+            document.getElementById('invoiceBtn').classList.remove('show');
+            
+            // Hide payment history
+            document.getElementById('paymentHistory').classList.remove('show');
+            
+            // Enable submit button
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('submitBtn').style.opacity = '1';
+            
+            // Reset summary
+            hitungTotal();
+            updateSummary();
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+
+        function closeDuplicateModal() {
+            document.getElementById('duplicateModal').classList.remove('active');
+        }
+
+        // Set default date to today
+        function setDefaultDates() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('tanggalPertemuan').value = today;
+            document.getElementById('tanggalManual').value = today;
+            document.getElementById('tanggalTransfer').value = today;
+        }
+
+        // Close search results when clicking outside
+        document.addEventListener('click', function(event) {
+            const searchBox = document.querySelector('.search-box');
+            if (!searchBox.contains(event.target)) {
+                document.getElementById('searchResults').classList.remove('active');
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            hitungTotal();
+            setDefaultDates();
+            console.log('Pembayaran Iuran Rutin loaded successfully - Enhanced search enabled');
+        });
+    </script>
+</body>
+</html>

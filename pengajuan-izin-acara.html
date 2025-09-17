@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengajuan Izin Acara Warga - PTSP Griya Maxima Permai</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #8B0000, #DC143C, #FF6B6B, #FFB6C1, #FFF5EE);
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .header h1 {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            padding: 20px;
+            margin: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #DC143C;
+        }
+
+        .info-box h2 {
+            color: #8B0000;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+
+        .info-box li {
+            padding: 5px 0;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .info-box li i {
+            color: #DC143C;
+            margin-right: 8px;
+        }
+
+        /* Event Type Selection */
+        .event-types {
+            padding: 20px;
+        }
+
+        .event-types h3 {
+            color: #8B0000;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .event-card {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .event-card:hover {
+            border-color: #DC143C;
+            background: #FFF5EE;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(139,0,0,0.2);
+        }
+
+        .event-card.selected {
+            border-color: #DC143C;
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            box-shadow: 0 3px 10px rgba(139,0,0,0.2);
+        }
+
+        .event-card i {
+            font-size: 1.8em;
+            color: #8B0000;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .event-card h4 {
+            color: #333;
+            font-size: 0.9em;
+            margin-bottom: 3px;
+        }
+
+        .event-card p {
+            color: #999;
+            font-size: 0.7em;
+        }
+
+        /* Form Section */
+        .form-section {
+            padding: 20px;
+        }
+
+        .form-section h2 {
+            color: #8B0000;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #DC143C;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .form-group label span {
+            color: #DC143C;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #DC143C;
+            box-shadow: 0 0 0 3px rgba(220,20,60,0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Search Box */
+        .search-box {
+            position: relative;
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 2px solid #DC143C;
+            border-radius: 8px;
+            margin-top: 5px;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+            z-index: 10;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .search-result-item {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+            font-size: 0.85em;
+        }
+
+        .search-result-item:hover {
+            background: #FFF5EE;
+        }
+
+        .search-result-item strong {
+            color: #8B0000;
+        }
+
+        /* Date Time Group */
+        .datetime-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* Participant Number */
+        .participant-input {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* Facility Checklist */
+        .facility-checklist {
+            background: #FFF5EE;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .facility-checklist h4 {
+            color: #8B0000;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+        }
+
+        .facility-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .facility-item {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .facility-item:hover {
+            border-color: #DC143C;
+        }
+
+        .facility-item input[type="checkbox"] {
+            display: none;
+        }
+
+        .facility-item label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        .facility-item label::before {
+            content: '';
+            width: 18px;
+            height: 18px;
+            border: 2px solid #DC143C;
+            border-radius: 4px;
+            margin-right: 8px;
+            transition: all 0.3s;
+        }
+
+        .facility-item input[type="checkbox"]:checked + label::before {
+            background: #DC143C;
+            content: '✓';
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .facility-item input[type="checkbox"]:checked ~ label {
+            color: #333;
+            font-weight: bold;
+        }
+
+        /* Equipment Request */
+        .equipment-section {
+            background: #FFF5EE;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .equipment-section h4 {
+            color: #8B0000;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+        }
+
+        .add-equipment-btn {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .add-equipment-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(139,0,0,0.3);
+        }
+
+        .equipment-list {
+            margin-top: 10px;
+        }
+
+        .equipment-item {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85em;
+        }
+
+        .equipment-item button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8em;
+        }
+
+        /* Rules Agreement */
+        .rules-section {
+            background: #FFF3CD;
+            border: 2px solid #FFC107;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .rules-section h4 {
+            color: #856404;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+        }
+
+        .rules-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .rules-section li {
+            color: #856404;
+            font-size: 0.85em;
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .rules-section li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+        }
+
+        .agreement-checkbox {
+            display: flex;
+            align-items: flex-start;
+            margin-top: 15px;
+        }
+
+        .agreement-checkbox input {
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+
+        .agreement-checkbox label {
+            font-size: 0.85em;
+            color: #856404;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-badge.pending {
+            background: #FFC107;
+            color: #856404;
+        }
+
+        .status-badge.approved {
+            background: #28a745;
+            color: white;
+        }
+
+        .status-badge.rejected {
+            background: #dc3545;
+            color: white;
+        }
+
+        /* Preview Section */
+        .preview-section {
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            padding: 20px;
+            margin: 20px;
+            border-radius: 15px;
+            border: 2px solid #DC143C;
+            display: none;
+        }
+
+        .preview-section.active {
+            display: block;
+        }
+
+        .preview-section h3 {
+            color: #8B0000;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .preview-content {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .preview-item {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            font-size: 0.9em;
+        }
+
+        .preview-item:last-child {
+            border-bottom: none;
+        }
+
+        .preview-item label {
+            font-weight: bold;
+            color: #8B0000;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .preview-item span {
+            color: #333;
+        }
+
+        /* Buttons */
+        .button-group {
+            padding: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139,0,0,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139,0,0,0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #666;
+            border: 2px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #e8e8e8;
+            border-color: #ccc;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 400px;
+            width: 100%;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            padding: 15px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            padding: 12px 8px;
+            border-radius: 15px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            transform: translateY(-3px);
+            color: #8B0000;
+        }
+
+        .nav-btn i {
+            display: block;
+            font-size: 1.2em;
+            margin-bottom: 3px;
+        }
+
+        .nav-btn span {
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 350px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-icon {
+            font-size: 3em;
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+
+        .modal h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .modal p {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .modal .btn {
+            width: 100%;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            margin: 20px auto;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #DC143C;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .spinner.active {
+            display: block;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .app-container {
+                max-width: 100%;
+            }
+            
+            .header {
+                padding: 15px;
+            }
+            
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .facility-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .datetime-group,
+            .participant-input {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1><i class="fas fa-calendar-alt"></i> Pengajuan Izin Acara</h1>
+            <p>Griya Maxima Permai</p>
+        </div>
+
+        <!-- Info Box -->
+        <div class="info-box">
+            <h2><i class="fas fa-info-circle"></i> Informasi Pengajuan</h2>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> Ajukan minimal H-7 sebelum acara</li>
+                <li><i class="fas fa-check-circle"></i> Persetujuan maksimal 2x24 jam</li>
+                <li><i class="fas fa-check-circle"></i> Wajib mengikuti protokol keamanan</li>
+                <li><i class="fas fa-check-circle"></i> Bertanggung jawab atas kebersihan</li>
+                <li><i class="fas fa-check-circle"></i> Maksimal hingga pukul 22.00 WIB</li>
+            </ul>
+        </div>
+
+        <!-- Event Type Selection -->
+        <div class="event-types">
+            <h3>Pilih Jenis Acara</h3>
+            <div class="event-grid">
+                <div class="event-card" onclick="selectEventType('keluarga', this)">
+                    <i class="fas fa-birthday-cake"></i>
+                    <h4>Keluarga</h4>
+                    <p>Ulang tahun, syukuran</p>
+                </div>
+                <div class="event-card" onclick="selectEventType('sosial', this)">
+                    <i class="fas fa-hands-helping"></i>
+                    <h4>Sosial</h4>
+                    <p>Gotong royong, kerja bakti</p>
+                </div>
+                <div class="event-card" onclick="selectEventType('keagamaan', this)">
+                    <i class="fas fa-mosque"></i>
+                    <h4>Keagamaan</h4>
+                    <p>Pengajian, perayaan hari besar</p>
+                </div>
+                <div class="event-card" onclick="selectEventType('olahraga', this)">
+                    <i class="fas fa-futbol"></i>
+                    <h4>Olahraga</h4>
+                    <p>Turnamen, senam bersama</p>
+                </div>
+                <div class="event-card" onclick="selectEventType('pertemuan', this)">
+                    <i class="fas fa-users"></i>
+                    <h4>Pertemuan</h4>
+                    <p>Rapat warga, diskusi</p>
+                </div>
+                <div class="event-card" onclick="selectEventType('lainnya', this)">
+                    <i class="fas fa-ellipsis-h"></i>
+                    <h4>Lainnya</h4>
+                    <p>Acara lain-lain</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-section">
+            <h2>Form Pengajuan Izin Acara</h2>
+
+            <!-- Data Pemohon -->
+            <div class="form-group">
+                <label>Nomor KK / ID Warga <span>*</span></label>
+                <div class="search-box">
+                    <input type="text" id="noKK" placeholder="Masukkan Nomor KK atau ID Warga" onkeyup="searchWarga()">
+                    <div class="search-results" id="searchResults">
+                        <!-- Search results akan muncul di sini -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Nama Pemohon <span>*</span></label>
+                <input type="text" id="namaPemohon" placeholder="Otomatis terisi" readonly style="background: #f9f9f9;">
+            </div>
+
+            <div class="form-group">
+                <label>Alamat <span>*</span></label>
+                <input type="text" id="alamat" placeholder="Otomatis terisi" readonly style="background: #f9f9f9;">
+            </div>
+
+            <div class="form-group">
+                <label>No. WhatsApp <span>*</span></label>
+                <input type="tel" id="noWA" placeholder="08xx-xxxx-xxxx">
+            </div>
+
+            <!-- Detail Acara -->
+            <div class="form-group">
+                <label>Jenis Acara <span>*</span></label>
+                <input type="text" id="jenisAcara" placeholder="Pilih jenis acara di atas" readonly style="background: #f9f9f9;">
+            </div>
+
+            <div class="form-group">
+                <label>Nama Acara <span>*</span></label>
+                <input type="text" id="namaAcara" placeholder="Contoh: Syukuran Khitanan Anak">
+            </div>
+
+            <div class="form-group">
+                <label>Tanggal & Waktu Acara <span>*</span></label>
+                <div class="datetime-group">
+                    <input type="date" id="tanggalAcara">
+                    <select id="waktuAcara">
+                        <option value="">-- Pilih Waktu --</option>
+                        <option value="08:00-10:00">08:00 - 10:00</option>
+                        <option value="10:00-12:00">10:00 - 12:00</option>
+                        <option value="13:00-15:00">13:00 - 15:00</option>
+                        <option value="15:00-17:00">15:00 - 17:00</option>
+                        <option value="17:00-19:00">17:00 - 19:00</option>
+                        <option value="19:00-21:00">19:00 - 21:00</option>
+                        <option value="19:00-22:00">19:00 - 22:00</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Lokasi Acara <span>*</span></label>
+                <select id="lokasiAcara">
+                    <option value="">-- Pilih Lokasi --</option>
+                    <option value="Rumah Pribadi">Rumah Pribadi</option>
+                    <option value="Lapangan">Lapangan</option>
+                    <option value="Musholla">Musholla</option>
+                    <option value="Pos Satpam">Pos Satpam</option>
+                    <option value="Taman">Taman</option>
+                    <option value="Jalan Perumahan">Jalan Perumahan</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="lokasiDetail" style="display: none;">
+                <label>Detail Lokasi</label>
+                <input type="text" id="detailLokasi" placeholder="Sebutkan lokasi spesifik">
+            </div>
+
+            <div class="form-group">
+                <label>Estimasi Peserta <span>*</span></label>
+                <div class="participant-input">
+                    <input type="number" id="pesertaDalam" placeholder="Warga perumahan" min="1">
+                    <input type="number" id="pesertaLuar" placeholder="Tamu luar" min="0">
+                </div>
+                <small style="color: #666; font-size: 0.8em;">
+                    <i class="fas fa-info-circle"></i> Pisahkan jumlah warga perumahan dan tamu dari luar
+                </small>
+            </div>
+
+            <!-- Fasilitas yang Dibutuhkan -->
+            <div class="facility-checklist">
+                <h4><i class="fas fa-check-square"></i> Fasilitas yang Dibutuhkan</h4>
+                <div class="facility-grid">
+                    <div class="facility-item">
+                        <input type="checkbox" id="sound" value="Sound System">
+                        <label for="sound">Sound System</label>
+                    </div>
+                    <div class="facility-item">
+                        <input type="checkbox" id="tenda" value="Tenda">
+                        <label for="tenda">Tenda</label>
+                    </div>
+                    <div class="facility-item">
+                        <input type="checkbox" id="kursi" value="Kursi">
+                        <label for="kursi">Kursi</label>
+                    </div>
+                    <div class="facility-item">
+                        <input type="checkbox" id="listrik" value="Listrik Tambahan">
+                        <label for="listrik">Listrik Tambahan</label>
+                    </div>
+                    <div class="facility-item">
+                        <input type="checkbox" id="parkir" value="Area Parkir">
+                        <label for="parkir">Area Parkir</label>
+                    </div>
+                    <div class="facility-item">
+                        <input type="checkbox" id="keamanan" value="Bantuan Keamanan">
+                        <label for="keamanan">Bantuan Keamanan</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Peralatan Tambahan -->
+            <div class="equipment-section">
+                <h4><i class="fas fa-tools"></i> Peralatan Tambahan (Opsional)</h4>
+                <div class="form-group">
+                    <input type="text" id="equipmentInput" placeholder="Masukkan nama peralatan">
+                </div>
+                <button type="button" class="add-equipment-btn" onclick="addEquipment()">
+                    <i class="fas fa-plus"></i> Tambah Peralatan
+                </button>
+                <div class="equipment-list" id="equipmentList">
+                    <!-- Equipment items will be added here -->
+                </div>
+            </div>
+
+            <!-- Deskripsi Acara -->
+            <div class="form-group">
+                <label>Deskripsi Acara <span>*</span></label>
+                <textarea id="deskripsiAcara" placeholder="Jelaskan secara singkat tentang acara yang akan diselenggarakan..."></textarea>
+            </div>
+
+            <!-- PIC Acara -->
+            <div class="form-group">
+                <label>Penanggung Jawab Acara <span>*</span></label>
+                <input type="text" id="picAcara" placeholder="Nama lengkap penanggung jawab">
+            </div>
+
+            <div class="form-group">
+                <label>No. HP Penanggung Jawab <span>*</span></label>
+                <input type="tel" id="picHP" placeholder="08xx-xxxx-xxxx">
+            </div>
+
+            <!-- Peraturan dan Persetujuan -->
+            <div class="rules-section">
+                <h4><i class="fas fa-exclamation-triangle"></i> Ketentuan & Peraturan</h4>
+                <ul>
+                    <li>Acara harus berakhir maksimal pukul 22.00 WIB</li>
+                    <li>Volume suara tidak mengganggu warga sekitar</li>
+                    <li>Bertanggung jawab atas kebersihan lokasi</li>
+                    <li>Tidak melanggar norma dan peraturan lingkungan</li>
+                    <li>Mengatur parkir agar tidak mengganggu jalan</li>
+                    <li>Koordinasi dengan keamanan untuk tamu luar</li>
+                </ul>
+                
+                <div class="agreement-checkbox">
+                    <input type="checkbox" id="agreement">
+                    <label for="agreement">
+                        Saya menyetujui dan akan mematuhi seluruh ketentuan & peraturan yang berlaku
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Section -->
+        <div class="preview-section" id="previewSection">
+            <h3><i class="fas fa-eye"></i> Preview Pengajuan</h3>
+            <div class="preview-content" id="previewContent">
+                <!-- Preview content will be inserted here -->
+            </div>
+        </div>
+
+        <!-- Button Group -->
+        <div class="button-group">
+            <button class="btn btn-secondary" onclick="resetForm()">
+                <i class="fas fa-redo"></i> Reset
+            </button>
+            <button class="btn btn-primary" onclick="submitRequest()" id="submitBtn">
+                <i class="fas fa-paper-plane"></i> Ajukan
+            </button>
+        </div>
+
+        <!-- Spacing for bottom nav -->
+        <div style="height: 20px;"></div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-btn">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="https://wa.me/628226890039" class="nav-btn">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <button class="nav-btn" onclick="showHistory()">
+                <i class="fas fa-history"></i>
+                <span>Riwayat</span>
+            </button>
+            <a href="lapor.html" class="nav-btn">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Lapor</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <i class="fas fa-check-circle modal-icon"></i>
+            <h3>Pengajuan Berhasil!</h3>
+            <p>Pengajuan izin acara Anda telah berhasil dikirim. Anda akan menerima konfirmasi melalui WhatsApp maksimal 2x24 jam.</p>
+            <p><strong>Nomor Pengajuan:</strong> <span id="requestNumber"></span></p>
+            <button class="btn btn-primary" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="spinner" id="loadingSpinner"></div>
+
+    <script>
+        // Simulasi database warga
+        const dataWarga = [
+            { noKK: '3213110101001', nama: 'Ahmad Fauzi', alamat: 'Blok A No. 1' },
+            { noKK: '3213110101002', nama: 'Budi Santoso', alamat: 'Blok A No. 2' },
+            { noKK: '3213110101003', nama: 'Cahya Wijaya', alamat: 'Blok B No. 1' },
+            { noKK: '3213110101004', nama: 'Dedi Kurniawan', alamat: 'Blok B No. 2' },
+            { noKK: '3213110101005', nama: 'Eko Prasetyo', alamat: 'Blok C No. 1' }
+        ];
+
+        let selectedEventType = '';
+        let equipmentList = [];
+
+        // Search warga function
+        function searchWarga() {
+            const input = document.getElementById('noKK').value;
+            const searchResults = document.getElementById('searchResults');
+            
+            if (input.length < 3) {
+                searchResults.classList.remove('active');
+                return;
+            }
+
+            const filteredData = dataWarga.filter(warga => 
+                warga.noKK.includes(input) || 
+                warga.nama.toLowerCase().includes(input.toLowerCase())
+            );
+
+            if (filteredData.length > 0) {
+                searchResults.innerHTML = filteredData.map(warga => `
+                    <div class="search-result-item" onclick="selectWarga('${warga.noKK}', '${warga.nama}', '${warga.alamat}')">
+                        <strong>${warga.noKK}</strong><br>
+                        ${warga.nama} - ${warga.alamat}
+                    </div>
+                `).join('');
+                searchResults.classList.add('active');
+            } else {
+                searchResults.innerHTML = '<div class="search-result-item">Data tidak ditemukan</div>';
+                searchResults.classList.add('active');
+            }
+        }
+
+        // Select warga from search
+        function selectWarga(noKK, nama, alamat) {
+            document.getElementById('noKK').value = noKK;
+            document.getElementById('namaPemohon').value = nama;
+            document.getElementById('alamat').value = alamat;
+            document.getElementById('searchResults').classList.remove('active');
+        }
+
+        // Select event type
+        function selectEventType(type, element) {
+            selectedEventType = type;
+            
+            // Update UI
+            document.querySelectorAll('.event-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            
+            // Update event type field
+            const eventTypes = {
+                'keluarga': 'Acara Keluarga',
+                'sosial': 'Acara Sosial',
+                'keagamaan': 'Acara Keagamaan',
+                'olahraga': 'Acara Olahraga',
+                'pertemuan': 'Pertemuan Warga',
+                'lainnya': 'Lainnya'
+            };
+            
+            document.getElementById('jenisAcara').value = eventTypes[type] || '';
+        }
+
+        // Show/hide location detail
+        document.getElementById('lokasiAcara').addEventListener('change', function() {
+            const lokasiDetail = document.getElementById('lokasiDetail');
+            if (this.value === 'Lainnya') {
+                lokasiDetail.style.display = 'block';
+            } else {
+                lokasiDetail.style.display = 'none';
+            }
+        });
+
+        // Add equipment
+        function addEquipment() {
+            const input = document.getElementById('equipmentInput');
+            const equipment = input.value.trim();
+            
+            if (equipment) {
+                equipmentList.push(equipment);
+                updateEquipmentList();
+                input.value = '';
+            }
+        }
+
+        // Update equipment list display
+        function updateEquipmentList() {
+            const listContainer = document.getElementById('equipmentList');
+            listContainer.innerHTML = equipmentList.map((item, index) => `
+                <div class="equipment-item">
+                    <span>${item}</span>
+                    <button onclick="removeEquipment(${index})">
+                        <i class="fas fa-times"></i> Hapus
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Remove equipment
+        function removeEquipment(index) {
+            equipmentList.splice(index, 1);
+            updateEquipmentList();
+        }
+
+        // Get selected facilities
+        function getSelectedFacilities() {
+            const facilities = [];
+            const checkboxes = document.querySelectorAll('.facility-item input[type="checkbox"]:checked');
+            checkboxes.forEach(checkbox => {
+                facilities.push(checkbox.value);
+            });
+            return facilities;
+        }
+
+        // Validate form
+        function validateForm() {
+            const required = [
+                'noKK', 'namaPemohon', 'noWA', 'jenisAcara', 
+                'namaAcara', 'tanggalAcara', 'waktuAcara', 'lokasiAcara',
+                'pesertaDalam', 'deskripsiAcara', 'picAcara', 'picHP'
+            ];
+            
+            for (let field of required) {
+                if (!document.getElementById(field).value) {
+                    alert(`Mohon lengkapi field: ${field.replace(/([A-Z])/g, ' $1').toLowerCase()}`);
+                    return false;
+                }
+            }
+            
+            // Check agreement
+            if (!document.getElementById('agreement').checked) {
+                alert('Mohon centang persetujuan ketentuan & peraturan!');
+                return false;
+            }
+            
+            // Check date (minimal H-7)
+            const eventDate = new Date(document.getElementById('tanggalAcara').value);
+            const today = new Date();
+            const diffTime = eventDate - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays < 7) {
+                alert('Pengajuan harus dilakukan minimal H-7 sebelum acara!');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Submit request
+        async function submitRequest() {
+            if (!validateForm()) return;
+            
+            // Show loading
+            document.getElementById('loadingSpinner').classList.add('active');
+            
+            // Generate request number
+            const requestNumber = 'IZN-' + Date.now();
+            
+            // Prepare data for AppSheet/Google Sheets
+            const requestData = {
+                requestNumber: requestNumber,
+                timestamp: new Date().toISOString(),
+                noKK: document.getElementById('noKK').value,
+                namaPemohon: document.getElementById('namaPemohon').value,
+                alamat: document.getElementById('alamat').value,
+                noWA: document.getElementById('noWA').value,
+                jenisAcara: document.getElementById('jenisAcara').value,
+                namaAcara: document.getElementById('namaAcara').value,
+                tanggalAcara: document.getElementById('tanggalAcara').value,
+                waktuAcara: document.getElementById('waktuAcara').value,
+                lokasiAcara: document.getElementById('lokasiAcara').value,
+                detailLokasi: document.getElementById('detailLokasi').value,
+                pesertaDalam: document.getElementById('pesertaDalam').value,
+                pesertaLuar: document.getElementById('pesertaLuar').value,
+                fasilitas: getSelectedFacilities().join(', '),
+                peralatan: equipmentList.join(', '),
+                deskripsiAcara: document.getElementById('deskripsiAcara').value,
+                picAcara: document.getElementById('picAcara').value,
+                picHP: document.getElementById('picHP').value,
+                status: 'Menunggu Persetujuan'
+            };
+            
+            // Simulate API call to AppSheet/Google Sheets
+            setTimeout(() => {
+                console.log('Data pengajuan:', requestData);
+                
+                // Hide loading
+                document.getElementById('loadingSpinner').classList.remove('active');
+                
+                // Show success modal
+                document.getElementById('requestNumber').textContent = requestNumber;
+                document.getElementById('successModal').classList.add('active');
+                
+                // Save to local storage for history
+                saveRequestHistory(requestData);
+                
+                // Reset form after successful submission
+                setTimeout(() => {
+                    resetForm();
+                }, 2000);
+            }, 2000);
+            
+            // Actual AppSheet API call would look like:
+            /*
+            try {
+                const response = await fetch('YOUR_APPSHEET_API_ENDPOINT', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'ApplicationAccessKey': 'YOUR_APP_ACCESS_KEY'
+                    },
+                    body: JSON.stringify({
+                        "Action": "Add",
+                        "Properties": {},
+                        "Rows": [requestData]
+                    })
+                });
+                
+                if (response.ok) {
+                    document.getElementById('requestNumber').textContent = requestNumber;
+                    document.getElementById('successModal').classList.add('active');
+                    saveRequestHistory(requestData);
+                    resetForm();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Terjadi kesalahan. Silakan coba lagi.');
+            }
+            */
+        }
+
+        // Save request history
+        function saveRequestHistory(data) {
+            let history = JSON.parse(localStorage.getItem('eventRequestHistory') || '[]');
+            history.unshift(data);
+            
+            // Keep only last 20 entries
+            if (history.length > 20) {
+                history = history.slice(0, 20);
+            }
+            
+            localStorage.setItem('eventRequestHistory', JSON.stringify(history));
+        }
+
+        // Show history
+        function showHistory() {
+            const history = JSON.parse(localStorage.getItem('eventRequestHistory') || '[]');
+            
+            if (history.length === 0) {
+                alert('Belum ada riwayat pengajuan izin acara.');
+                return;
+            }
+            
+            let historyText = 'RIWAYAT PENGAJUAN IZIN ACARA:\n\n';
+            history.slice(0, 5).forEach((item, index) => {
+                const date = new Date(item.timestamp).toLocaleDateString('id-ID');
+                historyText += `${index + 1}. ${item.requestNumber}\n`;
+                historyText += `   ${item.namaAcara}\n`;
+                historyText += `   Tanggal: ${item.tanggalAcara}\n`;
+                historyText += `   Status: ${item.status}\n\n`;
+            });
+            
+            alert(historyText);
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('noKK').value = '';
+            document.getElementById('namaPemohon').value = '';
+            document.getElementById('alamat').value = '';
+            document.getElementById('noWA').value = '';
+            document.getElementById('jenisAcara').value = '';
+            document.getElementById('namaAcara').value = '';
+            document.getElementById('tanggalAcara').value = '';
+            document.getElementById('waktuAcara').value = '';
+            document.getElementById('lokasiAcara').value = '';
+            document.getElementById('detailLokasi').value = '';
+            document.getElementById('pesertaDalam').value = '';
+            document.getElementById('pesertaLuar').value = '';
+            document.getElementById('deskripsiAcara').value = '';
+            document.getElementById('picAcara').value = '';
+            document.getElementById('picHP').value = '';
+            document.getElementById('agreement').checked = false;
+            
+            // Reset checkboxes
+            document.querySelectorAll('.facility-item input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            // Reset equipment list
+            equipmentList = [];
+            updateEquipmentList();
+            
+            // Reset selections
+            document.querySelectorAll('.event-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            selectedEventType = '';
+            
+            // Hide location detail
+            document.getElementById('lokasiDetail').style.display = 'none';
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+
+        // Set minimum date to 7 days from now
+        function setMinimumDate() {
+            const today = new Date();
+            today.setDate(today.getDate() + 7);
+            const minDate = today.toISOString().split('T')[0];
+            document.getElementById('tanggalAcara').setAttribute('min', minDate);
+        }
+
+        // Close search results when clicking outside
+        document.addEventListener('click', function(event) {
+            const searchBox = document.querySelector('.search-box');
+            if (!searchBox.contains(event.target)) {
+                document.getElementById('searchResults').classList.remove('active');
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setMinimumDate();
+            console.log('Pengajuan Izin Acara loaded successfully');
+        });
+    </script>
+</body>
+</html>

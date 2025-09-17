@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penerbitan Kartu Digital Warga - PTSP Griya Maxima Permai</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #8B0000, #DC143C, #FF6B6B, #FFB6C1, #FFF5EE);
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .app-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-button {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .back-button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            border: 3px solid #FFD700;
+            overflow: hidden;
+            background: white;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header h1 {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            padding: 25px 20px;
+            border-bottom: 3px solid #DC143C;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid #DC143C;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(220,20,60,0.1);
+        }
+
+        .search-button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-button:hover:not(:disabled) {
+            background: linear-gradient(135deg, #DC143C, #FF6B6B);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .search-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: translateY(-50%);
+        }
+
+        .search-status {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 0.9em;
+            display: none;
+        }
+
+        .search-status.success {
+            background: #e8f5e9;
+            color: #2E7D32;
+            border: 1px solid #4CAF50;
+            display: block;
+        }
+
+        .search-status.error {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #f44336;
+            display: block;
+        }
+
+        .search-status.loading {
+            background: #fff3e0;
+            color: #e65100;
+            border: 1px solid #ff9800;
+            display: block;
+        }
+
+        .search-status.warning {
+            background: #fff3e0;
+            color: #e65100;
+            border: 1px solid #ff9800;
+            display: block;
+        }
+
+        /* Form Container */
+        .form-container {
+            padding: 25px 20px;
+            display: none;
+        }
+
+        .form-container.active {
+            display: block;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #8B0000;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #DC143C;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .required {
+            color: #DC143C;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #DC143C;
+            box-shadow: 0 0 0 3px rgba(220,20,60,0.1);
+        }
+
+        .form-input:disabled {
+            background: #f5f5f5;
+            color: #666;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        /* File Upload */
+        .file-input-wrapper {
+            position: relative;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            display: none;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 12px;
+            background: linear-gradient(135deg, #DC143C, #8B0000);
+            color: white;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .file-input-label:hover {
+            background: linear-gradient(135deg, #FF6B6B, #DC143C);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139,0,0,0.3);
+        }
+
+        .preview-image {
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .preview-image img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #DC143C;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Photo Controls */
+        .photo-controls {
+            margin-top: 15px;
+            display: none;
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #DC143C;
+        }
+
+        .photo-controls.active {
+            display: block;
+        }
+
+        .slider-group {
+            margin-bottom: 10px;
+        }
+
+        .slider-label {
+            font-size: 0.9em;
+            color: #333;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            margin-bottom: 5px;
+            accent-color: #DC143C;
+        }
+
+        .zoom-value {
+            display: inline-block;
+            margin-left: 10px;
+            color: #DC143C;
+            font-weight: 600;
+        }
+
+        .position-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .position-controls input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: white;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            border-left: 4px solid #DC143C;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .info-box h3 {
+            color: #8B0000;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .info-box p, .info-box ul {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+        }
+
+        .info-box ul li {
+            margin-bottom: 5px;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: linear-gradient(135deg, #fff3e0, #ffcc02);
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .warning-box h3 {
+            color: #e65100;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .warning-box p {
+            color: #e65100;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .warning-box.active {
+            display: block;
+        }
+
+        /* Preview Section */
+        .preview-section {
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* ID Card Canvas */
+        #idCardCanvas {
+            width: 350px;
+            height: 550px;
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: none;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        #idCardCanvas.active {
+            display: block;
+        }
+
+        .card-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, white 0%, #f5f5f5 100%);
+        }
+
+        .card-header {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #8B0000, #DC143C, #FF6B6B);
+            clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .card-footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(135deg, #FF6B6B, #DC143C, #8B0000);
+            clip-path: polygon(0 25%, 50% 0, 100% 25%, 100% 100%, 0 100%);
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.2);
+        }
+
+        .geometric-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: repeating-linear-gradient(
+                45deg,
+                #DC143C 0px,
+                #DC143C 2px,
+                transparent 2px,
+                transparent 20px
+            );
+        }
+
+        .logo-left {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 3px solid #FFD700;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-left img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .logo-right {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 3px solid #FFD700;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .card-title {
+            position: absolute;
+            top: 25px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+            z-index: 6;
+        }
+
+        .card-subtitle {
+            position: absolute;
+            top: 45px;
+            width: 100%;
+            text-align: center;
+            color: #FFD700;
+            font-size: 12px;
+            font-style: italic;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            font-weight: 500;
+        }
+
+        .card-photo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, #FFD700, #DC143C, #8B0000) border-box;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            position: absolute;
+            top: 140px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: white;
+        }
+
+        .card-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #8B0000;
+            position: absolute;
+            top: 285px;
+            width: 100%;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0 20px;
+        }
+
+        .card-nik {
+            font-size: 14px;
+            color: #666;
+            position: absolute;
+            top: 310px;
+            width: 100%;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .card-reg {
+            font-size: 14px;
+            color: #DC143C;
+            position: absolute;
+            top: 330px;
+            width: 100%;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .card-address {
+            font-size: 12px;
+            color: #666;
+            position: absolute;
+            top: 355px;
+            width: 100%;
+            text-align: center;
+            padding: 0 30px;
+            line-height: 1.4;
+        }
+
+        .card-qr {
+            position: absolute;
+            bottom: 95px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .card-qr canvas,
+        .card-qr img {
+            border-radius: 0 !important;
+            box-shadow: none !important;
+        }
+
+        .card-website {
+            position: absolute;
+            bottom: 25px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .card-content {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+        }
+
+        .placeholder-message {
+            text-align: center;
+            color: #666;
+            font-size: 1em;
+            padding: 40px;
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            border-radius: 15px;
+            border: 2px dashed #DC143C;
+            margin: 0 20px;
+        }
+
+        .placeholder-message p {
+            margin-bottom: 5px;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-generate {
+            background: linear-gradient(135deg, #DC143C, #8B0000);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139,0,0,0.3);
+        }
+
+        .btn-generate:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139,0,0,0.4);
+            background: linear-gradient(135deg, #FF6B6B, #DC143C);
+        }
+
+        .btn-regenerate {
+            background: linear-gradient(135deg, #ff9800, #e65100);
+            color: white;
+            display: none;
+            box-shadow: 0 4px 15px rgba(255,152,0,0.3);
+        }
+
+        .btn-regenerate:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,152,0,0.4);
+        }
+
+        .btn-regenerate.active {
+            display: inline-flex;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+            display: none;
+            box-shadow: 0 4px 15px rgba(76,175,80,0.3);
+        }
+
+        .btn-download:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76,175,80,0.4);
+            background: linear-gradient(135deg, #66BB6A, #4CAF50);
+        }
+
+        .btn-download.active {
+            display: inline-flex;
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, #696969, #808080);
+            color: white;
+            box-shadow: 0 4px 15px rgba(105,105,105,0.3);
+        }
+
+        .btn-reset:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(105,105,105,0.4);
+            background: linear-gradient(135deg, #808080, #696969);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #8B0000;
+            font-weight: 600;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid #FFE4E1;
+            border-top: 3px solid #DC143C;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Success Message */
+        .success-message {
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 600px;
+            width: 100%;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            padding: 15px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            padding: 12px 8px;
+            border-radius: 15px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+            font-size: 0.85em;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            transform: translateY(-3px);
+            color: #8B0000;
+        }
+
+        .nav-btn i {
+            display: block;
+            font-size: 1.2em;
+            margin-bottom: 3px;
+        }
+
+        .nav-btn span {
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .app-container {
+                max-width: 100%;
+            }
+
+            #idCardCanvas {
+                width: 300px;
+                height: 470px;
+            }
+
+            .card-photo {
+                width: 110px;
+                height: 110px;
+                top: 120px;
+            }
+
+            .card-name {
+                font-size: 16px;
+                top: 245px;
+            }
+
+            .card-nik {
+                font-size: 12px;
+                top: 265px;
+            }
+
+            .card-reg {
+                font-size: 12px;
+                top: 285px;
+            }
+
+            .card-address {
+                font-size: 11px;
+                top: 305px;
+            }
+
+            .card-qr {
+                bottom: 85px;
+            }
+
+            .card-qr canvas {
+                width: 70px !important;
+                height: 70px !important;
+            }
+
+            .logo-left,
+            .logo-right {
+                width: 50px;
+                height: 50px;
+            }
+
+            .card-title {
+                font-size: 14px;
+            }
+
+            .card-subtitle {
+                font-size: 11px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                Kembali
+            </a>
+            <div class="logo">
+                <img src="maxima.png" alt="Logo Griya Maxima Permai">
+            </div>
+            <h1>Penerbitan Kartu Digital Warga</h1>
+            <p>Cetak Kartu Identitas Digital Warga Perumahan</p>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <h2 style="color: #8B0000; margin-bottom: 15px; font-size: 1.1em;">
+                <i class="fas fa-search"></i> Cari Data Warga
+            </h2>
+            <div class="search-box">
+                <input type="text" 
+                       id="searchNIK" 
+                       class="search-input" 
+                       placeholder="Masukkan NIK (16 digit)" 
+                       maxlength="16" 
+                       pattern="[0-9]{16}">
+                <button class="search-button" id="searchBtn" onclick="searchWarga()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <div id="searchStatus" class="search-status"></div>
+        </div>
+
+        <!-- Form Container (Hidden by default) -->
+        <div class="form-container" id="formContainer">
+            <!-- Success Message -->
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i> Kartu berhasil dibuat!
+            </div>
+
+            <!-- Warning Box for existing cards -->
+            <div class="warning-box" id="warningBox">
+                <h3><i class="fas fa-exclamation-triangle"></i> Kartu Sudah Ada</h3>
+                <p id="warningMessage"></p>
+                <button type="button" class="btn btn-regenerate" onclick="enableRegenerate()">
+                    <i class="fas fa-redo"></i> Generate Ulang Kartu
+                </button>
+            </div>
+
+            <!-- Info Box -->
+            <div class="info-box" id="infoBox">
+                <h3><i class="fas fa-info-circle"></i> Informasi Penerbitan Kartu</h3>
+                <ul>
+                    <li>Nomor Registrasi akan otomatis dibuat dari database</li>
+                    <li>Format: YYYYMMXXX (Tahun+Bulan+Nomor Urut)</li>
+                    <li>Pastikan foto yang diupload adalah foto formal terbaru</li>
+                    <li>Kartu digital dapat didownload dalam format HD</li>
+                    <li>Data penerbitan akan tersimpan di database sistem</li>
+                </ul>
+            </div>
+
+            <form id="cardForm">
+                <!-- Data Warga Section -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-user"></i>
+                        Data Warga
+                    </h2>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Nomor Registrasi Kartu
+                        </label>
+                        <input type="text" id="regNumber" class="form-input" disabled placeholder="Akan dibuat otomatis">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            NIK
+                        </label>
+                        <input type="text" id="nik" class="form-input" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Nama Lengkap
+                        </label>
+                        <input type="text" id="nama" class="form-input" disabled>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                Blok
+                            </label>
+                            <input type="text" id="blok" class="form-input" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                Nomor Rumah
+                            </label>
+                            <input type="text" id="nomorRumah" class="form-input" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            No. WhatsApp
+                        </label>
+                        <input type="tel" id="whatsapp" class="form-input" disabled>
+                    </div>
+                </div>
+
+                <!-- Upload Foto Section -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-camera"></i>
+                        Foto untuk Kartu
+                    </h2>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Upload Foto Formal (3x4) <span class="required">*</span>
+                        </label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="photo" accept="image/*">
+                            <label for="photo" class="file-input-label">
+                                <i class="fas fa-camera"></i> Pilih Foto
+                            </label>
+                        </div>
+                        <div class="preview-image" id="previewContainer"></div>
+                        
+                        <div class="photo-controls" id="photoControls">
+                            <div class="slider-group">
+                                <div class="slider-label">
+                                    Zoom Foto: <span class="zoom-value" id="zoomValue">100%</span>
+                                </div>
+                                <input type="range" id="photoZoom" min="50" max="200" value="100">
+                            </div>
+                            <div class="position-controls">
+                                <div>
+                                    <div class="slider-label">Posisi Horizontal</div>
+                                    <input type="number" id="photoX" value="0" step="5">
+                                </div>
+                                <div>
+                                    <div class="slider-label">Posisi Vertikal</div>
+                                    <input type="number" id="photoY" value="0" step="5">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button type="button" class="btn btn-generate" id="generateBtn" onclick="generateIDCard()">
+                        <i class="fas fa-id-card"></i> Generate Kartu
+                    </button>
+                    <button type="button" class="btn btn-regenerate" id="regenerateBtn" onclick="regenerateIDCard()">
+                        <i class="fas fa-redo"></i> Generate Ulang
+                    </button>
+                    <button type="button" class="btn btn-download" id="downloadBtn" onclick="downloadIDCard()">
+                        <i class="fas fa-download"></i> Download HD
+                    </button>
+                    <button type="button" class="btn btn-reset" onclick="resetForm()">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Sedang memproses kartu digital...</p>
+                </div>
+            </form>
+
+            <!-- Preview Section -->
+            <div class="preview-section">
+                <div id="idCardCanvas">
+                    <div class="card-background"></div>
+                    <div class="geometric-pattern"></div>
+                    <div class="card-header"></div>
+                    <div class="card-footer"></div>
+                    
+                    <!-- Logos -->
+                    <div class="logo-left">
+                        <img src="maxima.png" alt="Logo Griya Maxima">
+                    </div>
+                    <div class="logo-right">
+                        <img src="sijunjung.png" alt="Logo Sijunjung" style="width: 100%; height: 100%; object-fit: contain; border-radius: 50%;">
+                    </div>
+                    
+                    <div class="card-title">KARTU WARGA</div>
+                    <div class="card-subtitle">Griya Maxima Permai</div>
+                    
+                    <div class="card-content">
+                        <img id="cardPhoto" class="card-photo" style="display: none;">
+                        <div id="cardName" class="card-name"></div>
+                        <div id="cardNIK" class="card-nik"></div>
+                        <div id="cardReg" class="card-reg"></div>
+                        <div id="cardAddress" class="card-address"></div>
+                        <div id="cardQR" class="card-qr"></div>
+                    </div>
+                    
+                    <div class="card-website">www.griyamaximatanabe.com</div>
+                </div>
+                <div class="placeholder-message" id="placeholder">
+                    <p><i class="fas fa-id-card"></i> Preview kartu akan muncul di sini</p>
+                    <p style="font-size: 0.85em; margin-top: 10px;">Cari NIK terlebih dahulu untuk membuat kartu</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-btn">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="https://wa.me/628226890039" class="nav-btn">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <button class="nav-btn" onclick="showSekretariat()">
+                <i class="fas fa-building"></i>
+                <span>Sekretariat</span>
+            </button>
+            <a href="lapor.html" class="nav-btn">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Lapor</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const API_BASE_URL = 'kartu_digital_api.php';
+        
+        // Global variables
+        let uploadedImage = null;
+        let photoSettings = { zoom: 100, x: 0, y: 0 };
+        let currentWargaData = null;
+        let existingCard = null;
+        let isRegenerateMode = false;
+
+        // Function to show Sekretariat info
+        function showSekretariat() {
+            const message = `Kantor Sekretariat:\nKomplek Griya Maxima Permai\nJorong Ganting, Nagari Sijunjung\nKecamatan Sijunjung\nKabupaten Sijunjung\n\nJam Operasional:\nBuka Setiap Hari\n08.00 - 21.00 WIB\n\n*Untuk keperluan mendadak silakan konfirmasi terlebih dahulu\n\nHotline WhatsApp: 0822-6890-039`;
+            alert(message);
+        }
+
+        // Search function with real API call
+        async function searchWarga() {
+            const nikInput = document.getElementById('searchNIK').value;
+            const statusDiv = document.getElementById('searchStatus');
+            const formContainer = document.getElementById('formContainer');
+            const searchBtn = document.getElementById('searchBtn');
+            
+            console.log('Searching for NIK:', nikInput);
+            
+            // Validate NIK
+            if (nikInput.length !== 16) {
+                statusDiv.className = 'search-status error';
+                statusDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> NIK harus 16 digit';
+                formContainer.classList.remove('active');
+                return;
+            }
+
+            // Show loading
+            statusDiv.className = 'search-status loading';
+            statusDiv.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mencari data warga di database...';
+            searchBtn.disabled = true;
+
+            try {
+                // Search for resident data
+                const response = await fetch(`${API_BASE_URL}?action=search&nik=${encodeURIComponent(nikInput)}`, {
+                    method: 'GET',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                const result = await response.json();
+                console.log('Search result:', result);
+                
+                if (result.success) {
+                    currentWargaData = result.data;
+                    
+                    // Check if card already exists
+                    await checkExistingCard(nikInput);
+                    
+                    // Show form
+                    formContainer.classList.add('active');
+                    populateForm(result.data);
+                    
+                    statusDiv.className = 'search-status success';
+                    statusDiv.innerHTML = '<i class="fas fa-check-circle"></i> Data warga ditemukan! Silakan lengkapi foto untuk kartu.';
+                    
+                    // Scroll to form
+                    setTimeout(() => {
+                        document.getElementById('formContainer').scrollIntoView({ behavior: 'smooth' });
+                    }, 300);
+                } else {
+                    statusDiv.className = 'search-status error';
+                    statusDiv.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${result.message}`;
+                    formContainer.classList.remove('active');
+                }
+            } catch (error) {
+                console.error('Error searching data:', error);
+                statusDiv.className = 'search-status error';
+                statusDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Terjadi kesalahan saat mengakses database. Silakan coba lagi.';
+                formContainer.classList.remove('active');
+            } finally {
+                searchBtn.disabled = false;
+            }
+        }
+
+        // Check if card already exists
+        async function checkExistingCard(nik) {
+            try {
+                const response = await fetch(`${API_BASE_URL}?action=check_existing&nik=${encodeURIComponent(nik)}`);
+                const result = await response.json();
+                
+                if (result.success && result.exists) {
+                    existingCard = result.data;
+                    showExistingCardWarning(result.data);
+                    
+                    // Try to load existing card data
+                    await loadExistingCard(nik);
+                } else {
+                    hideExistingCardWarning();
+                    existingCard = null;
+                }
+            } catch (error) {
+                console.error('Error checking existing card:', error);
+                existingCard = null;
+            }
+        }
+
+        // Show warning for existing card
+        function showExistingCardWarning(cardData) {
+            const warningBox = document.getElementById('warningBox');
+            const warningMessage = document.getElementById('warningMessage');
+            
+            const generatedDate = new Date(cardData.generated_at).toLocaleDateString('id-ID');
+            warningMessage.innerHTML = `Warga ini sudah memiliki kartu digital dengan nomor registrasi <strong>${cardData.nomor_registrasi}</strong>, dibuat pada ${generatedDate}. <br>Anda dapat generate ulang untuk memperbarui foto atau data kartu.`;
+            
+            warningBox.classList.add('active');
+        }
+
+        // Hide warning box
+        function hideExistingCardWarning() {
+            document.getElementById('warningBox').classList.remove('active');
+            isRegenerateMode = false;
+            document.getElementById('generateBtn').style.display = 'inline-flex';
+            document.getElementById('regenerateBtn').classList.remove('active');
+        }
+
+        // Enable regenerate mode
+        function enableRegenerate() {
+            isRegenerateMode = true;
+            document.getElementById('generateBtn').style.display = 'none';
+            document.getElementById('regenerateBtn').classList.add('active');
+            document.getElementById('warningBox').classList.remove('active');
+        }
+
+        // Load existing card and display it
+        async function loadExistingCard(nik) {
+            try {
+                const response = await fetch(`${API_BASE_URL}?action=get_card&nik=${encodeURIComponent(nik)}`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    const cardData = result.data;
+                    
+                    // Set registration number
+                    document.getElementById('regNumber').value = cardData.nomor_registrasi;
+                    
+                    // If has photo and QR data, display the card
+                    if (cardData.foto_base64 && cardData.qr_data) {
+                        displayExistingCard(cardData);
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading existing card:', error);
+            }
+        }
+
+        // Display existing card
+        function displayExistingCard(cardData) {
+            // Hide placeholder and show card
+            document.getElementById('placeholder').style.display = 'none';
+            const cardCanvas = document.getElementById('idCardCanvas');
+            cardCanvas.classList.add('active');
+
+            // Set photo
+            const cardPhoto = document.getElementById('cardPhoto');
+            cardPhoto.src = cardData.foto_base64;
+            cardPhoto.style.display = 'block';
+
+            // Set card data
+            document.getElementById('cardName').textContent = cardData.nama_lengkap.toUpperCase();
+            document.getElementById('cardNIK').textContent = 'NIK: ' + cardData.nik;
+            document.getElementById('cardReg').textContent = 'No. Reg: ' + cardData.nomor_registrasi;
+            document.getElementById('cardAddress').textContent = `Blok ${cardData.blok} No. ${cardData.nomor_rumah}`;
+
+            // Restore QR Code
+            const qrContainer = document.getElementById('cardQR');
+            qrContainer.innerHTML = '';
+            
+            try {
+                new QRCode(qrContainer, {
+                    text: cardData.qr_data,
+                    width: 80,
+                    height: 80,
+                    colorDark: "#000000",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            } catch (e) {
+                console.error('Error restoring QR code:', e);
+            }
+
+            // Show download button
+            document.getElementById('downloadBtn').classList.add('active');
+        }
+
+        // Populate form with data
+        function populateForm(data) {
+            document.getElementById('nik').value = data.nik;
+            document.getElementById('nama').value = data.nama;
+            document.getElementById('blok').value = data.blok;
+            document.getElementById('nomorRumah').value = data.nomorRumah;
+            document.getElementById('whatsapp').value = data.whatsapp;
+        }
+
+        // Handle photo upload
+        document.getElementById('photo').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // Validate file size (max 5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('Ukuran file terlalu besar! Maksimal 5MB');
+                    e.target.value = '';
+                    return;
+                }
+
+                // Validate file type
+                if (!file.type.startsWith('image/')) {
+                    alert('File harus berupa gambar!');
+                    e.target.value = '';
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    uploadedImage = event.target.result;
+                    const previewContainer = document.getElementById('previewContainer');
+                    previewContainer.innerHTML = `<img src="${uploadedImage}" alt="Preview" id="previewImg">`;
+                    document.getElementById('photoControls').classList.add('active');
+                    
+                    // Reset photo settings
+                    photoSettings = { zoom: 100, x: 0, y: 0 };
+                    document.getElementById('photoZoom').value = 100;
+                    document.getElementById('zoomValue').textContent = '100%';
+                    document.getElementById('photoX').value = 0;
+                    document.getElementById('photoY').value = 0;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Handle photo controls
+        document.getElementById('photoZoom').addEventListener('input', function(e) {
+            photoSettings.zoom = e.target.value;
+            document.getElementById('zoomValue').textContent = e.target.value + '%';
+            updatePhotoPreview();
+            updateCardPhoto();
+        });
+
+        document.getElementById('photoX').addEventListener('input', function(e) {
+            photoSettings.x = parseInt(e.target.value);
+            updatePhotoPreview();
+            updateCardPhoto();
+        });
+
+        document.getElementById('photoY').addEventListener('input', function(e) {
+            photoSettings.y = parseInt(e.target.value);
+            updatePhotoPreview();
+            updateCardPhoto();
+        });
+
+        function updatePhotoPreview() {
+            if (uploadedImage) {
+                const previewImg = document.getElementById('previewImg');
+                if (previewImg) {
+                    const scale = photoSettings.zoom / 100;
+                    previewImg.style.transform = `scale(${scale}) translate(${photoSettings.x}px, ${photoSettings.y}px)`;
+                }
+            }
+        }
+
+        function updateCardPhoto() {
+            const cardPhoto = document.getElementById('cardPhoto');
+            if (cardPhoto && cardPhoto.style.display !== 'none') {
+                const scale = photoSettings.zoom / 100;
+                if (scale === 1 && photoSettings.x === 0 && photoSettings.y === 0) {
+                    cardPhoto.style.transform = 'translateX(-50%)';
+                    cardPhoto.style.left = '50%';
+                    cardPhoto.style.top = '140px';
+                } else {
+                    cardPhoto.style.transform = `translateX(-50%) scale(${scale})`;
+                    cardPhoto.style.left = `calc(50% + ${photoSettings.x}px)`;
+                    cardPhoto.style.top = `calc(140px + ${photoSettings.y}px)`;
+                }
+            }
+        }
+
+        // Generate new ID card
+        async function generateIDCard() {
+            if (!validateCardGeneration()) return;
+
+            const loadingEl = document.getElementById('loading');
+            const generateBtn = document.getElementById('generateBtn');
+            
+            try {
+                loadingEl.classList.add('active');
+                generateBtn.disabled = true;
+
+                await createCardVisual();
+                
+                // Prepare QR data
+                const qrData = {
+                    nama: currentWargaData.nama,
+                    nik: currentWargaData.nik,
+                    reg: document.getElementById('regNumber').value || 'pending',
+                    blok: currentWargaData.blok,
+                    no: currentWargaData.nomorRumah,
+                    wa: currentWargaData.whatsapp
+                };
+
+                // Save to database
+                const response = await fetch(`${API_BASE_URL}?action=generate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        nik: currentWargaData.nik,
+                        foto_base64: uploadedImage,
+                        qr_data: JSON.stringify(qrData)
+                    })
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    document.getElementById('regNumber').value = result.nomor_registrasi;
+                    document.getElementById('cardReg').textContent = 'No. Reg: ' + result.nomor_registrasi;
+                    
+                    // Update QR with correct registration number
+                    qrData.reg = result.nomor_registrasi;
+                    updateQRCode(qrData);
+                    
+                    showSuccessMessage('Kartu berhasil dibuat! Nomor Registrasi: ' + result.nomor_registrasi);
+                    document.getElementById('downloadBtn').classList.add('active');
+                    hideExistingCardWarning();
+                } else {
+                    alert('Gagal menyimpan kartu: ' + result.message);
+                }
+
+            } catch (error) {
+                console.error('Error generating card:', error);
+                alert('Terjadi kesalahan saat membuat kartu');
+            } finally {
+                loadingEl.classList.remove('active');
+                generateBtn.disabled = false;
+            }
+        }
+
+        // Regenerate existing card
+        async function regenerateIDCard() {
+            if (!validateCardGeneration()) return;
+
+            const loadingEl = document.getElementById('loading');
+            const regenerateBtn = document.getElementById('regenerateBtn');
+            
+            try {
+                loadingEl.classList.add('active');
+                regenerateBtn.disabled = true;
+
+                await createCardVisual();
+                
+                // Prepare QR data with existing registration number
+                const qrData = {
+                    nama: currentWargaData.nama,
+                    nik: currentWargaData.nik,
+                    reg: existingCard.nomor_registrasi,
+                    blok: currentWargaData.blok,
+                    no: currentWargaData.nomorRumah,
+                    wa: currentWargaData.whatsapp
+                };
+
+                // Update database
+                const response = await fetch(`${API_BASE_URL}?action=regenerate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        nik: currentWargaData.nik,
+                        foto_base64: uploadedImage,
+                        qr_data: JSON.stringify(qrData)
+                    })
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    showSuccessMessage('Kartu berhasil di-generate ulang!');
+                    document.getElementById('downloadBtn').classList.add('active');
+                    isRegenerateMode = false;
+                    document.getElementById('generateBtn').style.display = 'inline-flex';
+                    document.getElementById('regenerateBtn').classList.remove('active');
+                } else {
+                    alert('Gagal memperbarui kartu: ' + result.message);
+                }
+
+            } catch (error) {
+                console.error('Error regenerating card:', error);
+                alert('Terjadi kesalahan saat memperbarui kartu');
+            } finally {
+                loadingEl.classList.remove('active');
+                regenerateBtn.disabled = false;
+            }
+        }
+
+        // Validate card generation
+        function validateCardGeneration() {
+            if (!uploadedImage) {
+                alert('Silakan upload foto terlebih dahulu!');
+                return false;
+            }
+            if (!currentWargaData) {
+                alert('Data warga tidak ditemukan!');
+                return false;
+            }
+            return true;
+        }
+
+        // Create card visual
+        async function createCardVisual() {
+            // Hide placeholder and show card
+            document.getElementById('placeholder').style.display = 'none';
+            const cardCanvas = document.getElementById('idCardCanvas');
+            cardCanvas.classList.add('active');
+
+            // Set photo
+            const cardPhoto = document.getElementById('cardPhoto');
+            cardPhoto.src = uploadedImage;
+            cardPhoto.style.display = 'block';
+            updateCardPhoto();
+
+            // Set card data
+            document.getElementById('cardName').textContent = currentWargaData.nama.toUpperCase();
+            document.getElementById('cardNIK').textContent = 'NIK: ' + currentWargaData.nik;
+            
+            // Use existing registration number or show pending
+            let regNumber;
+            if (existingCard && isRegenerateMode) {
+                regNumber = existingCard.nomor_registrasi;
+                document.getElementById('regNumber').value = regNumber;
+            } else {
+                regNumber = 'Generating...';
+            }
+            
+            document.getElementById('cardReg').textContent = 'No. Reg: ' + regNumber;
+            document.getElementById('cardAddress').textContent = `Blok ${currentWargaData.blok} No. ${currentWargaData.nomorRumah}`;
+
+            // Generate QR Code (will be updated after API call)
+            const qrData = {
+                nama: currentWargaData.nama,
+                nik: currentWargaData.nik,
+                reg: regNumber,
+                blok: currentWargaData.blok,
+                no: currentWargaData.nomorRumah,
+                wa: currentWargaData.whatsapp
+            };
+            
+            updateQRCode(qrData);
+        }
+
+        // Update QR Code
+        function updateQRCode(qrData) {
+            const qrContainer = document.getElementById('cardQR');
+            qrContainer.innerHTML = '';
+            
+            new QRCode(qrContainer, {
+                text: JSON.stringify(qrData),
+                width: 80,
+                height: 80,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.M
+            });
+        }
+
+        // Show success message
+        function showSuccessMessage(message) {
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('active');
+            successMsg.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                successMsg.classList.remove('active');
+            }, 5000);
+        }
+
+        // Download ID card
+        function downloadIDCard() {
+            const cardElement = document.getElementById('idCardCanvas');
+            const loadingEl = document.getElementById('loading');
+            
+            if (!cardElement.classList.contains('active')) {
+                alert('Belum ada kartu yang dibuat!');
+                return;
+            }
+
+            loadingEl.classList.add('active');
+            
+            setTimeout(() => {
+                html2canvas(cardElement, {
+                    scale: 4, // High quality
+                    useCORS: true,
+                    allowTaint: true,
+                    logging: false,
+                    backgroundColor: '#ffffff',
+                    width: 350,
+                    height: 550
+                }).then(canvas => {
+                    canvas.toBlob(function(blob) {
+                        const url = URL.createObjectURL(blob);
+                        const link = document.createElement('a');
+                        const nama = currentWargaData.nama.replace(/\s+/g, '_');
+                        const regNumber = document.getElementById('regNumber').value || 'temp';
+                        link.download = `KartuWarga_${nama}_${regNumber}.png`;
+                        link.href = url;
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        URL.revokeObjectURL(url);
+                        
+                        loadingEl.classList.remove('active');
+                    }, 'image/png', 1.0);
+                }).catch(error => {
+                    console.error('Error generating image:', error);
+                    alert('Terjadi kesalahan saat membuat gambar.');
+                    loadingEl.classList.remove('active');
+                });
+            }, 500);
+        }
+
+        // Reset form
+        function resetForm() {
+            if (confirm('Reset form dan mulai dari awal?')) {
+                // Reset search
+                document.getElementById('searchNIK').value = '';
+                document.getElementById('searchStatus').className = 'search-status';
+                document.getElementById('searchStatus').style.display = 'none';
+                
+                // Hide form
+                document.getElementById('formContainer').classList.remove('active');
+                
+                // Reset photo
+                document.getElementById('photo').value = '';
+                document.getElementById('previewContainer').innerHTML = '';
+                document.getElementById('photoControls').classList.remove('active');
+                uploadedImage = null;
+                
+                // Reset photo settings
+                photoSettings = { zoom: 100, x: 0, y: 0 };
+                document.getElementById('photoZoom').value = 100;
+                document.getElementById('zoomValue').textContent = '100%';
+                document.getElementById('photoX').value = 0;
+                document.getElementById('photoY').value = 0;
+                
+                // Hide card and show placeholder
+                document.getElementById('idCardCanvas').classList.remove('active');
+                document.getElementById('placeholder').style.display = 'block';
+                document.getElementById('downloadBtn').classList.remove('active');
+                
+                // Reset buttons
+                document.getElementById('generateBtn').style.display = 'inline-flex';
+                document.getElementById('regenerateBtn').classList.remove('active');
+                
+                // Clear data
+                currentWargaData = null;
+                existingCard = null;
+                isRegenerateMode = false;
+                
+                // Hide warning and success messages
+                document.getElementById('warningBox').classList.remove('active');
+                document.getElementById('successMessage').classList.remove('active');
+                
+                // Clear form fields
+                document.getElementById('regNumber').value = '';
+                document.getElementById('nik').value = '';
+                document.getElementById('nama').value = '';
+                document.getElementById('blok').value = '';
+                document.getElementById('nomorRumah').value = '';
+                document.getElementById('whatsapp').value = '';
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // NIK input validation
+        document.getElementById('searchNIK').addEventListener('input', function(e) {
+            const value = e.target.value;
+            if (!/^\d*$/.test(value)) {
+                e.target.value = value.replace(/\D/g, '');
+            }
+        });
+
+        // Enter key to search
+        document.getElementById('searchNIK').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchWarga();
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Kartu Digital System initialized with database integration');
+            
+            // Auto-focus on NIK input
+            document.getElementById('searchNIK').focus();
+        });
+    </script>
+</body>
+</html>

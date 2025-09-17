@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Warga - PTSP Griya Maxima Permai</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #8B0000, #DC143C, #FF6B6B, #FFB6C1, #FFF5EE);
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .header h1 {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* Notification Alert */
+        .notification-alert {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .notification-alert i {
+            color: #8B0000;
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+
+        .notification-alert span {
+            color: #8B0000;
+            font-weight: bold;
+            font-size: 0.9em;
+            flex: 1;
+        }
+
+        .notification-alert button {
+            background: #8B0000;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            cursor: pointer;
+        }
+
+        /* Search and Filter */
+        .search-filter-section {
+            padding: 15px;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 40px 10px 15px;
+            border: 2px solid #DC143C;
+            border-radius: 25px;
+            font-size: 0.9em;
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #DC143C;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        /* Category Filters */
+        .category-filters {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 5px 0;
+        }
+
+        .category-filters::-webkit-scrollbar {
+            height: 3px;
+        }
+
+        .category-filters::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .category-filters::-webkit-scrollbar-thumb {
+            background: #DC143C;
+            border-radius: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 15px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 20px;
+            font-size: 0.85em;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .filter-btn:hover {
+            border-color: #DC143C;
+            background: #FFF5EE;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            border-color: #DC143C;
+        }
+
+        .filter-btn i {
+            font-size: 0.9em;
+        }
+
+        .filter-btn .badge {
+            background: rgba(255,255,255,0.3);
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 0.75em;
+            margin-left: 5px;
+        }
+
+        .filter-btn.active .badge {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Announcement List */
+        .announcement-list {
+            padding: 15px;
+        }
+
+        .announcement-card {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .announcement-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: #DC143C;
+        }
+
+        .announcement-card.urgent {
+            border-color: #dc3545;
+            background: #fff5f5;
+        }
+
+        .announcement-card.urgent::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: #dc3545;
+        }
+
+        .announcement-card.new::after {
+            content: 'BARU';
+            position: absolute;
+            top: 10px;
+            right: -20px;
+            background: #28a745;
+            color: white;
+            padding: 3px 25px;
+            font-size: 0.7em;
+            font-weight: bold;
+            transform: rotate(45deg);
+        }
+
+        .announcement-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+
+        .announcement-type {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.75em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .type-urgent {
+            background: #dc3545;
+            color: white;
+        }
+
+        .type-info {
+            background: #007bff;
+            color: white;
+        }
+
+        .type-event {
+            background: #28a745;
+            color: white;
+        }
+
+        .type-reminder {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .type-general {
+            background: #6c757d;
+            color: white;
+        }
+
+        .announcement-date {
+            font-size: 0.75em;
+            color: #999;
+        }
+
+        .announcement-title {
+            color: #333;
+            font-size: 1em;
+            font-weight: bold;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .announcement-preview {
+            color: #666;
+            font-size: 0.85em;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .announcement-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+            font-size: 0.8em;
+            color: #999;
+        }
+
+        .announcement-meta i {
+            margin-right: 5px;
+            color: #DC143C;
+        }
+
+        /* Pinned Announcements */
+        .pinned-section {
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .pinned-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            color: #8B0000;
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+
+        .pinned-header i {
+            margin-right: 8px;
+            font-size: 1.1em;
+        }
+
+        .pinned-card {
+            background: white;
+            border: 2px solid #DC143C;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pinned-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(139,0,0,0.2);
+        }
+
+        .pinned-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: #DC143C;
+            font-size: 0.9em;
+        }
+
+        /* Detail Modal */
+        .detail-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .detail-modal.active {
+            display: block;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 20px auto;
+            max-width: 380px;
+            border-radius: 15px;
+            overflow: hidden;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            padding: 20px;
+            position: relative;
+        }
+
+        .modal-header h3 {
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .modal-header p {
+            font-size: 0.8em;
+            opacity: 0.9;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+        }
+
+        .close-modal:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-body h4 {
+            color: #333;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .modal-body .content {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .modal-meta {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .modal-meta-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 0.85em;
+        }
+
+        .modal-meta-item:last-child {
+            border-bottom: none;
+        }
+
+        .modal-meta-item label {
+            color: #999;
+        }
+
+        .modal-meta-item span {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            padding: 15px 20px;
+            background: #f8f9fa;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-btn.primary {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+        }
+
+        .modal-btn.secondary {
+            background: #e9ecef;
+            color: #666;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state i {
+            font-size: 4em;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: #999;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #aaa;
+            font-size: 0.9em;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 400px;
+            width: 100%;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            padding: 15px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            padding: 12px 8px;
+            border-radius: 15px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            transform: translateY(-3px);
+            color: #8B0000;
+        }
+
+        .nav-btn i {
+            display: block;
+            font-size: 1.2em;
+            margin-bottom: 3px;
+        }
+
+        .nav-btn span {
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .app-container {
+                max-width: 100%;
+            }
+            
+            .header {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1><i class="fas fa-bullhorn"></i> Pengumuman Warga</h1>
+            <p>Griya Maxima Permai</p>
+        </div>
+
+        <!-- Notification Alert -->
+        <div class="notification-alert">
+            <div style="display: flex; align-items: center; flex: 1;">
+                <i class="fas fa-bell"></i>
+                <span>Ada 3 pengumuman penting hari ini!</span>
+            </div>
+            <button onclick="scrollToPinned()">Lihat</button>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="search-filter-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Cari pengumuman..." onkeyup="searchAnnouncements()">
+                <button onclick="searchAnnouncements()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+            <div class="category-filters">
+                <button class="filter-btn active" onclick="filterCategory('all', this)">
+                    <i class="fas fa-th"></i>
+                    Semua
+                    <span class="badge">15</span>
+                </button>
+                <button class="filter-btn" onclick="filterCategory('urgent', this)">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Penting
+                    <span class="badge">3</span>
+                </button>
+                <button class="filter-btn" onclick="filterCategory('event', this)">
+                    <i class="fas fa-calendar-check"></i>
+                    Kegiatan
+                    <span class="badge">5</span>
+                </button>
+                <button class="filter-btn" onclick="filterCategory('info', this)">
+                    <i class="fas fa-info-circle"></i>
+                    Informasi
+                    <span class="badge">4</span>
+                </button>
+                <button class="filter-btn" onclick="filterCategory('reminder', this)">
+                    <i class="fas fa-clock"></i>
+                    Pengingat
+                    <span class="badge">3</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Pinned Announcements -->
+        <div class="pinned-section" id="pinnedSection">
+            <div class="pinned-header">
+                <i class="fas fa-thumbtack"></i>
+                Pengumuman Disematkan
+            </div>
+            
+            <div class="pinned-card" onclick="showDetail('1')">
+                <i class="fas fa-thumbtack pinned-icon"></i>
+                <h4 style="color: #333; font-size: 0.95em; margin-bottom: 5px;">
+                    ⚠️ Pemadaman Listrik Terjadwal
+                </h4>
+                <p style="color: #666; font-size: 0.8em;">
+                    PLN akan melakukan pemadaman pada hari Minggu, 2 Feb 2025...
+                </p>
+                <div style="color: #999; font-size: 0.75em; margin-top: 8px;">
+                    <i class="fas fa-clock"></i> 2 jam yang lalu
+                </div>
+            </div>
+
+            <div class="pinned-card" onclick="showDetail('2')">
+                <i class="fas fa-thumbtack pinned-icon"></i>
+                <h4 style="color: #333; font-size: 0.95em; margin-bottom: 5px;">
+                    📢 Jadwal Rapat Bulanan
+                </h4>
+                <p style="color: #666; font-size: 0.8em;">
+                    Rapat rutin akan diadakan pada Senin, 3 Feb 2025 pukul 20.00...
+                </p>
+                <div style="color: #999; font-size: 0.75em; margin-top: 8px;">
+                    <i class="fas fa-clock"></i> 5 jam yang lalu
+                </div>
+            </div>
+        </div>
+
+        <!-- Announcement List -->
+        <div class="announcement-list">
+            <!-- Urgent Announcement -->
+            <div class="announcement-card urgent new" onclick="showDetail('3')">
+                <div class="announcement-header">
+                    <div>
+                        <span class="announcement-type type-urgent">PENTING</span>
+                        <div class="announcement-date">Hari ini, 10:30</div>
+                    </div>
+                </div>
+                <h3 class="announcement-title">Perbaikan Jalan Perumahan Segera Dimulai</h3>
+                <p class="announcement-preview">
+                    Diberitahukan kepada seluruh warga bahwa akan dilakukan perbaikan jalan di Blok A dan B mulai tanggal 5 Februari 2025. Mohon maaf atas ketidaknyamanan...
+                </p>
+                <div class="announcement-meta">
+                    <span><i class="fas fa-user"></i> Pengurus RT</span>
+                    <span><i class="fas fa-eye"></i> 145 dilihat</span>
+                </div>
+            </div>
+
+            <!-- Event Announcement -->
+            <div class="announcement-card new" onclick="showDetail('4')">
+                <div class="announcement-header">
+                    <div>
+                        <span class="announcement-type type-event">KEGIATAN</span>
+                        <div class="announcement-date">Hari ini, 08:00</div>
+                    </div>
+                </div>
+                <h3 class="announcement-title">Senam Sehat Minggu Pagi</h3>
+                <p class="announcement-preview">
+                    Mari ramaikan senam sehat bersama setiap hari Minggu pukul 06.00 WIB di lapangan perumahan. Gratis untuk semua warga...
+                </p>
+                <div class="announcement-meta">
+                    <span><i class="fas fa-user"></i> Seksi Olahraga</span>
+                    <span><i class="fas fa-eye"></i> 89 dilihat</span>
+                </div>
+            </div>
+
+            <!-- Info Announcement -->
+            <div class="announcement-card" onclick="showDetail('5')">
+                <div class="announcement-header">
+                    <div>
+                        <span class="announcement-type type-info">INFO</span>
+                        <div class="announcement-date">Kemarin, 15:45</div>
+                    </div>
+                </div>
+                <h3 class="announcement-title">Update Jadwal Pengambilan Sampah</h3>
+                <p class="announcement-preview">
+                    Mulai bulan Februari, jadwal pengambilan sampah diubah menjadi 3x seminggu: Senin, Rabu, dan Jumat pukul 07.00 - 09.00 WIB...
+                </p>
+                <div class="announcement-meta">
+                    <span><i class="fas fa-user"></i> Seksi Kebersihan</span>
+                    <span><i class="fas fa-eye"></i> 234 dilihat</span>
+                </div>
+            </div>
+
+            <!-- Reminder Announcement -->
+            <div class="announcement-card" onclick="showDetail('6')">
+                <div class="announcement-header">
+                    <div>
+                        <span class="announcement-type type-reminder">PENGINGAT</span>
+                        <div class="announcement-date">2 hari yang lalu</div>
+                    </div>
+                </div>
+                <h3 class="announcement-title">Batas Pembayaran Iuran Bulanan</h3>
+                <p class="announcement-preview">
+                    Mengingatkan kepada warga yang belum membayar iuran bulan Januari 2025 untuk segera melakukan pembayaran sebelum tanggal 31 Januari...
+                </p>
+                <div class="announcement-meta">
+                    <span><i class="fas fa-user"></i> Bendahara</span>
+                    <span><i class="fas fa-eye"></i> 178 dilihat</span>
+                </div>
+            </div>
+
+            <!-- General Announcement -->
+            <div class="announcement-card" onclick="showDetail('7')">
+                <div class="announcement-header">
+                    <div>
+                        <span class="announcement-type type-general">UMUM</span>
+                        <div class="announcement-date">3 hari yang lalu</div>
+                    </div>
+                </div>
+                <h3 class="announcement-title">Tips Hemat Air di Musim Kemarau</h3>
+                <p class="announcement-preview">
+                    Berikut beberapa tips untuk menghemat penggunaan air selama musim kemarau: 1. Gunakan air bekas cucian untuk menyiram tanaman...
+                </p>
+                <div class="announcement-meta">
+                    <span><i class="fas fa-user"></i> Admin</span>
+                    <span><i class="fas fa-eye"></i> 156 dilihat</span>
+                </div>
+            </div>
+
+            <!-- Event Announcement 2 -->
+            <div class="announcement-card" onclick="showDetail('8')">
+                <div class="announcement-header">
+                    <div>
+                        <span class="announcement-type type-event">KEGIATAN</span>
+                        <div class="announcement-date">4 hari yang lalu</div>
+                    </div>
+                </div>
+                <h3 class="announcement-title">Gotong Royong Bulanan</h3>
+                <p class="announcement-preview">
+                    Kegiatan gotong royong bulanan akan dilaksanakan pada hari Minggu, 2 Februari 2025 mulai pukul 07.00 WIB. Fokus kegiatan adalah pembersihan selokan...
+                </p>
+                <div class="announcement-meta">
+                    <span><i class="fas fa-user"></i> Ketua RT</span>
+                    <span><i class="fas fa-eye"></i> 267 dilihat</span>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div style="text-align: center; margin-top: 20px;">
+                <button onclick="loadMore()" style="background: linear-gradient(135deg, #8B0000, #DC143C); color: white; border: none; padding: 12px 30px; border-radius: 25px; font-size: 0.9em; cursor: pointer;">
+                    <i class="fas fa-chevron-down"></i> Muat Lebih Banyak
+                </button>
+            </div>
+        </div>
+
+        <!-- Spacing for bottom nav -->
+        <div style="height: 20px;"></div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="detail-modal" id="detailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-modal" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h3 id="modalCategory">PENGUMUMAN</h3>
+                <p id="modalDate">Hari ini, 10:30</p>
+            </div>
+            
+            <div class="modal-body">
+                <h4 id="modalTitle">Judul Pengumuman</h4>
+                
+                <div class="modal-meta">
+                    <div class="modal-meta-item">
+                        <label>Dari:</label>
+                        <span id="modalFrom">Pengurus RT</span>
+                    </div>
+                    <div class="modal-meta-item">
+                        <label>Kategori:</label>
+                        <span id="modalCategoryType">Penting</span>
+                    </div>
+                    <div class="modal-meta-item">
+                        <label>Dilihat:</label>
+                        <span id="modalViews">145 kali</span>
+                    </div>
+                </div>
+                
+                <div class="content" id="modalContent">
+                    <!-- Content will be inserted here -->
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <button class="modal-btn secondary" onclick="shareAnnouncement()">
+                    <i class="fas fa-share-alt"></i> Bagikan
+                </button>
+                <button class="modal-btn primary" onclick="markAsRead()">
+                    <i class="fas fa-check"></i> Tandai Dibaca
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-btn">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="https://wa.me/628226890039" class="nav-btn">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <button class="nav-btn" onclick="refreshAnnouncements()">
+                <i class="fas fa-sync"></i>
+                <span>Refresh</span>
+            </button>
+            <button class="nav-btn" onclick="toggleNotification()">
+                <i class="fas fa-bell"></i>
+                <span>Notifikasi</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Sample announcement data
+        const announcements = {
+            '1': {
+                category: 'PENTING',
+                type: 'urgent',
+                title: 'Pemadaman Listrik Terjadwal',
+                date: '2 jam yang lalu',
+                from: 'PLN & Pengurus RT',
+                content: `
+                    <p>Kepada Yth. Seluruh Warga Griya Maxima Permai,</p>
+                    <br>
+                    <p>Sehubungan dengan adanya pekerjaan pemeliharaan jaringan listrik oleh PLN, dengan ini kami informasikan akan dilakukan pemadaman listrik dengan detail sebagai berikut:</p>
+                    <br>
+                    <p><strong>Hari/Tanggal:</strong> Minggu, 2 Februari 2025</p>
+                    <p><strong>Waktu:</strong> 09.00 - 15.00 WIB</p>
+                    <p><strong>Area:</strong> Seluruh wilayah perumahan</p>
+                    <br>
+                    <p><strong>Himbauan:</strong></p>
+                    <ul style="padding-left: 20px;">
+                        <li>Harap menyimpan air yang cukup</li>
+                        <li>Charge perangkat elektronik sebelum pemadaman</li>
+                        <li>Matikan peralatan elektronik sensitif</li>
+                        <li>Siapkan penerangan alternatif</li>
+                    </ul>
+                    <br>
+                    <p>Mohon maaf atas ketidaknyamanan yang terjadi. Terima kasih atas perhatian dan kerjasamanya.</p>
+                `,
+                views: 289
+            },
+            '2': {
+                category: 'RAPAT',
+                type: 'reminder',
+                title: 'Jadwal Rapat Bulanan',
+                date: '5 jam yang lalu',
+                from: 'Ketua RT',
+                content: `
+                    <p>Assalamualaikum Wr. Wb.</p>
+                    <br>
+                    <p>Diberitahukan kepada seluruh warga bahwa akan diadakan rapat rutin bulanan dengan agenda:</p>
+                    <br>
+                    <ol style="padding-left: 20px;">
+                        <li>Laporan keuangan bulan Januari 2025</li>
+                        <li>Evaluasi kegiatan bulan lalu</li>
+                        <li>Rencana kegiatan bulan Februari</li>
+                        <li>Pembahasan renovasi pos satpam</li>
+                        <li>Lain-lain</li>
+                    </ol>
+                    <br>
+                    <p><strong>Waktu:</strong> Senin, 3 Februari 2025, Pukul 20.00 WIB</p>
+                    <p><strong>Tempat:</strong> Rumah Bapak Ketua RT</p>
+                    <br>
+                    <p>Kehadiran Bapak/Ibu sangat kami harapkan.</p>
+                    <br>
+                    <p>Wassalamualaikum Wr. Wb.</p>
+                `,
+                views: 234
+            },
+            '3': {
+                category: 'PENTING',
+                type: 'urgent',
+                title: 'Perbaikan Jalan Perumahan Segera Dimulai',
+                date: 'Hari ini, 10:30',
+                from: 'Pengurus RT',
+                content: `
+                    <p>Kepada seluruh warga yang terhormat,</p>
+                    <br>
+                    <p>Diberitahukan bahwa akan dilakukan perbaikan jalan perumahan yang telah lama dinantikan. Pekerjaan ini merupakan hasil dari iuran khusus yang telah dikumpulkan.</p>
+                    <br>
+                    <p><strong>Detail Pekerjaan:</strong></p>
+                    <ul style="padding-left: 20px;">
+                        <li>Lokasi: Jalan utama Blok A dan B</li>
+                        <li>Mulai: 5 Februari 2025</li>
+                        <li>Estimasi selesai: 20 Februari 2025</li>
+                        <li>Kontraktor: PT. Jaya Konstruksi</li>
+                    </ul>
+                    <br>
+                    <p><strong>Dampak selama perbaikan:</strong></p>
+                    <ul style="padding-left: 20px;">
+                        <li>Akses jalan akan dibatasi</li>
+                        <li>Parkir sementara di area yang ditentukan</li>
+                        <li>Kemungkinan ada debu dan kebisingan</li>
+                    </ul>
+                    <br>
+                    <p>Mohon kesabaran dan kerjasamanya. Hasil perbaikan ini akan meningkatkan kenyamanan kita semua.</p>
+                `,
+                views: 145
+            }
+        };
+
+        let currentFilter = 'all';
+
+        // Filter by category
+        function filterCategory(category, element) {
+            currentFilter = category;
+            
+            // Update button states
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            element.classList.add('active');
+            
+            // Filter announcements (implementation would filter the displayed cards)
+            console.log('Filtering by:', category);
+        }
+
+        // Search announcements
+        function searchAnnouncements() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            console.log('Searching for:', searchTerm);
+            // Implementation would filter announcements based on search term
+        }
+
+        // Show announcement detail
+        function showDetail(id) {
+            const announcement = announcements[id];
+            
+            if (announcement) {
+                document.getElementById('modalCategory').textContent = announcement.category;
+                document.getElementById('modalDate').textContent = announcement.date;
+                document.getElementById('modalTitle').textContent = announcement.title;
+                document.getElementById('modalFrom').textContent = announcement.from;
+                document.getElementById('modalCategoryType').textContent = announcement.category;
+                document.getElementById('modalViews').textContent = announcement.views + ' kali';
+                document.getElementById('modalContent').innerHTML = announcement.content;
+                
+                document.getElementById('detailModal').classList.add('active');
+                
+                // Increment view count
+                announcements[id].views++;
+            }
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('detailModal').classList.remove('active');
+        }
+
+        // Share announcement
+        function shareAnnouncement() {
+            const title = document.getElementById('modalTitle').textContent;
+            const text = `Pengumuman: ${title}\n\nLihat selengkapnya di PTSP Griya Maxima Permai`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: title,
+                    text: text
+                });
+            } else {
+                // Fallback - copy to clipboard
+                navigator.clipboard.writeText(text);
+                alert('Link pengumuman telah disalin!');
+            }
+        }
+
+        // Mark as read
+        function markAsRead() {
+            alert('Pengumuman telah ditandai sebagai dibaca');
+            closeModal();
+        }
+
+        // Scroll to pinned section
+        function scrollToPinned() {
+            document.getElementById('pinnedSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Load more announcements
+        function loadMore() {
+            alert('Memuat pengumuman lainnya...');
+            // Implementation would load more announcements
+        }
+
+        // Refresh announcements
+        function refreshAnnouncements() {
+            location.reload();
+        }
+
+        // Toggle notification
+        function toggleNotification() {
+            alert('Notifikasi pengumuman diaktifkan!\n\nAnda akan menerima pemberitahuan untuk:\n• Pengumuman penting\n• Kegiatan mendatang\n• Pengingat pembayaran');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('detailModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Pengumuman Warga loaded successfully');
+        });
+    </script>
+</body>
+</html>

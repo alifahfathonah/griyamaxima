@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kotak Saran Digital - PTSP Griya Maxima Permai</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #8B0000, #DC143C, #FF6B6B, #FFB6C1, #FFF5EE);
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .header h1 {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            padding: 20px;
+            margin: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #DC143C;
+        }
+
+        .info-box h2 {
+            color: #8B0000;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-box p {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+
+        .info-box li {
+            padding: 5px 0;
+            color: #666;
+            font-size: 0.85em;
+        }
+
+        .info-box li i {
+            color: #DC143C;
+            margin-right: 8px;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 2px solid #DC143C;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(139,0,0,0.2);
+        }
+
+        .stat-card i {
+            font-size: 1.5em;
+            color: #DC143C;
+            margin-bottom: 5px;
+        }
+
+        .stat-card h3 {
+            font-size: 1.2em;
+            color: #8B0000;
+            margin: 5px 0;
+        }
+
+        .stat-card p {
+            font-size: 0.75em;
+            color: #999;
+        }
+
+        /* Category Selection */
+        .category-section {
+            padding: 20px;
+        }
+
+        .category-section h2 {
+            color: #8B0000;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .category-card {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .category-card:hover {
+            border-color: #DC143C;
+            background: #FFF5EE;
+            transform: translateY(-3px);
+        }
+
+        .category-card.selected {
+            border-color: #DC143C;
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            box-shadow: 0 3px 10px rgba(139,0,0,0.2);
+        }
+
+        .category-card i {
+            font-size: 1.8em;
+            color: #8B0000;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .category-card h4 {
+            color: #333;
+            font-size: 0.9em;
+            margin-bottom: 3px;
+        }
+
+        .category-card p {
+            color: #999;
+            font-size: 0.7em;
+        }
+
+        /* Form Section */
+        .form-section {
+            padding: 20px;
+        }
+
+        .form-section h2 {
+            color: #8B0000;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #DC143C;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .form-group label span {
+            color: #DC143C;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #DC143C;
+            box-shadow: 0 0 0 3px rgba(220,20,60,0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Identity Toggle */
+        .identity-toggle {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .toggle-btn:hover {
+            border-color: #DC143C;
+            background: #FFF5EE;
+        }
+
+        .toggle-btn.selected {
+            border-color: #DC143C;
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            color: #8B0000;
+            font-weight: bold;
+        }
+
+        .toggle-btn i {
+            margin-right: 5px;
+        }
+
+        /* Priority Level */
+        .priority-level {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .priority-btn {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-size: 0.85em;
+        }
+
+        .priority-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .priority-btn.selected {
+            font-weight: bold;
+            color: white;
+        }
+
+        .priority-btn.low {
+            background: #28a745;
+            border-color: #28a745;
+        }
+
+        .priority-btn.medium {
+            background: #ffc107;
+            border-color: #ffc107;
+            color: #333;
+        }
+
+        .priority-btn.high {
+            background: #dc3545;
+            border-color: #dc3545;
+        }
+
+        /* Attachment Section */
+        .attachment-section {
+            background: #FFF5EE;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .attachment-section h3 {
+            color: #8B0000;
+            font-size: 1em;
+            margin-bottom: 10px;
+        }
+
+        .attachment-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .attachment-btn {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        .attachment-btn:hover {
+            border-color: #DC143C;
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            color: #8B0000;
+        }
+
+        .attachment-btn i {
+            display: block;
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+
+        /* Preview Section */
+        .preview-section {
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            padding: 20px;
+            margin: 20px;
+            border-radius: 15px;
+            border: 2px solid #DC143C;
+            display: none;
+        }
+
+        .preview-section.active {
+            display: block;
+        }
+
+        .preview-section h3 {
+            color: #8B0000;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .preview-content {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        .preview-item {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .preview-item:last-child {
+            border-bottom: none;
+        }
+
+        .preview-item label {
+            font-weight: bold;
+            color: #8B0000;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .preview-item span {
+            color: #333;
+        }
+
+        /* Buttons */
+        .button-group {
+            padding: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139,0,0,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139,0,0,0.4);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37,211,102,0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #666;
+            border: 2px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #e8e8e8;
+            border-color: #ccc;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 400px;
+            width: 100%;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            padding: 15px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            padding: 12px 8px;
+            border-radius: 15px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            transform: translateY(-3px);
+            color: #8B0000;
+        }
+
+        .nav-btn i {
+            display: block;
+            font-size: 1.2em;
+            margin-bottom: 3px;
+        }
+
+        .nav-btn span {
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 350px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-icon {
+            font-size: 3em;
+            color: #25D366;
+            margin-bottom: 15px;
+        }
+
+        .modal h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .modal p {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .modal .btn {
+            width: 100%;
+        }
+
+        /* Character Counter */
+        .char-counter {
+            text-align: right;
+            font-size: 0.8em;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .char-counter.warning {
+            color: #ffc107;
+        }
+
+        .char-counter.danger {
+            color: #dc3545;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 20px;
+            background: #FFF5EE;
+            margin-top: 20px;
+        }
+
+        .faq-section h3 {
+            color: #8B0000;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .faq-question {
+            color: #333;
+            font-weight: bold;
+            font-size: 0.9em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            color: #666;
+            font-size: 0.85em;
+            margin-top: 10px;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .app-container {
+                max-width: 100%;
+            }
+            
+            .header {
+                padding: 15px;
+            }
+            
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .attachment-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1><i class="fas fa-comment-dots"></i> Kotak Saran Digital</h1>
+            <p>Griya Maxima Permai</p>
+        </div>
+
+        <!-- Info Box -->
+        <div class="info-box">
+            <h2><i class="fas fa-lightbulb"></i> Suara Anda Penting!</h2>
+            <p>Sampaikan saran, kritik, atau ide Anda untuk kemajuan lingkungan perumahan kita.</p>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> Dapat disampaikan secara anonim</li>
+                <li><i class="fas fa-check-circle"></i> Langsung terkirim ke WhatsApp pengurus</li>
+                <li><i class="fas fa-check-circle"></i> Semua saran akan ditindaklanjuti</li>
+                <li><i class="fas fa-check-circle"></i> Privasi terjaga dengan baik</li>
+            </ul>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-inbox"></i>
+                <h3>156</h3>
+                <p>Total Saran</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-check-double"></i>
+                <h3>142</h3>
+                <p>Ditindaklanjuti</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-star"></i>
+                <h3>91%</h3>
+                <p>Respon Rate</p>
+            </div>
+        </div>
+
+        <!-- Category Selection -->
+        <div class="category-section">
+            <h2>Pilih Kategori Saran</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="selectCategory('fasilitas', this)">
+                    <i class="fas fa-building"></i>
+                    <h4>Fasilitas</h4>
+                    <p>Sarana & prasarana</p>
+                </div>
+                <div class="category-card" onclick="selectCategory('keamanan', this)">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Keamanan</h4>
+                    <p>Sistem keamanan</p>
+                </div>
+                <div class="category-card" onclick="selectCategory('kebersihan', this)">
+                    <i class="fas fa-broom"></i>
+                    <h4>Kebersihan</h4>
+                    <p>Lingkungan bersih</p>
+                </div>
+                <div class="category-card" onclick="selectCategory('kegiatan', this)">
+                    <i class="fas fa-calendar-check"></i>
+                    <h4>Kegiatan</h4>
+                    <p>Acara warga</p>
+                </div>
+                <div class="category-card" onclick="selectCategory('keuangan', this)">
+                    <i class="fas fa-money-bill"></i>
+                    <h4>Keuangan</h4>
+                    <p>Iuran & dana</p>
+                </div>
+                <div class="category-card" onclick="selectCategory('lainnya', this)">
+                    <i class="fas fa-ellipsis-h"></i>
+                    <h4>Lainnya</h4>
+                    <p>Saran umum</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-section">
+            <h2>Form Saran & Kritik</h2>
+
+            <!-- Identity Toggle -->
+            <div class="form-group">
+                <label>Identitas Pengirim</label>
+                <div class="identity-toggle">
+                    <button type="button" class="toggle-btn" onclick="toggleIdentity('anonim', this)">
+                        <i class="fas fa-user-secret"></i> Anonim
+                    </button>
+                    <button type="button" class="toggle-btn selected" onclick="toggleIdentity('nama', this)">
+                        <i class="fas fa-user"></i> Dengan Nama
+                    </button>
+                </div>
+            </div>
+
+            <!-- Identity Fields -->
+            <div id="identityFields">
+                <div class="form-group">
+                    <label>Nama <span>*</span></label>
+                    <input type="text" id="nama" placeholder="Masukkan nama Anda">
+                </div>
+
+                <div class="form-group">
+                    <label>Nomor Rumah</label>
+                    <input type="text" id="noRumah" placeholder="Contoh: Blok A No. 1">
+                </div>
+
+                <div class="form-group">
+                    <label>No. WhatsApp (Opsional)</label>
+                    <input type="tel" id="noWA" placeholder="08xx-xxxx-xxxx">
+                </div>
+            </div>
+
+            <!-- Category -->
+            <div class="form-group">
+                <label>Kategori <span>*</span></label>
+                <input type="text" id="kategori" placeholder="Pilih kategori di atas" readonly style="background: #f9f9f9;">
+            </div>
+
+            <!-- Subject -->
+            <div class="form-group">
+                <label>Judul/Subjek <span>*</span></label>
+                <input type="text" id="subjek" placeholder="Ringkasan singkat saran Anda" maxlength="100">
+                <div class="char-counter" id="subjekCounter">0/100</div>
+            </div>
+
+            <!-- Message -->
+            <div class="form-group">
+                <label>Isi Saran/Kritik <span>*</span></label>
+                <textarea id="isiSaran" placeholder="Tuliskan saran, kritik, atau ide Anda secara detail..." maxlength="1000"></textarea>
+                <div class="char-counter" id="saranCounter">0/1000</div>
+            </div>
+
+            <!-- Priority Level -->
+            <div class="form-group">
+                <label>Tingkat Prioritas</label>
+                <div class="priority-level">
+                    <button type="button" class="priority-btn" onclick="selectPriority('rendah', this)">
+                        <i class="fas fa-arrow-down"></i> Rendah
+                    </button>
+                    <button type="button" class="priority-btn selected" onclick="selectPriority('sedang', this)">
+                        <i class="fas fa-minus"></i> Sedang
+                    </button>
+                    <button type="button" class="priority-btn" onclick="selectPriority('tinggi', this)">
+                        <i class="fas fa-arrow-up"></i> Tinggi
+                    </button>
+                </div>
+            </div>
+
+            <!-- Attachment Options -->
+            <div class="attachment-section">
+                <h3><i class="fas fa-paperclip"></i> Lampiran (Opsional)</h3>
+                <div class="attachment-options">
+                    <button type="button" class="attachment-btn" onclick="addAttachment('foto')">
+                        <i class="fas fa-camera"></i>
+                        Foto
+                    </button>
+                    <button type="button" class="attachment-btn" onclick="addAttachment('dokumen')">
+                        <i class="fas fa-file-alt"></i>
+                        Dokumen
+                    </button>
+                    <button type="button" class="attachment-btn" onclick="addAttachment('lokasi')">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Lokasi
+                    </button>
+                    <button type="button" class="attachment-btn" onclick="addAttachment('link')">
+                        <i class="fas fa-link"></i>
+                        Link
+                    </button>
+                </div>
+                <div class="form-group" id="attachmentInput" style="display: none; margin-top: 10px;">
+                    <input type="text" id="attachmentValue" placeholder="Masukkan link atau deskripsi lampiran">
+                </div>
+            </div>
+
+            <!-- Expected Response -->
+            <div class="form-group">
+                <label>Harapan Tindak Lanjut</label>
+                <textarea id="harapan" placeholder="Apa yang Anda harapkan dari saran ini? (Opsional)" rows="3"></textarea>
+            </div>
+        </div>
+
+        <!-- Preview Section -->
+        <div class="preview-section" id="previewSection">
+            <h3><i class="fas fa-eye"></i> Preview Pesan WhatsApp</h3>
+            <div class="preview-content" id="previewContent">
+                <!-- Preview content will be inserted here -->
+            </div>
+        </div>
+
+        <!-- Button Group -->
+        <div class="button-group">
+            <button class="btn btn-secondary" onclick="resetForm()">
+                <i class="fas fa-redo"></i> Reset
+            </button>
+            <button class="btn btn-primary" onclick="showPreview()">
+                <i class="fas fa-eye"></i> Preview
+            </button>
+        </div>
+
+        <div class="button-group" id="sendButtons" style="display: none;">
+            <button class="btn btn-secondary" onclick="editForm()">
+                <i class="fas fa-edit"></i> Edit
+            </button>
+            <button class="btn btn-whatsapp" onclick="sendToWhatsApp()">
+                <i class="fab fa-whatsapp"></i> Kirim
+            </button>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <h3><i class="fas fa-question-circle"></i> Pertanyaan Umum</h3>
+            
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    Apakah saran saya pasti ditindaklanjuti?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Ya, setiap saran yang masuk akan ditinjau oleh pengurus. Saran dengan prioritas tinggi akan segera ditindaklanjuti, sedangkan saran lainnya akan dibahas dalam rapat rutin.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    Bagaimana jika saya ingin anonim?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Anda bisa memilih opsi "Anonim" pada form. Identitas Anda tidak akan ditampilkan, namun saran Anda tetap akan diproses dengan serius.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    Ke mana saran saya akan dikirim?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Saran akan langsung terkirim ke WhatsApp grup pengurus RT untuk ditindaklanjuti. Anda juga akan mendapat salinan pesan jika mencantumkan nomor WhatsApp.
+                </div>
+            </div>
+        </div>
+
+        <!-- Spacing for bottom nav -->
+        <div style="height: 20px;"></div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-btn">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="https://wa.me/628226890039" class="nav-btn">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <button class="nav-btn" onclick="showHistory()">
+                <i class="fas fa-history"></i>
+                <span>Riwayat</span>
+            </button>
+            <a href="lapor.html" class="nav-btn">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Lapor</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <i class="fab fa-whatsapp modal-icon"></i>
+            <h3>Saran Terkirim!</h3>
+            <p>Saran Anda telah berhasil dikirim melalui WhatsApp. Terima kasih atas partisipasi Anda untuk kemajuan lingkungan kita.</p>
+            <button class="btn btn-primary" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let selectedCategory = '';
+        let selectedPriority = 'sedang';
+        let isAnonymous = false;
+        let attachmentType = '';
+        const WHATSAPP_NUMBER = '628226890039'; // Nomor WhatsApp pengurus
+
+        // Toggle Identity
+        function toggleIdentity(type, element) {
+            isAnonymous = (type === 'anonim');
+            
+            // Update button states
+            document.querySelectorAll('.toggle-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            
+            // Show/hide identity fields
+            document.getElementById('identityFields').style.display = isAnonymous ? 'none' : 'block';
+        }
+
+        // Select Category
+        function selectCategory(category, element) {
+            selectedCategory = category;
+            
+            // Update UI
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            
+            // Update category field
+            const categoryNames = {
+                'fasilitas': 'Fasilitas & Sarana',
+                'keamanan': 'Keamanan Lingkungan',
+                'kebersihan': 'Kebersihan',
+                'kegiatan': 'Kegiatan Warga',
+                'keuangan': 'Keuangan',
+                'lainnya': 'Lainnya'
+            };
+            
+            document.getElementById('kategori').value = categoryNames[category] || '';
+        }
+
+        // Select Priority
+        function selectPriority(priority, element) {
+            selectedPriority = priority;
+            
+            // Update UI
+            document.querySelectorAll('.priority-btn').forEach(btn => {
+                btn.classList.remove('selected', 'low', 'medium', 'high');
+            });
+            
+            element.classList.add('selected');
+            if (priority === 'rendah') element.classList.add('low');
+            else if (priority === 'sedang') element.classList.add('medium');
+            else if (priority === 'tinggi') element.classList.add('high');
+        }
+
+        // Add Attachment
+        function addAttachment(type) {
+            attachmentType = type;
+            const attachmentInput = document.getElementById('attachmentInput');
+            const attachmentValue = document.getElementById('attachmentValue');
+            
+            attachmentInput.style.display = 'block';
+            
+            // Update placeholder based on type
+            const placeholders = {
+                'foto': 'Masukkan link foto atau deskripsi',
+                'dokumen': 'Masukkan link dokumen Google Drive',
+                'lokasi': 'Masukkan alamat lokasi atau koordinat',
+                'link': 'Masukkan URL referensi'
+            };
+            
+            attachmentValue.placeholder = placeholders[type] || 'Masukkan informasi lampiran';
+        }
+
+        // Character Counter
+        document.getElementById('subjek').addEventListener('input', function() {
+            const length = this.value.length;
+            const counter = document.getElementById('subjekCounter');
+            counter.textContent = `${length}/100`;
+            
+            if (length > 80) counter.classList.add('warning');
+            if (length >= 100) counter.classList.add('danger');
+        });
+
+        document.getElementById('isiSaran').addEventListener('input', function() {
+            const length = this.value.length;
+            const counter = document.getElementById('saranCounter');
+            counter.textContent = `${length}/1000`;
+            
+            if (length > 800) counter.classList.add('warning');
+            if (length >= 1000) counter.classList.add('danger');
+        });
+
+        // Toggle FAQ
+        function toggleFAQ(element) {
+            element.classList.toggle('active');
+        }
+
+        // Show Preview
+        function showPreview() {
+            // Validate required fields
+            const kategori = document.getElementById('kategori').value;
+            const subjek = document.getElementById('subjek').value;
+            const isiSaran = document.getElementById('isiSaran').value;
+            
+            if (!kategori || !subjek || !isiSaran) {
+                alert('Mohon lengkapi kategori, judul, dan isi saran!');
+                return;
+            }
+            
+            if (!isAnonymous) {
+                const nama = document.getElementById('nama').value;
+                if (!nama) {
+                    alert('Mohon masukkan nama Anda atau pilih mode Anonim!');
+                    return;
+                }
+            }
+            
+            // Build preview content
+            const previewContent = buildPreviewContent();
+            document.getElementById('previewContent').innerHTML = previewContent;
+            
+            // Show preview section
+            document.getElementById('previewSection').classList.add('active');
+            
+            // Show send buttons
+            document.getElementById('sendButtons').style.display = 'flex';
+            
+            // Scroll to preview
+            document.getElementById('previewSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Build Preview Content
+        function buildPreviewContent() {
+            const nama = isAnonymous ? 'ANONIM' : document.getElementById('nama').value;
+            const noRumah = document.getElementById('noRumah').value;
+            const kategori = document.getElementById('kategori').value;
+            const subjek = document.getElementById('subjek').value;
+            const isiSaran = document.getElementById('isiSaran').value;
+            const harapan = document.getElementById('harapan').value;
+            const attachment = document.getElementById('attachmentValue').value;
+            
+            let priorityText = '';
+            if (selectedPriority === 'rendah') priorityText = '🟢 RENDAH';
+            else if (selectedPriority === 'sedang') priorityText = '🟡 SEDANG';
+            else if (selectedPriority === 'tinggi') priorityText = '🔴 TINGGI';
+            
+            let html = `
+                <div class="preview-item">
+                    <label>📋 KOTAK SARAN DIGITAL</label>
+                    <span>Griya Maxima Permai</span>
+                </div>
+                <div class="preview-item">
+                    <label>👤 Pengirim:</label>
+                    <span>${nama}${noRumah ? ' - ' + noRumah : ''}</span>
+                </div>
+                <div class="preview-item">
+                    <label>📂 Kategori:</label>
+                    <span>${kategori}</span>
+                </div>
+                <div class="preview-item">
+                    <label>📝 Subjek:</label>
+                    <span>${subjek}</span>
+                </div>
+                <div class="preview-item">
+                    <label>💬 Isi Saran:</label>
+                    <span>${isiSaran}</span>
+                </div>
+                <div class="preview-item">
+                    <label>⚠️ Prioritas:</label>
+                    <span>${priorityText}</span>
+                </div>
+            `;
+            
+            if (harapan) {
+                html += `
+                    <div class="preview-item">
+                        <label>🎯 Harapan:</label>
+                        <span>${harapan}</span>
+                    </div>
+                `;
+            }
+            
+            if (attachment) {
+                html += `
+                    <div class="preview-item">
+                        <label>📎 Lampiran:</label>
+                        <span>${attachment}</span>
+                    </div>
+                `;
+            }
+            
+            html += `
+                <div class="preview-item">
+                    <label>⏰ Waktu:</label>
+                    <span>${new Date().toLocaleString('id-ID')}</span>
+                </div>
+            `;
+            
+            return html;
+        }
+
+        // Edit Form
+        function editForm() {
+            document.getElementById('previewSection').classList.remove('active');
+            document.getElementById('sendButtons').style.display = 'none';
+            
+            // Scroll back to form
+            document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Send to WhatsApp
+        function sendToWhatsApp() {
+            // Build WhatsApp message
+            const nama = isAnonymous ? 'ANONIM' : document.getElementById('nama').value;
+            const noRumah = document.getElementById('noRumah').value;
+            const noWA = document.getElementById('noWA').value;
+            const kategori = document.getElementById('kategori').value;
+            const subjek = document.getElementById('subjek').value;
+            const isiSaran = document.getElementById('isiSaran').value;
+            const harapan = document.getElementById('harapan').value;
+            const attachment = document.getElementById('attachmentValue').value;
+            
+            let priorityEmoji = '';
+            if (selectedPriority === 'rendah') priorityEmoji = '🟢';
+            else if (selectedPriority === 'sedang') priorityEmoji = '🟡';
+            else if (selectedPriority === 'tinggi') priorityEmoji = '🔴';
+            
+            // Format message for WhatsApp
+            let message = `*📋 KOTAK SARAN DIGITAL*\n`;
+            message += `_Griya Maxima Permai_\n\n`;
+            message += `*Pengirim:* ${nama}${noRumah ? ' - ' + noRumah : ''}\n`;
+            if (noWA && !isAnonymous) message += `*Kontak:* ${noWA}\n`;
+            message += `*Kategori:* ${kategori}\n`;
+            message += `*Prioritas:* ${priorityEmoji} ${selectedPriority.toUpperCase()}\n\n`;
+            message += `*Subjek:* ${subjek}\n\n`;
+            message += `*Isi Saran/Kritik:*\n${isiSaran}\n\n`;
+            
+            if (harapan) {
+                message += `*Harapan Tindak Lanjut:*\n${harapan}\n\n`;
+            }
+            
+            if (attachment) {
+                message += `*Lampiran:* ${attachment}\n\n`;
+            }
+            
+            message += `_Dikirim pada: ${new Date().toLocaleString('id-ID')}_\n`;
+            message += `\n---\n_Pesan ini dikirim melalui Kotak Saran Digital PTSP Griya Maxima Permai_`;
+            
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Create WhatsApp URL
+            const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            
+            // Save to localStorage (for history feature)
+            saveSuggestionHistory({
+                timestamp: new Date().toISOString(),
+                nama: nama,
+                kategori: kategori,
+                subjek: subjek,
+                isiSaran: isiSaran,
+                prioritas: selectedPriority,
+                status: 'Terkirim'
+            });
+            
+            // Open WhatsApp
+            window.open(whatsappURL, '_blank');
+            
+            // Show success modal
+            setTimeout(() => {
+                document.getElementById('successModal').classList.add('active');
+                resetForm();
+            }, 1000);
+        }
+
+        // Save Suggestion History
+        function saveSuggestionHistory(data) {
+            let history = JSON.parse(localStorage.getItem('suggestionHistory') || '[]');
+            history.unshift(data);
+            
+            // Keep only last 50 entries
+            if (history.length > 50) {
+                history = history.slice(0, 50);
+            }
+            
+            localStorage.setItem('suggestionHistory', JSON.stringify(history));
+        }
+
+        // Show History
+        function showHistory() {
+            const history = JSON.parse(localStorage.getItem('suggestionHistory') || '[]');
+            
+            if (history.length === 0) {
+                alert('Belum ada riwayat saran yang dikirim.');
+                return;
+            }
+            
+            let historyText = 'RIWAYAT SARAN TERAKHIR:\n\n';
+            history.slice(0, 5).forEach((item, index) => {
+                const date = new Date(item.timestamp).toLocaleDateString('id-ID');
+                historyText += `${index + 1}. ${date}\n`;
+                historyText += `   ${item.subjek}\n`;
+                historyText += `   Kategori: ${item.kategori}\n`;
+                historyText += `   Status: ${item.status}\n\n`;
+            });
+            
+            alert(historyText);
+        }
+
+        // Reset Form
+        function resetForm() {
+            // Reset all form fields
+            document.getElementById('nama').value = '';
+            document.getElementById('noRumah').value = '';
+            document.getElementById('noWA').value = '';
+            document.getElementById('kategori').value = '';
+            document.getElementById('subjek').value = '';
+            document.getElementById('isiSaran').value = '';
+            document.getElementById('harapan').value = '';
+            document.getElementById('attachmentValue').value = '';
+            
+            // Reset counters
+            document.getElementById('subjekCounter').textContent = '0/100';
+            document.getElementById('saranCounter').textContent = '0/1000';
+            document.getElementById('subjekCounter').classList.remove('warning', 'danger');
+            document.getElementById('saranCounter').classList.remove('warning', 'danger');
+            
+            // Reset selections
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            document.querySelectorAll('.priority-btn').forEach(btn => {
+                btn.classList.remove('selected', 'low', 'medium', 'high');
+            });
+            
+            // Reset to default priority
+            const defaultPriorityBtn = document.querySelector('.priority-btn');
+            if (defaultPriorityBtn) {
+                selectPriority('sedang', defaultPriorityBtn);
+            }
+            
+            // Hide preview and attachment input
+            document.getElementById('previewSection').classList.remove('active');
+            document.getElementById('sendButtons').style.display = 'none';
+            document.getElementById('attachmentInput').style.display = 'none';
+            
+            // Reset variables
+            selectedCategory = '';
+            selectedPriority = 'sedang';
+            attachmentType = '';
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Close Modal
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default identity to "Dengan Nama"
+            toggleIdentity('nama', document.querySelector('.toggle-btn.selected'));
+            
+            console.log('Kotak Saran Digital loaded successfully');
+        });
+    </script>
+</body>
+</html>

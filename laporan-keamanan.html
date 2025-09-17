@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Keamanan Lingkungan - PTSP Griya Maxima Permai</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #8B0000, #DC143C, #FF6B6B, #FFB6C1, #FFF5EE);
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .header h1 {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 0.85em;
+            opacity: 0.9;
+            color: #FFD700;
+        }
+
+        /* Emergency Banner */
+        .emergency-banner {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 15px;
+            margin: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(255,165,0,0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .emergency-banner h3 {
+            color: #8B0000;
+            font-size: 1em;
+            margin-bottom: 10px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .emergency-contact {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .emergency-btn {
+            background: #8B0000;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 0.9em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+
+        .emergency-btn:hover {
+            background: #DC143C;
+            transform: scale(1.1);
+        }
+
+        /* Form Container */
+        .form-container {
+            padding: 20px;
+        }
+
+        .form-section {
+            background: #FFF5EE;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid #DC143C;
+        }
+
+        .form-section h2 {
+            color: #8B0000;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-section h2 i {
+            font-size: 1.2em;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group label .required {
+            color: #DC143C;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #DC143C;
+            outline: none;
+            box-shadow: 0 0 5px rgba(220,20,60,0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Priority Selection */
+        .priority-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .priority-item {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .priority-item input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .priority-item label {
+            cursor: pointer;
+            display: block;
+            font-weight: normal !important;
+        }
+
+        .priority-item.low {
+            background: #FFF8DC;
+        }
+
+        .priority-item.medium {
+            background: #FFE4B5;
+        }
+
+        .priority-item.high {
+            background: #FFB6C1;
+        }
+
+        .priority-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .priority-item input[type="radio"]:checked + label {
+            font-weight: bold !important;
+        }
+
+        .priority-item input[type="radio"]:checked ~ .priority-indicator {
+            display: block;
+        }
+
+        .priority-indicator {
+            display: none;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #DC143C;
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            line-height: 25px;
+        }
+
+        .priority-item i {
+            font-size: 1.5em;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .priority-item.low i { color: #4CAF50; }
+        .priority-item.medium i { color: #FFA500; }
+        .priority-item.high i { color: #DC143C; }
+
+        /* Category Grid */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .category-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-item:hover {
+            border-color: #DC143C;
+            background: #FFF5EE;
+        }
+
+        .category-item input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .category-item label {
+            cursor: pointer;
+            flex: 1;
+            font-weight: normal !important;
+            margin: 0;
+        }
+
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed #DC143C;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .file-upload:hover {
+            background: #FFF5EE;
+            border-color: #8B0000;
+        }
+
+        .file-upload i {
+            font-size: 2em;
+            color: #DC143C;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .file-upload p {
+            color: #666;
+            font-size: 0.85em;
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-preview {
+            margin-top: 10px;
+            display: none;
+        }
+
+        .file-preview img {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #FFE4E1, #FFF5EE);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #FFD700;
+        }
+
+        .info-box h3 {
+            color: #8B0000;
+            font-size: 1em;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-box p {
+            color: #666;
+            font-size: 0.85em;
+            line-height: 1.5;
+        }
+
+        /* Submit Button */
+        .submit-section {
+            padding: 20px;
+            background: white;
+            position: sticky;
+            bottom: 80px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(139,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139,0,0,0.4);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px;
+            text-align: center;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 400px;
+            width: 100%;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            padding: 15px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            padding: 12px 8px;
+            border-radius: 15px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            transform: translateY(-3px);
+            color: #8B0000;
+        }
+
+        .nav-btn i {
+            display: block;
+            font-size: 1.2em;
+            margin-bottom: 3px;
+        }
+
+        .nav-btn span {
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .app-container {
+                max-width: 100%;
+            }
+            
+            .header {
+                padding: 15px;
+            }
+            
+            .form-container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1>Laporan Keamanan Lingkungan</h1>
+            <p>Laporkan gangguan keamanan 24 jam</p>
+        </div>
+
+        <!-- Emergency Banner -->
+        <div class="emergency-banner">
+            <h3><i class="fas fa-exclamation-triangle"></i> DARURAT?</h3>
+            <div class="emergency-contact">
+                <a href="tel:110" class="emergency-btn">
+                    <i class="fas fa-phone"></i> Polisi 110
+                </a>
+                <a href="https://wa.me/628226890039?text=DARURAT!%20" class="emergency-btn">
+                    <i class="fab fa-whatsapp"></i> Keamanan GMP
+                </a>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div class="success-message" id="successMessage">
+            <i class="fas fa-check-circle"></i>
+            <h3>Laporan Terkirim!</h3>
+            <p>Tim keamanan akan segera menindaklanjuti</p>
+        </div>
+
+        <!-- Form Container -->
+        <div class="form-container">
+            <!-- Info Box -->
+            <div class="info-box">
+                <h3><i class="fas fa-shield-alt"></i> Layanan Laporan Keamanan</h3>
+                <p>Laporkan segera jika Anda melihat atau mengalami:</p>
+                <ul style="margin-top: 10px; margin-left: 20px; font-size: 0.85em; color: #666;">
+                    <li>Aktivitas mencurigakan</li>
+                    <li>Gangguan ketertiban</li>
+                    <li>Ancaman keamanan</li>
+                    <li>Kerusakan fasilitas keamanan</li>
+                </ul>
+                <p style="margin-top: 10px; font-weight: bold;">Laporan Anda akan ditangani dengan cepat dan rahasia.</p>
+            </div>
+
+            <!-- Form -->
+            <form id="securityForm">
+                <!-- Tingkat Prioritas -->
+                <div class="form-section">
+                    <h2><i class="fas fa-exclamation-circle"></i> Tingkat Prioritas</h2>
+                    
+                    <div class="priority-grid">
+                        <div class="priority-item low">
+                            <input type="radio" id="low" name="prioritas" value="rendah" checked>
+                            <label for="low">
+                                <i class="fas fa-info-circle"></i>
+                                <div>Rendah</div>
+                                <small style="font-size: 0.75em; color: #666;">Informasi umum</small>
+                            </label>
+                            <div class="priority-indicator">✓</div>
+                        </div>
+                        
+                        <div class="priority-item medium">
+                            <input type="radio" id="medium" name="prioritas" value="sedang">
+                            <label for="medium">
+                                <i class="fas fa-exclamation"></i>
+                                <div>Sedang</div>
+                                <small style="font-size: 0.75em; color: #666;">Perlu tindakan</small>
+                            </label>
+                            <div class="priority-indicator">✓</div>
+                        </div>
+                        
+                        <div class="priority-item high">
+                            <input type="radio" id="high" name="prioritas" value="tinggi">
+                            <label for="high">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <div>Tinggi</div>
+                                <small style="font-size: 0.75em; color: #666;">Darurat/Mendesak</small>
+                            </label>
+                            <div class="priority-indicator">✓</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kategori Laporan -->
+                <div class="form-section">
+                    <h2><i class="fas fa-list-alt"></i> Kategori Laporan</h2>
+                    
+                    <div class="category-grid">
+                        <div class="category-item">
+                            <input type="checkbox" id="cat1" name="kategori" value="pencurian">
+                            <label for="cat1">Pencurian/Kehilangan</label>
+                        </div>
+                        
+                        <div class="category-item">
+                            <input type="checkbox" id="cat2" name="kategori" value="gangguan">
+                            <label for="cat2">Gangguan Ketertiban</label>
+                        </div>
+                        
+                        <div class="category-item">
+                            <input type="checkbox" id="cat3" name="kategori" value="mencurigakan">
+                            <label for="cat3">Aktivitas Mencurigakan</label>
+                        </div>
+                        
+                        <div class="category-item">
+                            <input type="checkbox" id="cat4" name="kategori" value="kerusakan">
+                            <label for="cat4">Kerusakan Properti</label>
+                        </div>
+                        
+                        <div class="category-item">
+                            <input type="checkbox" id="cat5" name="kategori" value="kebisingan">
+                            <label for="cat5">Kebisingan Berlebih</label>
+                        </div>
+                        
+                        <div class="category-item">
+                            <input type="checkbox" id="cat6" name="kategori" value="parkir">
+                            <label for="cat6">Masalah Parkir</label>
+                        </div>
+                        
+                        <div class="category-item">
+                            <input type="checkbox" id="cat7" name="kategori" value="cctv">
+                            <label for="cat7">CCTV/Lampu Rusak</label>
+                        </div>
+                        
+                        <div class="category-item">
+                            <input type="checkbox" id="cat8" name="kategori" value="lainnya">
+                            <label for="cat8">Lainnya</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detail Kejadian -->
+                <div class="form-section">
+                    <h2><i class="fas fa-file-alt"></i> Detail Kejadian</h2>
+                    
+                    <div class="form-group">
+                        <label>Lokasi Kejadian <span class="required">*</span></label>
+                        <input type="text" name="lokasi" required placeholder="Contoh: Depan rumah B-12, Area parkir, dll">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Waktu Kejadian <span class="required">*</span></label>
+                        <input type="datetime-local" name="waktu_kejadian" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Deskripsi Kejadian <span class="required">*</span></label>
+                        <textarea name="deskripsi" required placeholder="Jelaskan detail kejadian, ciri-ciri pelaku (jika ada), kronologi, dll..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Saksi (jika ada)</label>
+                        <input type="text" name="saksi" placeholder="Nama dan no. rumah saksi">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kerugian/Dampak</label>
+                        <textarea name="kerugian" rows="3" placeholder="Jelaskan kerugian material atau dampak yang ditimbulkan..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Link Bukti -->
+                <div class="form-section">
+                    <h2><i class="fas fa-link"></i> Link Bukti (Opsional)</h2>
+                    
+                    <div class="info-box" style="margin-bottom: 15px;">
+                        <p style="font-size: 0.85em;"><i class="fas fa-info-circle"></i> Upload foto/video ke Google Drive Anda, lalu bagikan linknya di sini</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Link Google Drive</label>
+                        <input type="url" name="link_bukti" placeholder="https://drive.google.com/...">
+                        <small style="display: block; margin-top: 5px; color: #666; font-size: 0.8em;">
+                            Pastikan link dapat diakses oleh pengurus (set ke "Anyone with the link")
+                        </small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Keterangan Bukti</label>
+                        <textarea name="keterangan_bukti" rows="2" placeholder="Jelaskan isi foto/video yang dilampirkan..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Data Pelapor -->
+                <div class="form-section">
+                    <h2><i class="fas fa-user"></i> Data Pelapor</h2>
+                    
+                    <div class="form-group">
+                        <label>Nama <span class="required">*</span></label>
+                        <input type="text" name="nama" required placeholder="Nama lengkap">
+                    </div>
+
+                    <div class="form-group">
+                        <label>No. Rumah <span class="required">*</span></label>
+                        <input type="text" name="no_rumah" required placeholder="Contoh: C-15">
+                    </div>
+
+                    <div class="form-group">
+                        <label>No. HP/WA <span class="required">*</span></label>
+                        <input type="tel" name="hp" required placeholder="08xx-xxxx-xxxx">
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="anonim" name="anonim" style="width: auto; margin-right: 5px;">
+                            Rahasiakan identitas saya
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Tindakan yang Diharapkan -->
+                <div class="form-section">
+                    <h2><i class="fas fa-hand-point-right"></i> Tindakan yang Diharapkan</h2>
+                    
+                    <div class="form-group">
+                        <textarea name="tindakan" placeholder="Jelaskan tindakan apa yang Anda harapkan dari tim keamanan..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="submit-section">
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        Kirim Laporan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-container">
+            <button class="nav-btn" onclick="window.location.href='index.html'">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </button>
+            <a href="https://wa.me/628226890039" class="nav-btn">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <button class="nav-btn" onclick="showSekretariat()">
+                <i class="fas fa-building"></i>
+                <span>Sekretariat</span>
+            </button>
+            <a href="lapor.html" class="nav-btn">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Lapor</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Configuration - Ganti dengan URL Apps Script Anda
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';
+        
+        // Show Sekretariat Info
+        function showSekretariat() {
+            const message = `Kantor Sekretariat:\nKomplek Griya Maxima Permai\nJorong Ganting, Nagari Sijunjung\nKecamatan Sijunjung\nKabupaten Sijunjung\n\nJam Operasional:\nBuka Setiap Hari\n08.00 - 21.00 WIB\n\n*Untuk keperluan mendadak silakan konfirmasi terlebih dahulu\n\nHotline WhatsApp: 0822-6890-039`;
+            alert(message);
+        }
+
+        // Format data for WhatsApp
+        function formatDataForWhatsApp(formData) {
+            let urgencyIcon = '';
+            let urgencyText = '';
+            
+            if (formData.prioritas === 'tinggi') {
+                urgencyIcon = '🚨';
+                urgencyText = 'DARURAT';
+            } else if (formData.prioritas === 'sedang') {
+                urgencyIcon = '⚠️';
+                urgencyText = 'PENTING';
+            } else {
+                urgencyIcon = '📋';
+                urgencyText = 'INFORMASI';
+            }
+
+            const timestamp = new Date().toLocaleString('id-ID');
+            
+            let message = `${urgencyIcon} *LAPORAN KEAMANAN ${urgencyText}*\n`;
+            message += `========================\n\n`;
+            message += `📅 *Waktu Laporan:* ${timestamp}\n`;
+            message += `👤 *Pelapor:* ${formData.nama}\n`;
+            message += `🏠 *No. Rumah:* ${formData.no_rumah}\n`;
+            message += `📱 *Kontak:* ${formData.hp}\n\n`;
+            message += `📍 *DETAIL KEJADIAN*\n`;
+            message += `------------------------\n`;
+            message += `⏰ *Waktu Kejadian:* ${formData.waktu_kejadian}\n`;
+            message += `📌 *Lokasi:* ${formData.lokasi}\n`;
+            message += `🏷️ *Kategori:* ${formData.kategori}\n\n`;
+            message += `📝 *Deskripsi:*\n${formData.deskripsi}\n\n`;
+            
+            if (formData.saksi) {
+                message += `👥 *Saksi:* ${formData.saksi}\n`;
+            }
+            
+            if (formData.kerugian) {
+                message += `💰 *Kerugian/Dampak:* ${formData.kerugian}\n`;
+            }
+            
+            if (formData.link_bukti) {
+                message += `\n📎 *Link Bukti:* ${formData.link_bukti}\n`;
+                if (formData.keterangan_bukti) {
+                    message += `📄 *Keterangan:* ${formData.keterangan_bukti}\n`;
+                }
+            }
+            
+            if (formData.tindakan) {
+                message += `\n🎯 *Tindakan Diharapkan:*\n${formData.tindakan}\n`;
+            }
+            
+            message += `\n========================\n`;
+            message += `_Dikirim melalui website PTSP Griya Maxima Permai_`;
+            
+            return message;
+        }
+
+        // Collect form data
+        function collectFormData() {
+            const form = document.getElementById('securityForm');
+            const formData = {};
+            
+            // Get priority
+            formData.prioritas = document.querySelector('input[name="prioritas"]:checked').value;
+            
+            // Get categories
+            const categories = Array.from(document.querySelectorAll('input[name="kategori"]:checked'))
+                .map(cb => cb.nextElementSibling.textContent)
+                .join(', ');
+            formData.kategori = categories || 'Tidak dikategorikan';
+            
+            // Get other fields
+            formData.lokasi = form.lokasi.value;
+            formData.waktu_kejadian = new Date(form.waktu_kejadian.value).toLocaleString('id-ID');
+            formData.deskripsi = form.deskripsi.value;
+            formData.saksi = form.saksi.value;
+            formData.kerugian = form.kerugian.value;
+            formData.link_bukti = form.link_bukti.value;
+            formData.keterangan_bukti = form.keterangan_bukti.value;
+            formData.nama = form.nama.value;
+            formData.no_rumah = form.no_rumah.value;
+            formData.hp = form.hp.value;
+            formData.anonim = document.getElementById('anonim').checked;
+            formData.tindakan = form.tindakan.value;
+            formData.timestamp = new Date().toISOString();
+            
+            return formData;
+        }
+
+        // Submit to Google Sheets via Apps Script
+        async function submitToGoogleSheets(formData) {
+            try {
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // Important for Apps Script
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                // Since mode is no-cors, we can't read the response
+                // Assume success if no error is thrown
+                return true;
+            } catch (error) {
+                console.error('Error submitting to Google Sheets:', error);
+                return false;
+            }
+        }
+
+        // Form Submission
+        document.getElementById('securityForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Check if at least one category is selected
+            const categories = document.querySelectorAll('input[name="kategori"]:checked');
+            if (categories.length === 0) {
+                alert('Pilih minimal satu kategori laporan');
+                return;
+            }
+            
+            // Collect form data
+            const formData = collectFormData();
+            
+            // Show loading state
+            const submitBtn = document.querySelector('.submit-btn');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+            submitBtn.disabled = true;
+            
+            // Submit to Google Sheets
+            const submitted = await submitToGoogleSheets(formData);
+            
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Format message for WhatsApp
+            const whatsappMessage = formatDataForWhatsApp(formData);
+            
+            // Reset form and send WhatsApp
+            setTimeout(() => {
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+                this.reset();
+                successMsg.style.display = 'none';
+                
+                // Prompt to send WhatsApp
+                if (confirm('Laporan telah tersimpan!\n\nKlik OK untuk mengirim detail laporan ke Tim Keamanan via WhatsApp')) {
+                    // Send to WhatsApp with formatted message
+                    window.open(`https://wa.me/628226890039?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
+                }
+            }, 2000);
+        });
+
+        // Auto-set current datetime
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            const datetimeLocal = now.toISOString().slice(0, 16);
+            document.querySelector('input[name="waktu_kejadian"]').value = datetimeLocal;
+        });
+
+        // Handle anonymous checkbox
+        document.getElementById('anonim').addEventListener('change', function() {
+            const nameInput = document.querySelector('input[name="nama"]');
+            const noRumahInput = document.querySelector('input[name="no_rumah"]');
+            
+            if (this.checked) {
+                nameInput.value = 'Anonim';
+                noRumahInput.value = 'Dirahasiakan';
+                nameInput.disabled = true;
+                noRumahInput.disabled = true;
+            } else {
+                nameInput.value = '';
+                noRumahInput.value = '';
+                nameInput.disabled = false;
+                noRumahInput.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

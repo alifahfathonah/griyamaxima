@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Kegiatan Warga - PTSP Griya Maxima Permai</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #8B0000, #DC143C, #FF6B6B, #FFB6C1, #FFF5EE);
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .header h1 {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* Tab Navigation */
+        .tab-navigation {
+            display: flex;
+            background: white;
+            border-bottom: 2px solid #DC143C;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: white;
+            color: #666;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+            position: relative;
+        }
+
+        .tab-btn:hover {
+            background: #FFF5EE;
+        }
+
+        .tab-btn.active {
+            color: #8B0000;
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #DC143C;
+        }
+
+        .tab-btn i {
+            margin-right: 5px;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            padding: 20px;
+            margin: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #DC143C;
+        }
+
+        .info-box h2 {
+            color: #8B0000;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .info-box p {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        /* Available Events Section */
+        .events-section {
+            padding: 20px;
+        }
+
+        .events-section h3 {
+            color: #8B0000;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .event-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .event-card {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            padding: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-card:hover {
+            border-color: #DC143C;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(139,0,0,0.2);
+        }
+
+        .event-card.selected {
+            border-color: #DC143C;
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+        }
+
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+
+        .event-title {
+            flex: 1;
+        }
+
+        .event-title h4 {
+            color: #333;
+            font-size: 1em;
+            margin-bottom: 5px;
+        }
+
+        .event-title p {
+            color: #999;
+            font-size: 0.8em;
+        }
+
+        .event-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        .event-status.open {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .event-status.closed {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .event-status.full {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .event-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+
+        .event-detail-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        .event-detail-item i {
+            color: #DC143C;
+            margin-right: 8px;
+            width: 16px;
+        }
+
+        .event-quota {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+
+        .quota-bar {
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 5px 0;
+        }
+
+        .quota-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+
+        .quota-text {
+            font-size: 0.8em;
+            color: #666;
+            text-align: right;
+        }
+
+        /* Form Section */
+        .form-section {
+            padding: 20px;
+        }
+
+        .form-section h2 {
+            color: #8B0000;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #DC143C;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .form-group label span {
+            color: #DC143C;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #DC143C;
+            box-shadow: 0 0 0 3px rgba(220,20,60,0.1);
+        }
+
+        /* Search Box */
+        .search-box {
+            position: relative;
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 2px solid #DC143C;
+            border-radius: 8px;
+            margin-top: 5px;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+            z-index: 10;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .search-result-item {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+            font-size: 0.85em;
+        }
+
+        .search-result-item:hover {
+            background: #FFF5EE;
+        }
+
+        .search-result-item strong {
+            color: #8B0000;
+        }
+
+        /* Family Members Section */
+        .family-section {
+            background: #FFF5EE;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .family-section h4 {
+            color: #8B0000;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+        }
+
+        .family-member-item {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .family-member-item:hover {
+            border-color: #DC143C;
+        }
+
+        .family-member-item input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        .family-member-info {
+            display: inline-block;
+        }
+
+        .family-member-info .name {
+            font-weight: bold;
+            color: #333;
+            font-size: 0.9em;
+        }
+
+        .family-member-info .age {
+            color: #666;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+
+        /* My Activities Section */
+        .my-activities {
+            padding: 20px;
+        }
+
+        .activity-card {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .activity-card.confirmed {
+            border-color: #28a745;
+            background: #f8fff9;
+        }
+
+        .activity-card.pending {
+            border-color: #ffc107;
+            background: #fffef8;
+        }
+
+        .activity-card.cancelled {
+            border-color: #dc3545;
+            background: #fff8f8;
+            opacity: 0.7;
+        }
+
+        .activity-status {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .activity-status.confirmed {
+            background: #28a745;
+            color: white;
+        }
+
+        .activity-status.pending {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .activity-status.cancelled {
+            background: #dc3545;
+            color: white;
+        }
+
+        .activity-info h4 {
+            color: #333;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+        }
+
+        .activity-details {
+            font-size: 0.85em;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .activity-details i {
+            color: #DC143C;
+            margin-right: 8px;
+        }
+
+        .activity-actions {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 20px;
+            font-size: 0.85em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .action-btn.cancel {
+            background: #dc3545;
+            color: white;
+        }
+
+        .action-btn.cancel:hover {
+            background: #c82333;
+        }
+
+        .action-btn.view {
+            background: #007bff;
+            color: white;
+        }
+
+        .action-btn.view:hover {
+            background: #0056b3;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .empty-state i {
+            font-size: 3em;
+            color: #ddd;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            color: #999;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #aaa;
+            font-size: 0.9em;
+        }
+
+        /* Buttons */
+        .button-group {
+            padding: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139,0,0,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139,0,0,0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #666;
+            border: 2px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #e8e8e8;
+            border-color: #ccc;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 400px;
+            width: 100%;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            padding: 15px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            padding: 12px 8px;
+            border-radius: 15px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            transform: translateY(-3px);
+            color: #8B0000;
+        }
+
+        .nav-btn i {
+            display: block;
+            font-size: 1.2em;
+            margin-bottom: 3px;
+        }
+
+        .nav-btn span {
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 350px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-icon {
+            font-size: 3em;
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+
+        .modal h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .modal p {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .modal .btn {
+            width: 100%;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            margin: 20px auto;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #DC143C;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .spinner.active {
+            display: block;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .app-container {
+                max-width: 100%;
+            }
+            
+            .header {
+                padding: 15px;
+            }
+            
+            .event-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1><i class="fas fa-clipboard-list"></i> Pendaftaran Kegiatan</h1>
+            <p>Griya Maxima Permai</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <button class="tab-btn active" onclick="switchTab('available')">
+                <i class="fas fa-calendar-check"></i> Tersedia
+            </button>
+            <button class="tab-btn" onclick="switchTab('myactivities')">
+                <i class="fas fa-user-clock"></i> Kegiatan Saya
+            </button>
+        </div>
+
+        <!-- Tab 1: Available Activities -->
+        <div class="tab-content active" id="available-tab">
+            <!-- Info Box -->
+            <div class="info-box">
+                <h2><i class="fas fa-info-circle"></i> Kegiatan Tersedia</h2>
+                <p>Daftar kegiatan warga yang dapat Anda ikuti. Pilih kegiatan yang ingin diikuti dan daftarkan diri Anda beserta anggota keluarga.</p>
+            </div>
+
+            <!-- Available Events -->
+            <div class="events-section">
+                <h3>Pilih Kegiatan yang Akan Diikuti</h3>
+                <div class="event-list">
+                    <!-- Event 1 -->
+                    <div class="event-card" onclick="selectEvent('senam-sehat', this)">
+                        <div class="event-header">
+                            <div class="event-title">
+                                <h4>Senam Sehat Bersama</h4>
+                                <p>Kegiatan rutin mingguan</p>
+                            </div>
+                            <span class="event-status open">Buka</span>
+                        </div>
+                        <div class="event-details">
+                            <div class="event-detail-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>Setiap Minggu</span>
+                            </div>
+                            <div class="event-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>06:00 - 07:30</span>
+                            </div>
+                            <div class="event-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Lapangan</span>
+                            </div>
+                            <div class="event-detail-item">
+                                <i class="fas fa-user"></i>
+                                <span>Semua Usia</span>
+                            </div>
+                        </div>
+                        <div class="event-quota">
+                            <div class="quota-bar">
+                                <div class="quota-fill" style="width: 60%"></div>
+                            </div>
+                            <div class="quota-text">30/50 peserta</div>
+                        </div>
+                    </div>
+
+                    <!-- Event 2 -->
+                    <div class="event-card" onclick="selectEvent('gotong-royong', this)">
+                        <div class="event-header">
+                            <div class="event-title">
+                                <h4>Gotong Royong Bulanan</h4>
+                                <p>Kerja bakti lingkungan</p>
+                            </div>
+                            <span class="event-status open">Buka</span>
+                        </div>
+                        <div class="event-details">
+                            <div class="event-detail-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>2 Feb 2025</span>
+                            </div>
+                            <div class="event-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>07:00 - 10:00</span>
+                            </div>
+                            <div class="event-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Seluruh Area</span>
+                            </div>
+                            <div class="event-detail-item">
+                                <i class="fas fa-user"></i>
+                                <span>Dewasa</span>
+                            </div>
+                        </div>
+                        <div class="event-quota">
+                            <div class="quota-bar">
+                                <div class="quota-fill" style="width: 40%"></div>
+                            </div>
+                            <div class="quota-text">40/100 peserta</div>
+                        </div>
+                    </div>
+
+                    <!-- Event 3 -->
+                    <div class="event-card" onclick="selectEvent('pengajian', this)">
+                        <div class="event-header">
+                            <div class="event-title">
+                                <h4>Pengajian Rutin</h4>
+                                <p>Kajian keagamaan</p>
+                            </div>
+                            <span class="event-status open">Buka</span>
+                        </div>
+                        <div class="event-details">
+                            <div class="event-detail-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>Kamis Malam</span>
+                            </div>
+                            <div class="event-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>19:30 - 21:00</span>
+                            </div>
+                            <div class="event-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Musholla</span>
+                            </div>
+                            <div class="event-detail-item">
+                                <i class="fas fa-user"></i>
+                                <span>Semua Usia</span>
+                            </div>
+                        </div>
+                        <div class="event-quota">
+                            <div class="quota-bar">
+                                <div class="quota-fill" style="width: 70%"></div>
+                            </div>
+                            <div class="quota-text">56/80 peserta</div>
+                        </div>
+                    </div>
+
+                    <!-- Event 4 -->
+                    <div class="event-card" onclick="selectEvent('lomba-17an', this)">
+                        <div class="event-header">
+                            <div class="event-title">
+                                <h4>Lomba 17 Agustus</h4>
+                                <p>Perayaan kemerdekaan</p>
+                            </div>
+                            <span class="event-status full">Penuh</span>
+                        </div>
+                        <div class="event-details">
+                            <div class="event-detail-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>17 Agustus</span>
+                            </div>
+                            <div class="event-detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>08:00 - 17:00</span>
+                            </div>
+                            <div class="event-detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Lapangan</span>
+                            </div>
+                            <div class="event-detail-item">
+                                <i class="fas fa-user"></i>
+                                <span>Semua Usia</span>
+                            </div>
+                        </div>
+                        <div class="event-quota">
+                            <div class="quota-bar">
+                                <div class="quota-fill" style="width: 100%; background: linear-gradient(135deg, #dc3545, #c82333);"></div>
+                            </div>
+                            <div class="quota-text">100/100 peserta</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registration Form -->
+            <div class="form-section">
+                <h2>Form Pendaftaran Kegiatan</h2>
+
+                <!-- Selected Event -->
+                <div class="form-group">
+                    <label>Kegiatan yang Dipilih <span>*</span></label>
+                    <input type="text" id="selectedEvent" placeholder="Pilih kegiatan di atas" readonly style="background: #f9f9f9;">
+                </div>
+
+                <!-- Data Pendaftar -->
+                <div class="form-group">
+                    <label>Nomor KK / ID Warga <span>*</span></label>
+                    <div class="search-box">
+                        <input type="text" id="noKK" placeholder="Masukkan Nomor KK atau ID Warga" onkeyup="searchWarga()">
+                        <div class="search-results" id="searchResults">
+                            <!-- Search results akan muncul di sini -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Nama Kepala Keluarga <span>*</span></label>
+                    <input type="text" id="namaKK" placeholder="Otomatis terisi" readonly style="background: #f9f9f9;">
+                </div>
+
+                <div class="form-group">
+                    <label>Alamat <span>*</span></label>
+                    <input type="text" id="alamat" placeholder="Otomatis terisi" readonly style="background: #f9f9f9;">
+                </div>
+
+                <div class="form-group">
+                    <label>No. WhatsApp <span>*</span></label>
+                    <input type="tel" id="noWA" placeholder="08xx-xxxx-xxxx">
+                </div>
+
+                <!-- Family Members -->
+                <div class="family-section">
+                    <h4><i class="fas fa-users"></i> Anggota Keluarga yang Ikut</h4>
+                    <div id="familyMembers">
+                        <div class="family-member-item">
+                            <input type="checkbox" id="member1" value="Ahmad Fauzi">
+                            <label for="member1" class="family-member-info">
+                                <span class="name">Ahmad Fauzi</span>
+                                <span class="age">(Kepala Keluarga)</span>
+                            </label>
+                        </div>
+                        <div class="family-member-item">
+                            <input type="checkbox" id="member2" value="Siti Aminah">
+                            <label for="member2" class="family-member-info">
+                                <span class="name">Siti Aminah</span>
+                                <span class="age">(Istri)</span>
+                            </label>
+                        </div>
+                        <div class="family-member-item">
+                            <input type="checkbox" id="member3" value="Rizki Fauzi">
+                            <label for="member3" class="family-member-info">
+                                <span class="name">Rizki Fauzi</span>
+                                <span class="age">(Anak, 15 tahun)</span>
+                            </label>
+                        </div>
+                        <div class="family-member-item">
+                            <input type="checkbox" id="member4" value="Putri Fauzi">
+                            <label for="member4" class="family-member-info">
+                                <span class="name">Putri Fauzi</span>
+                                <span class="age">(Anak, 12 tahun)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <small style="color: #666; font-size: 0.8em;">
+                        <i class="fas fa-info-circle"></i> Centang anggota keluarga yang akan ikut kegiatan
+                    </small>
+                </div>
+
+                <!-- Special Needs -->
+                <div class="form-group">
+                    <label>Kebutuhan Khusus (Opsional)</label>
+                    <textarea id="specialNeeds" placeholder="Contoh: Kursi roda, alergi makanan, dll" rows="3"></textarea>
+                </div>
+
+                <!-- Notes -->
+                <div class="form-group">
+                    <label>Catatan Tambahan (Opsional)</label>
+                    <textarea id="notes" placeholder="Catatan atau informasi tambahan..." rows="3"></textarea>
+                </div>
+            </div>
+
+            <!-- Button Group -->
+            <div class="button-group">
+                <button class="btn btn-secondary" onclick="resetForm()">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+                <button class="btn btn-primary" onclick="submitRegistration()" id="submitBtn">
+                    <i class="fas fa-check"></i> Daftar
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab 2: My Activities -->
+        <div class="tab-content" id="myactivities-tab">
+            <div class="info-box">
+                <h2><i class="fas fa-user-clock"></i> Kegiatan Saya</h2>
+                <p>Daftar kegiatan yang telah Anda daftarkan. Anda dapat melihat status pendaftaran dan membatalkan jika diperlukan.</p>
+            </div>
+
+            <div class="my-activities">
+                <!-- Activity 1 -->
+                <div class="activity-card confirmed">
+                    <span class="activity-status confirmed">Terdaftar</span>
+                    <div class="activity-info">
+                        <h4>Senam Sehat Bersama</h4>
+                        <div class="activity-details">
+                            <p><i class="fas fa-calendar"></i> Setiap Minggu</p>
+                            <p><i class="fas fa-clock"></i> 06:00 - 07:30 WIB</p>
+                            <p><i class="fas fa-map-marker-alt"></i> Lapangan</p>
+                            <p><i class="fas fa-users"></i> 2 peserta (Ahmad Fauzi, Siti Aminah)</p>
+                            <p><i class="fas fa-ticket-alt"></i> Kode: REG-001</p>
+                        </div>
+                    </div>
+                    <div class="activity-actions">
+                        <button class="action-btn view">
+                            <i class="fas fa-eye"></i> Detail
+                        </button>
+                        <button class="action-btn cancel" onclick="cancelRegistration('REG-001')">
+                            <i class="fas fa-times"></i> Batalkan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Activity 2 -->
+                <div class="activity-card pending">
+                    <span class="activity-status pending">Menunggu</span>
+                    <div class="activity-info">
+                        <h4>Gotong Royong Bulanan</h4>
+                        <div class="activity-details">
+                            <p><i class="fas fa-calendar"></i> 2 Februari 2025</p>
+                            <p><i class="fas fa-clock"></i> 07:00 - 10:00 WIB</p>
+                            <p><i class="fas fa-map-marker-alt"></i> Seluruh Area</p>
+                            <p><i class="fas fa-users"></i> 1 peserta (Ahmad Fauzi)</p>
+                            <p><i class="fas fa-ticket-alt"></i> Kode: REG-002</p>
+                        </div>
+                    </div>
+                    <div class="activity-actions">
+                        <button class="action-btn view">
+                            <i class="fas fa-eye"></i> Detail
+                        </button>
+                        <button class="action-btn cancel" onclick="cancelRegistration('REG-002')">
+                            <i class="fas fa-times"></i> Batalkan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Empty State (hidden by default) -->
+                <div class="empty-state" style="display: none;">
+                    <i class="fas fa-calendar-times"></i>
+                    <h3>Belum Ada Kegiatan</h3>
+                    <p>Anda belum mendaftar kegiatan apapun</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spacing for bottom nav -->
+        <div style="height: 20px;"></div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-btn">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="https://wa.me/628226890039" class="nav-btn">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <button class="nav-btn" onclick="refreshData()">
+                <i class="fas fa-sync"></i>
+                <span>Refresh</span>
+            </button>
+            <a href="lapor.html" class="nav-btn">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Lapor</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <i class="fas fa-check-circle modal-icon"></i>
+            <h3>Pendaftaran Berhasil!</h3>
+            <p>Anda telah berhasil mendaftar kegiatan. Konfirmasi akan dikirim melalui WhatsApp.</p>
+            <p><strong>Kode Pendaftaran:</strong> <span id="registrationCode"></span></p>
+            <button class="btn btn-primary" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="spinner" id="loadingSpinner"></div>
+
+    <script>
+        // Simulasi database warga
+        const dataWarga = [
+            { 
+                noKK: '3213110101001', 
+                nama: 'Ahmad Fauzi', 
+                alamat: 'Blok A No. 1',
+                anggota: [
+                    { nama: 'Ahmad Fauzi', status: 'Kepala Keluarga', umur: 45 },
+                    { nama: 'Siti Aminah', status: 'Istri', umur: 40 },
+                    { nama: 'Rizki Fauzi', status: 'Anak', umur: 15 },
+                    { nama: 'Putri Fauzi', status: 'Anak', umur: 12 }
+                ]
+            },
+            { 
+                noKK: '3213110101002', 
+                nama: 'Budi Santoso', 
+                alamat: 'Blok A No. 2',
+                anggota: [
+                    { nama: 'Budi Santoso', status: 'Kepala Keluarga', umur: 38 },
+                    { nama: 'Ratna Sari', status: 'Istri', umur: 35 }
+                ]
+            }
+        ];
+
+        let selectedEvent = '';
+        let selectedEventName = '';
+        let currentTab = 'available';
+
+        // Switch tabs
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            if (tab === 'available') {
+                document.getElementById('available-tab').classList.add('active');
+            } else {
+                document.getElementById('myactivities-tab').classList.add('active');
+                loadMyActivities();
+            }
+        }
+
+        // Search warga function
+        function searchWarga() {
+            const input = document.getElementById('noKK').value;
+            const searchResults = document.getElementById('searchResults');
+            
+            if (input.length < 3) {
+                searchResults.classList.remove('active');
+                return;
+            }
+
+            const filteredData = dataWarga.filter(warga => 
+                warga.noKK.includes(input) || 
+                warga.nama.toLowerCase().includes(input.toLowerCase())
+            );
+
+            if (filteredData.length > 0) {
+                searchResults.innerHTML = filteredData.map(warga => `
+                    <div class="search-result-item" onclick="selectWarga('${warga.noKK}')">
+                        <strong>${warga.noKK}</strong><br>
+                        ${warga.nama} - ${warga.alamat}
+                    </div>
+                `).join('');
+                searchResults.classList.add('active');
+            } else {
+                searchResults.innerHTML = '<div class="search-result-item">Data tidak ditemukan</div>';
+                searchResults.classList.add('active');
+            }
+        }
+
+        // Select warga from search
+        function selectWarga(noKK) {
+            const warga = dataWarga.find(w => w.noKK === noKK);
+            if (warga) {
+                document.getElementById('noKK').value = warga.noKK;
+                document.getElementById('namaKK').value = warga.nama;
+                document.getElementById('alamat').value = warga.alamat;
+                document.getElementById('searchResults').classList.remove('active');
+                
+                // Update family members
+                updateFamilyMembers(warga.anggota);
+            }
+        }
+
+        // Update family members list
+        function updateFamilyMembers(anggota) {
+            const container = document.getElementById('familyMembers');
+            container.innerHTML = anggota.map((member, index) => `
+                <div class="family-member-item">
+                    <input type="checkbox" id="member${index}" value="${member.nama}">
+                    <label for="member${index}" class="family-member-info">
+                        <span class="name">${member.nama}</span>
+                        <span class="age">(${member.status}${member.umur ? ', ' + member.umur + ' tahun' : ''})</span>
+                    </label>
+                </div>
+            `).join('');
+        }
+
+        // Select event
+        function selectEvent(eventId, element) {
+            // Check if event is full
+            if (element.querySelector('.event-status.full')) {
+                alert('Maaf, kegiatan ini sudah penuh!');
+                return;
+            }
+            
+            selectedEvent = eventId;
+            selectedEventName = element.querySelector('h4').textContent;
+            
+            // Update UI
+            document.querySelectorAll('.event-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            
+            // Update selected event field
+            document.getElementById('selectedEvent').value = selectedEventName;
+            
+            // Scroll to form
+            document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Get selected family members
+        function getSelectedMembers() {
+            const members = [];
+            document.querySelectorAll('.family-member-item input[type="checkbox"]:checked').forEach(checkbox => {
+                members.push(checkbox.value);
+            });
+            return members;
+        }
+
+        // Submit registration
+        async function submitRegistration() {
+            // Validate form
+            if (!selectedEvent) {
+                alert('Mohon pilih kegiatan terlebih dahulu!');
+                return;
+            }
+            
+            const noKK = document.getElementById('noKK').value;
+            const namaKK = document.getElementById('namaKK').value;
+            const noWA = document.getElementById('noWA').value;
+            const members = getSelectedMembers();
+            
+            if (!noKK || !namaKK || !noWA) {
+                alert('Mohon lengkapi data diri!');
+                return;
+            }
+            
+            if (members.length === 0) {
+                alert('Mohon pilih minimal satu anggota keluarga yang akan ikut!');
+                return;
+            }
+            
+            // Show loading
+            document.getElementById('loadingSpinner').classList.add('active');
+            
+            // Generate registration code
+            const registrationCode = 'REG-' + Date.now().toString().slice(-6);
+            
+            // Prepare data for AppSheet/Google Sheets
+            const registrationData = {
+                registrationCode: registrationCode,
+                timestamp: new Date().toISOString(),
+                noKK: noKK,
+                namaKK: namaKK,
+                alamat: document.getElementById('alamat').value,
+                noWA: noWA,
+                kegiatan: selectedEventName,
+                peserta: members.join(', '),
+                jumlahPeserta: members.length,
+                kebutuhanKhusus: document.getElementById('specialNeeds').value,
+                catatan: document.getElementById('notes').value,
+                status: 'Terdaftar'
+            };
+            
+            // Simulate API call to AppSheet/Google Sheets
+            setTimeout(() => {
+                console.log('Data pendaftaran:', registrationData);
+                
+                // Hide loading
+                document.getElementById('loadingSpinner').classList.remove('active');
+                
+                // Show success modal
+                document.getElementById('registrationCode').textContent = registrationCode;
+                document.getElementById('successModal').classList.add('active');
+                
+                // Save to local storage
+                saveRegistrationHistory(registrationData);
+                
+                // Reset form after successful submission
+                setTimeout(() => {
+                    resetForm();
+                }, 2000);
+            }, 2000);
+            
+            // Actual AppSheet API call would look like:
+            /*
+            try {
+                const response = await fetch('YOUR_APPSHEET_API_ENDPOINT', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'ApplicationAccessKey': 'YOUR_APP_ACCESS_KEY'
+                    },
+                    body: JSON.stringify({
+                        "Action": "Add",
+                        "Properties": {},
+                        "Rows": [registrationData]
+                    })
+                });
+                
+                if (response.ok) {
+                    document.getElementById('registrationCode').textContent = registrationCode;
+                    document.getElementById('successModal').classList.add('active');
+                    saveRegistrationHistory(registrationData);
+                    resetForm();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Terjadi kesalahan. Silakan coba lagi.');
+            }
+            */
+        }
+
+        // Save registration history
+        function saveRegistrationHistory(data) {
+            let history = JSON.parse(localStorage.getItem('activityRegistrations') || '[]');
+            history.unshift(data);
+            
+            // Keep only last 50 entries
+            if (history.length > 50) {
+                history = history.slice(0, 50);
+            }
+            
+            localStorage.setItem('activityRegistrations', JSON.stringify(history));
+        }
+
+        // Load my activities
+        function loadMyActivities() {
+            const history = JSON.parse(localStorage.getItem('activityRegistrations') || '[]');
+            const container = document.querySelector('.my-activities');
+            
+            if (history.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-times"></i>
+                        <h3>Belum Ada Kegiatan</h3>
+                        <p>Anda belum mendaftar kegiatan apapun</p>
+                    </div>
+                `;
+            } else {
+                // Display activities from history
+                // This is a simplified version
+            }
+        }
+
+        // Cancel registration
+        function cancelRegistration(code) {
+            if (confirm('Apakah Anda yakin ingin membatalkan pendaftaran ini?')) {
+                alert(`Pendaftaran ${code} telah dibatalkan.`);
+                // Update local storage and refresh
+                loadMyActivities();
+            }
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('selectedEvent').value = '';
+            document.getElementById('noKK').value = '';
+            document.getElementById('namaKK').value = '';
+            document.getElementById('alamat').value = '';
+            document.getElementById('noWA').value = '';
+            document.getElementById('specialNeeds').value = '';
+            document.getElementById('notes').value = '';
+            
+            // Reset checkboxes
+            document.querySelectorAll('.family-member-item input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            // Reset selections
+            document.querySelectorAll('.event-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            selectedEvent = '';
+            selectedEventName = '';
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Refresh data
+        function refreshData() {
+            location.reload();
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+
+        // Close search results when clicking outside
+        document.addEventListener('click', function(event) {
+            const searchBox = document.querySelector('.search-box');
+            if (!searchBox.contains(event.target)) {
+                document.getElementById('searchResults').classList.remove('active');
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Pendaftaran Kegiatan loaded successfully');
+        });
+    </script>
+</body>
+</html>

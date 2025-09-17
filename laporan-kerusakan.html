@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Kerusakan Fasilitas - PTSP Griya Maxima Permai</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #8B0000, #DC143C, #FF6B6B, #FFB6C1, #FFF5EE);
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .header h1 {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 0.85em;
+            opacity: 0.9;
+            color: #FFD700;
+        }
+
+        /* Quick Report Buttons */
+        .quick-report {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 15px;
+            margin: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(255,165,0,0.3);
+        }
+
+        .quick-report h3 {
+            color: #8B0000;
+            font-size: 1em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .quick-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .quick-btn {
+            background: white;
+            border: 2px solid #DC143C;
+            color: #8B0000;
+            padding: 10px 5px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.75em;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .quick-btn:hover {
+            background: #DC143C;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .quick-btn i {
+            font-size: 1.5em;
+        }
+
+        /* Form Container */
+        .form-container {
+            padding: 20px;
+        }
+
+        .form-section {
+            background: #FFF5EE;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid #DC143C;
+        }
+
+        .form-section h2 {
+            color: #8B0000;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-section h2 i {
+            font-size: 1.2em;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group label .required {
+            color: #DC143C;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #DC143C;
+            outline: none;
+            box-shadow: 0 0 5px rgba(220,20,60,0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Severity Level */
+        .severity-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .severity-item {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 10px 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .severity-item input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .severity-item label {
+            cursor: pointer;
+            display: block;
+            font-weight: normal !important;
+            font-size: 0.85em;
+        }
+
+        .severity-item.ringan {
+            background: #E6FFE6;
+        }
+
+        .severity-item.sedang {
+            background: #FFF8DC;
+        }
+
+        .severity-item.berat {
+            background: #FFE4B5;
+        }
+
+        .severity-item.parah {
+            background: #FFB6C1;
+        }
+
+        .severity-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .severity-item input[type="radio"]:checked + label {
+            font-weight: bold !important;
+        }
+
+        .severity-item input[type="radio"]:checked ~ .severity-indicator {
+            display: block;
+        }
+
+        .severity-indicator {
+            display: none;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #DC143C;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            line-height: 20px;
+            font-size: 0.8em;
+        }
+
+        .severity-item i {
+            font-size: 1.3em;
+            margin-bottom: 3px;
+            display: block;
+        }
+
+        .severity-item.ringan i { color: #4CAF50; }
+        .severity-item.sedang i { color: #FFC107; }
+        .severity-item.berat i { color: #FF9800; }
+        .severity-item.parah i { color: #DC143C; }
+
+        /* Facility Icons Grid */
+        .facility-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .facility-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            background: white;
+            padding: 12px 8px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .facility-item:hover {
+            border-color: #DC143C;
+            background: #FFF5EE;
+        }
+
+        .facility-item input[type="radio"] {
+            display: none;
+        }
+
+        .facility-item label {
+            cursor: pointer;
+            text-align: center;
+            font-weight: normal !important;
+            margin: 0;
+            font-size: 0.75em;
+        }
+
+        .facility-item input[type="radio"]:checked + label {
+            font-weight: bold !important;
+            color: #DC143C;
+        }
+
+        .facility-item input[type="radio"]:checked ~ i {
+            color: #DC143C;
+        }
+
+        .facility-item i {
+            font-size: 1.8em;
+            color: #666;
+            transition: color 0.3s;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #FFE4E1, #FFF5EE);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #FFD700;
+        }
+
+        .info-box h3 {
+            color: #8B0000;
+            font-size: 1em;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-box p {
+            color: #666;
+            font-size: 0.85em;
+            line-height: 1.5;
+        }
+
+        .info-box ul {
+            margin-top: 10px;
+            margin-left: 20px;
+        }
+
+        .info-box ul li {
+            color: #666;
+            font-size: 0.85em;
+            margin-bottom: 5px;
+        }
+
+        /* Submit Button */
+        .submit-section {
+            padding: 20px;
+            background: white;
+            position: sticky;
+            bottom: 80px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(139,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139,0,0,0.4);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px;
+            text-align: center;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 400px;
+            width: 100%;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            padding: 15px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            padding: 12px 8px;
+            border-radius: 15px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            transform: translateY(-3px);
+            color: #8B0000;
+        }
+
+        .nav-btn i {
+            display: block;
+            font-size: 1.2em;
+            margin-bottom: 3px;
+        }
+
+        .nav-btn span {
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .app-container {
+                max-width: 100%;
+            }
+            
+            .header {
+                padding: 15px;
+            }
+            
+            .form-container {
+                padding: 15px;
+            }
+
+            .facility-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1>Laporan Kerusakan Fasilitas</h1>
+            <p>Laporkan kerusakan untuk perbaikan cepat</p>
+        </div>
+
+        <!-- Quick Report Buttons -->
+        <div class="quick-report">
+            <h3>Laporan Cepat</h3>
+            <div class="quick-buttons">
+                <button class="quick-btn" onclick="quickReport('Lampu Jalan')">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Lampu Mati</span>
+                </button>
+                <button class="quick-btn" onclick="quickReport('Jalan Berlubang')">
+                    <i class="fas fa-road"></i>
+                    <span>Jalan Rusak</span>
+                </button>
+                <button class="quick-btn" onclick="quickReport('Air Bocor')">
+                    <i class="fas fa-tint"></i>
+                    <span>Air Bocor</span>
+                </button>
+                <button class="quick-btn" onclick="quickReport('Pagar Rusak')">
+                    <i class="fas fa-border-all"></i>
+                    <span>Pagar Rusak</span>
+                </button>
+                <button class="quick-btn" onclick="quickReport('Drainase Mampet')">
+                    <i class="fas fa-water"></i>
+                    <span>Drainase</span>
+                </button>
+                <button class="quick-btn" onclick="quickReport('CCTV Rusak')">
+                    <i class="fas fa-video"></i>
+                    <span>CCTV</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div class="success-message" id="successMessage">
+            <i class="fas fa-check-circle"></i>
+            <h3>Laporan Terkirim!</h3>
+            <p>Tim teknis akan segera menindaklanjuti</p>
+        </div>
+
+        <!-- Form Container -->
+        <div class="form-container">
+            <!-- Info Box -->
+            <div class="info-box">
+                <h3><i class="fas fa-tools"></i> Panduan Pelaporan</h3>
+                <p>Laporkan segera kerusakan fasilitas untuk perbaikan cepat:</p>
+                <ul>
+                    <li>Fasilitas umum (jalan, lampu, taman)</li>
+                    <li>Infrastruktur (drainase, pagar, gerbang)</li>
+                    <li>Peralatan keamanan (CCTV, alarm)</li>
+                    <li>Fasilitas olahraga dan bermain</li>
+                </ul>
+            </div>
+
+            <!-- Form -->
+            <form id="damageForm">
+                <!-- Jenis Fasilitas -->
+                <div class="form-section">
+                    <h2><i class="fas fa-building"></i> Jenis Fasilitas</h2>
+                    
+                    <div class="facility-grid">
+                        <div class="facility-item">
+                            <input type="radio" id="jalan" name="jenis_fasilitas" value="Jalan/Aspal" checked>
+                            <label for="jalan">Jalan/Aspal</label>
+                            <i class="fas fa-road"></i>
+                        </div>
+                        
+                        <div class="facility-item">
+                            <input type="radio" id="lampu" name="jenis_fasilitas" value="Lampu Jalan">
+                            <label for="lampu">Lampu Jalan</label>
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        
+                        <div class="facility-item">
+                            <input type="radio" id="drainase" name="jenis_fasilitas" value="Drainase/Saluran">
+                            <label for="drainase">Drainase</label>
+                            <i class="fas fa-water"></i>
+                        </div>
+                        
+                        <div class="facility-item">
+                            <input type="radio" id="taman" name="jenis_fasilitas" value="Taman/Landscape">
+                            <label for="taman">Taman</label>
+                            <i class="fas fa-tree"></i>
+                        </div>
+                        
+                        <div class="facility-item">
+                            <input type="radio" id="pagar" name="jenis_fasilitas" value="Pagar/Gerbang">
+                            <label for="pagar">Pagar/Gerbang</label>
+                            <i class="fas fa-border-all"></i>
+                        </div>
+                        
+                        <div class="facility-item">
+                            <input type="radio" id="cctv" name="jenis_fasilitas" value="CCTV/Keamanan">
+                            <label for="cctv">CCTV</label>
+                            <i class="fas fa-video"></i>
+                        </div>
+                        
+                        <div class="facility-item">
+                            <input type="radio" id="mainan" name="jenis_fasilitas" value="Area Bermain">
+                            <label for="mainan">Area Bermain</label>
+                            <i class="fas fa-child"></i>
+                        </div>
+                        
+                        <div class="facility-item">
+                            <input type="radio" id="olahraga" name="jenis_fasilitas" value="Fasilitas Olahraga">
+                            <label for="olahraga">Olahraga</label>
+                            <i class="fas fa-basketball-ball"></i>
+                        </div>
+                        
+                        <div class="facility-item">
+                            <input type="radio" id="lainnya" name="jenis_fasilitas" value="Lainnya">
+                            <label for="lainnya">Lainnya</label>
+                            <i class="fas fa-ellipsis-h"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tingkat Kerusakan -->
+                <div class="form-section">
+                    <h2><i class="fas fa-exclamation-triangle"></i> Tingkat Kerusakan</h2>
+                    
+                    <div class="severity-grid">
+                        <div class="severity-item ringan">
+                            <input type="radio" id="ringan" name="tingkat_kerusakan" value="Ringan" checked>
+                            <label for="ringan">
+                                <i class="fas fa-check"></i>
+                                <div>Ringan</div>
+                                <small style="font-size: 0.65em; color: #666;">Kecil/Kosmetik</small>
+                            </label>
+                            <div class="severity-indicator">✓</div>
+                        </div>
+                        
+                        <div class="severity-item sedang">
+                            <input type="radio" id="sedang" name="tingkat_kerusakan" value="Sedang">
+                            <label for="sedang">
+                                <i class="fas fa-exclamation"></i>
+                                <div>Sedang</div>
+                                <small style="font-size: 0.65em; color: #666;">Mengganggu</small>
+                            </label>
+                            <div class="severity-indicator">✓</div>
+                        </div>
+                        
+                        <div class="severity-item berat">
+                            <input type="radio" id="berat" name="tingkat_kerusakan" value="Berat">
+                            <label for="berat">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <div>Berat</div>
+                                <small style="font-size: 0.65em; color: #666;">Berbahaya</small>
+                            </label>
+                            <div class="severity-indicator">✓</div>
+                        </div>
+                        
+                        <div class="severity-item parah">
+                            <input type="radio" id="parah" name="tingkat_kerusakan" value="Parah">
+                            <label for="parah">
+                                <i class="fas fa-times-circle"></i>
+                                <div>Parah</div>
+                                <small style="font-size: 0.65em; color: #666;">Darurat</small>
+                            </label>
+                            <div class="severity-indicator">✓</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detail Kerusakan -->
+                <div class="form-section">
+                    <h2><i class="fas fa-file-alt"></i> Detail Kerusakan</h2>
+                    
+                    <div class="form-group">
+                        <label>Lokasi Spesifik <span class="required">*</span></label>
+                        <input type="text" name="lokasi" required placeholder="Contoh: Depan rumah B-12, Tiang lampu nomor 5">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Deskripsi Kerusakan <span class="required">*</span></label>
+                        <textarea name="deskripsi" required placeholder="Jelaskan detail kerusakan, ukuran, kondisi, dll..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kapan Kerusakan Terjadi?</label>
+                        <select name="waktu_kerusakan">
+                            <option value="Hari ini">Hari ini</option>
+                            <option value="Kemarin">Kemarin</option>
+                            <option value="2-3 hari lalu">2-3 hari lalu</option>
+                            <option value="Minggu ini">Minggu ini</option>
+                            <option value="Minggu lalu">Minggu lalu</option>
+                            <option value="Bulan ini">Bulan ini</option>
+                            <option value="Lebih dari sebulan">Lebih dari sebulan</option>
+                            <option value="Tidak tahu">Tidak tahu</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Penyebab (jika diketahui)</label>
+                        <input type="text" name="penyebab" placeholder="Contoh: Hujan deras, kendaraan berat, usia">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Dampak/Bahaya</label>
+                        <textarea name="dampak" rows="3" placeholder="Jelaskan dampak atau potensi bahaya dari kerusakan ini..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Link Bukti -->
+                <div class="form-section">
+                    <h2><i class="fas fa-link"></i> Dokumentasi (Opsional)</h2>
+                    
+                    <div class="info-box" style="margin-bottom: 15px;">
+                        <p style="font-size: 0.85em;"><i class="fas fa-camera"></i> Foto kerusakan sangat membantu tim teknis. Upload ke Google Drive Anda, lalu bagikan linknya di sini</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Link Google Drive</label>
+                        <input type="url" name="link_bukti" placeholder="https://drive.google.com/...">
+                        <small style="display: block; margin-top: 5px; color: #666; font-size: 0.8em;">
+                            Pastikan link dapat diakses (set ke "Anyone with the link")
+                        </small>
+                    </div>
+                </div>
+
+                <!-- Data Pelapor -->
+                <div class="form-section">
+                    <h2><i class="fas fa-user"></i> Data Pelapor</h2>
+                    
+                    <div class="form-group">
+                        <label>Nama <span class="required">*</span></label>
+                        <input type="text" name="nama" required placeholder="Nama lengkap">
+                    </div>
+
+                    <div class="form-group">
+                        <label>No. Rumah <span class="required">*</span></label>
+                        <input type="text" name="no_rumah" required placeholder="Contoh: C-15">
+                    </div>
+
+                    <div class="form-group">
+                        <label>No. HP/WA <span class="required">*</span></label>
+                        <input type="tel" name="hp" required placeholder="08xx-xxxx-xxxx">
+                    </div>
+                </div>
+
+                <!-- Saran Perbaikan -->
+                <div class="form-section">
+                    <h2><i class="fas fa-lightbulb"></i> Saran Perbaikan (Opsional)</h2>
+                    
+                    <div class="form-group">
+                        <textarea name="saran" placeholder="Berikan saran atau usulan untuk perbaikan..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="submit-section">
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        Kirim Laporan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-container">
+            <button class="nav-btn" onclick="window.location.href='index.html'">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </button>
+            <a href="https://wa.me/628226890039" class="nav-btn">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <button class="nav-btn" onclick="showSekretariat()">
+                <i class="fas fa-building"></i>
+                <span>Sekretariat</span>
+            </button>
+            <a href="lapor.html" class="nav-btn">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Lapor</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // ====================================================================
+        // KONFIGURASI GOOGLE APPS SCRIPT
+        // ====================================================================
+        // 1. Buka Google Sheets yang akan menyimpan data
+        // 2. Klik Extensions > Apps Script
+        // 3. Paste code berikut di Apps Script:
+        /*
+        function doPost(e) {
+            const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+            const data = JSON.parse(e.postData.contents);
+            
+            sheet.appendRow([
+                data.timestamp,
+                data.jenis_fasilitas,
+                data.tingkat_kerusakan,
+                data.lokasi,
+                data.deskripsi,
+                data.waktu_kerusakan,
+                data.penyebab,
+                data.dampak,
+                data.link_bukti,
+                data.nama,
+                data.no_rumah,
+                data.hp,
+                data.saran
+            ]);
+            
+            return ContentService.createTextOutput(JSON.stringify({success: true}))
+                .setMimeType(ContentService.MimeType.JSON);
+        }
+        */
+        // 4. Deploy > New Deployment > Web app
+        // 5. Execute as: Me, Access: Anyone
+        // 6. Copy URL dan paste di bawah ini:
+        
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';
+        // ====================================================================
+        
+        // Quick Report Function
+        function quickReport(type) {
+            // Auto-fill form based on quick report type
+            const facilityMap = {
+                'Lampu Jalan': 'lampu',
+                'Jalan Berlubang': 'jalan',
+                'Air Bocor': 'drainase',
+                'Pagar Rusak': 'pagar',
+                'Drainase Mampet': 'drainase',
+                'CCTV Rusak': 'cctv'
+            };
+            
+            const facilityRadio = document.getElementById(facilityMap[type]);
+            if (facilityRadio) {
+                facilityRadio.checked = true;
+            }
+            
+            // Set severity to medium by default
+            document.getElementById('sedang').checked = true;
+            
+            // Fill description
+            const descField = document.querySelector('textarea[name="deskripsi"]');
+            descField.value = `${type} memerlukan perbaikan segera.`;
+            
+            // Scroll to form
+            document.querySelector('.form-container').scrollIntoView({ behavior: 'smooth' });
+            
+            // Focus on location field
+            setTimeout(() => {
+                document.querySelector('input[name="lokasi"]').focus();
+            }, 500);
+        }
+
+        // Show Sekretariat Info
+        function showSekretariat() {
+            const message = `Kantor Sekretariat:\nKomplek Griya Maxima Permai\nJorong Ganting, Nagari Sijunjung\nKecamatan Sijunjung\nKabupaten Sijunjung\n\nJam Operasional:\nBuka Setiap Hari\n08.00 - 21.00 WIB\n\n*Untuk keperluan mendadak silakan konfirmasi terlebih dahulu\n\nHotline WhatsApp: 0822-6890-039`;
+            alert(message);
+        }
+
+        // Format data for WhatsApp
+        function formatDataForWhatsApp(formData) {
+            let severityIcon = '';
+            let severityText = '';
+            
+            if (formData.tingkat_kerusakan === 'Parah') {
+                severityIcon = '🚨';
+                severityText = 'DARURAT';
+            } else if (formData.tingkat_kerusakan === 'Berat') {
+                severityIcon = '⚠️';
+                severityText = 'PENTING';
+            } else if (formData.tingkat_kerusakan === 'Sedang') {
+                severityIcon = '⚡';
+                severityText = 'SEDANG';
+            } else {
+                severityIcon = '🔧';
+                severityText = 'RINGAN';
+            }
+
+            const timestamp = new Date().toLocaleString('id-ID');
+            
+            let message = `${severityIcon} *LAPORAN KERUSAKAN ${severityText}*\n`;
+            message += `========================\n\n`;
+            message += `📅 *Waktu Laporan:* ${timestamp}\n`;
+            message += `👤 *Pelapor:* ${formData.nama}\n`;
+            message += `🏠 *No. Rumah:* ${formData.no_rumah}\n`;
+            message += `📱 *Kontak:* ${formData.hp}\n\n`;
+            message += `🏗️ *DETAIL KERUSAKAN*\n`;
+            message += `------------------------\n`;
+            message += `🏢 *Jenis Fasilitas:* ${formData.jenis_fasilitas}\n`;
+            message += `📊 *Tingkat Kerusakan:* ${formData.tingkat_kerusakan}\n`;
+            message += `📍 *Lokasi:* ${formData.lokasi}\n`;
+            message += `⏰ *Waktu Kerusakan:* ${formData.waktu_kerusakan}\n\n`;
+            message += `📝 *Deskripsi:*\n${formData.deskripsi}\n\n`;
+            
+            if (formData.penyebab) {
+                message += `❓ *Penyebab:* ${formData.penyebab}\n`;
+            }
+            
+            if (formData.dampak) {
+                message += `⚠️ *Dampak/Bahaya:* ${formData.dampak}\n`;
+            }
+            
+            if (formData.link_bukti) {
+                message += `\n📎 *Link Dokumentasi:* ${formData.link_bukti}\n`;
+            }
+            
+            if (formData.saran) {
+                message += `\n💡 *Saran Perbaikan:*\n${formData.saran}\n`;
+            }
+            
+            message += `\n========================\n`;
+            message += `_Dikirim melalui website PTSP Griya Maxima Permai_`;
+            
+            return message;
+        }
+
+        // Collect form data
+        function collectFormData() {
+            const form = document.getElementById('damageForm');
+            const formData = {};
+            
+            // Get facility type
+            formData.jenis_fasilitas = document.querySelector('input[name="jenis_fasilitas"]:checked').value;
+            
+            // Get severity level
+            formData.tingkat_kerusakan = document.querySelector('input[name="tingkat_kerusakan"]:checked').value;
+            
+            // Get other fields
+            formData.lokasi = form.lokasi.value;
+            formData.deskripsi = form.deskripsi.value;
+            formData.waktu_kerusakan = form.waktu_kerusakan.value;
+            formData.penyebab = form.penyebab.value;
+            formData.dampak = form.dampak.value;
+            formData.link_bukti = form.link_bukti.value;
+            formData.nama = form.nama.value;
+            formData.no_rumah = form.no_rumah.value;
+            formData.hp = form.hp.value;
+            formData.saran = form.saran.value;
+            formData.timestamp = new Date().toISOString();
+            
+            return formData;
+        }
+
+        // Submit to Google Sheets via Apps Script
+        async function submitToGoogleSheets(formData) {
+            try {
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // Important for Apps Script
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                // Since mode is no-cors, we can't read the response
+                // Assume success if no error is thrown
+                return true;
+            } catch (error) {
+                console.error('Error submitting to Google Sheets:', error);
+                return false;
+            }
+        }
+
+        // Form Submission
+        document.getElementById('damageForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = collectFormData();
+            
+            // Show loading state
+            const submitBtn = document.querySelector('.submit-btn');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+            submitBtn.disabled = true;
+            
+            // Submit to Google Sheets
+            const submitted = await submitToGoogleSheets(formData);
+            
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Format message for WhatsApp
+            const whatsappMessage = formatDataForWhatsApp(formData);
+            
+            // Reset form and send WhatsApp
+            setTimeout(() => {
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+                this.reset();
+                successMsg.style.display = 'none';
+                
+                // Prompt to send WhatsApp
+                let confirmText = 'Laporan telah tersimpan!\n\n';
+                if (formData.tingkat_kerusakan === 'Parah' || formData.tingkat_kerusakan === 'Berat') {
+                    confirmText += '⚠️ Kerusakan tingkat ' + formData.tingkat_kerusakan + ' memerlukan tindakan segera!\n\n';
+                }
+                confirmText += 'Klik OK untuk mengirim detail laporan ke Tim Teknis via WhatsApp';
+                
+                if (confirm(confirmText)) {
+                    // Send to WhatsApp with formatted message
+                    window.open(`https://wa.me/628226890039?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
+                }
+            }, 2000);
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Laporan Kerusakan Fasilitas loaded successfully');
+        });
+    </script>
+</body>
+</html>

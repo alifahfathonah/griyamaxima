@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Pengurus - PTSP Griya Maxima Permai</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #8B0000, #DC143C, #FF6B6B, #FFB6C1, #FFF5EE);
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .header h1 {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 0.85em;
+            opacity: 0.9;
+            color: #FFD700;
+        }
+
+        /* Period Badge */
+        .period-badge {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #8B0000;
+            padding: 10px 20px;
+            margin: 15px;
+            border-radius: 25px;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255,165,0,0.3);
+        }
+
+        /* Main Container */
+        .content-container {
+            padding: 20px;
+        }
+
+        /* Profile Card - Main Leaders */
+        .leader-card {
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #DC143C;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .leader-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .leader-card.ketua {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-left: 5px solid #8B0000;
+        }
+
+        .leader-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .leader-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #DC143C;
+            flex-shrink: 0;
+        }
+
+        .leader-card.ketua .leader-photo {
+            border: 3px solid #8B0000;
+            width: 90px;
+            height: 90px;
+        }
+
+        .leader-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .leader-info {
+            flex: 1;
+        }
+
+        .leader-info h3 {
+            color: #8B0000;
+            font-size: 1em;
+            margin-bottom: 5px;
+        }
+
+        .leader-info .position {
+            color: #DC143C;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .leader-info .education {
+            color: #666;
+            font-size: 0.8em;
+        }
+
+        /* Section Container */
+        .section-container {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #DC143C;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-header i {
+            font-size: 1.2em;
+        }
+
+        .section-header h2 {
+            font-size: 1.1em;
+            margin: 0;
+        }
+
+        /* Protection Section */
+        .protection-section {
+            background: linear-gradient(135deg, #FFE4E1, #FFF5EE);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid #FFD700;
+        }
+
+        .protection-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .protection-item i {
+            color: #DC143C;
+            font-size: 1.2em;
+        }
+
+        .protection-item .title {
+            color: #8B0000;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        /* Department Grid */
+        .department-container {
+            background: #FFF5EE;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .department-header {
+            background: linear-gradient(135deg, #DC143C, #8B0000);
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .department-header i {
+            font-size: 1em;
+        }
+
+        .department-header h3 {
+            font-size: 0.95em;
+            margin: 0;
+        }
+
+        .member-list {
+            display: grid;
+            gap: 8px;
+        }
+
+        .member-item {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .member-item:hover {
+            transform: translateX(5px);
+            border-left-color: #DC143C;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .member-item.ketua-seksi {
+            background: linear-gradient(135deg, #FFE4E1, #FFF5EE);
+            border-left: 3px solid #DC143C;
+        }
+
+        .member-photo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid #ddd;
+            flex-shrink: 0;
+        }
+
+        .member-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .member-info {
+            flex: 1;
+        }
+
+        .member-info h4 {
+            color: #333;
+            font-size: 0.85em;
+            margin: 0;
+        }
+
+        .member-info .role {
+            color: #DC143C;
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        /* Stats Section */
+        .stats-container {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            color: #DC143C;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.75em;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 400px;
+            width: 100%;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            padding: 15px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            padding: 12px 8px;
+            border-radius: 15px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            transform: translateY(-3px);
+            color: #8B0000;
+        }
+
+        .nav-btn i {
+            display: block;
+            font-size: 1.2em;
+            margin-bottom: 3px;
+        }
+
+        .nav-btn span {
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .app-container {
+                max-width: 100%;
+            }
+            
+            .header {
+                padding: 15px;
+            }
+            
+            .content-container {
+                padding: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1>Profil Pengurus</h1>
+            <p>Struktur Organisasi Perumahan</p>
+        </div>
+
+        <!-- Period Badge -->
+        <div class="period-badge">
+            <i class="fas fa-calendar-alt"></i> PERIODE 2025 - 2029
+        </div>
+
+        <!-- Content Container -->
+        <div class="content-container">
+            <!-- Protection Section -->
+            <div class="protection-section">
+                <h3 style="color: #8B0000; margin-bottom: 10px; text-align: center;">
+                    <i class="fas fa-shield-alt"></i> Pelindung
+                </h3>
+                <div class="protection-item">
+                    <i class="fas fa-landmark"></i>
+                    <div class="title">Wali Nagari Sijunjung</div>
+                </div>
+                <div class="protection-item">
+                    <i class="fas fa-home"></i>
+                    <div class="title">Kepala Jorong Ganting</div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">7</div>
+                        <div class="stat-label">Pengurus Inti</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">7</div>
+                        <div class="stat-label">Seksi/Bidang</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">30</div>
+                        <div class="stat-label">Total Pengurus</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Leaders -->
+            <div class="section-container">
+                <div class="section-header">
+                    <i class="fas fa-user-tie"></i>
+                    <h2>Pengurus Inti</h2>
+                </div>
+
+                <!-- Ketua -->
+                <div class="leader-card ketua">
+                    <div class="leader-profile">
+                        <div class="leader-photo">
+                            <img src="adhan.jpg" alt="Ketua">
+                        </div>
+                        <div class="leader-info">
+                            <div class="position">KETUA</div>
+                            <h3>Ramadhan Fitria</h3>
+                            <div class="education">S.Pd., S.H., M.Pd., M.M</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wakil Ketua I -->
+                <div class="leader-card">
+                    <div class="leader-profile">
+                        <div class="leader-photo">
+                            <img src="profil.jpg" alt="Wakil Ketua I">
+                        </div>
+                        <div class="leader-info">
+                            <div class="position">WAKIL KETUA I</div>
+                            <h3>Revrinaldy</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wakil Ketua II -->
+                <div class="leader-card">
+                    <div class="leader-profile">
+                        <div class="leader-photo">
+                            <img src="profil.jpg" alt="Wakil Ketua II">
+                        </div>
+                        <div class="leader-info">
+                            <div class="position">WAKIL KETUA II</div>
+                            <h3>Ismal Hadi</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sekretaris -->
+                <div class="leader-card">
+                    <div class="leader-profile">
+                        <div class="leader-photo">
+                            <img src="profil.jpg" alt="Sekretaris">
+                        </div>
+                        <div class="leader-info">
+                            <div class="position">SEKRETARIS</div>
+                            <h3>Heru Asman</h3>
+                            <div class="education">S.H.I</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bendahara -->
+                <div class="leader-card">
+                    <div class="leader-profile">
+                        <div class="leader-photo">
+                            <img src="profil.jpg" alt="Bendahara">
+                        </div>
+                        <div class="leader-info">
+                            <div class="position">BENDAHARA</div>
+                            <h3>Agustil</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Departments Section -->
+            <div class="section-container">
+                <div class="section-header">
+                    <i class="fas fa-sitemap"></i>
+                    <h2>Seksi & Bidang</h2>
+                </div>
+
+                <!-- Seksi Keamanan -->
+                <div class="department-container">
+                    <div class="department-header">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Seksi Keamanan</h3>
+                    </div>
+                    <div class="member-list">
+                        <div class="member-item ketua-seksi">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Rahmat Osra">
+                            </div>
+                            <div class="member-info">
+                                <h4>Rahmat Osra</h4>
+                                <div class="role">Ketua</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Safarudin">
+                            </div>
+                            <div class="member-info">
+                                <h4>Safarudin</h4>
+                                <div class="role">Anggota</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Frandani Syaputra">
+                            </div>
+                            <div class="member-info">
+                                <h4>Frandani Syaputra</h4>
+                                <div class="role">Anggota</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Hengki Firmansyah">
+                            </div>
+                            <div class="member-info">
+                                <h4>Hengki Firmansyah</h4>
+                                <div class="role">Anggota</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Genta Nova Pranata">
+                            </div>
+                            <div class="member-info">
+                                <h4>Genta Nova Pranata</h4>
+                                <div class="role">Anggota</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seksi Humas -->
+                <div class="department-container">
+                    <div class="department-header">
+                        <i class="fas fa-bullhorn"></i>
+                        <h3>Seksi Humas</h3>
+                    </div>
+                    <div class="member-list">
+                        <div class="member-item ketua-seksi">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Rahmad Arief">
+                            </div>
+                            <div class="member-info">
+                                <h4>Rahmad Arief</h4>
+                                <div class="role">Ketua</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Kurnia Hidayat">
+                            </div>
+                            <div class="member-info">
+                                <h4>Kurnia Hidayat</h4>
+                                <div class="role">Anggota</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seksi Kepemudaan & Olahraga -->
+                <div class="department-container">
+                    <div class="department-header">
+                        <i class="fas fa-running"></i>
+                        <h3>Seksi Kepemudaan & Olahraga</h3>
+                    </div>
+                    <div class="member-list">
+                        <div class="member-item ketua-seksi">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Han Aidi Akbar">
+                            </div>
+                            <div class="member-info">
+                                <h4>Han Aidi Akbar</h4>
+                                <div class="role">Ketua</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Fauzan Ikhsan Kamil">
+                            </div>
+                            <div class="member-info">
+                                <h4>Fauzan Ikhsan Kamil</h4>
+                                <div class="role">Anggota</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Yoikho Karazaqi">
+                            </div>
+                            <div class="member-info">
+                                <h4>Yoikho Karazaqi</h4>
+                                <div class="role">Anggota</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Agusman">
+                            </div>
+                            <div class="member-info">
+                                <h4>Agusman</h4>
+                                <div class="role">Anggota</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seksi Keagamaan -->
+                <div class="department-container">
+                    <div class="department-header">
+                        <i class="fas fa-mosque"></i>
+                        <h3>Seksi Keagamaan</h3>
+                    </div>
+                    <div class="member-list">
+                        <div class="member-item ketua-seksi">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Heru Asman">
+                            </div>
+                            <div class="member-info">
+                                <h4>Heru Asman</h4>
+                                <div class="role">Ketua </div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Andi Candra">
+                            </div>
+                            <div class="member-info">
+                                <h4>Andi Candra</h4>
+                                <div class="role">Anggota</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seksi K3 -->
+                <div class="department-container">
+                    <div class="department-header">
+                        <i class="fas fa-hard-hat"></i>
+                        <h3>Seksi K3 (Kebersihan, Keindahan, Ketertiban)</h3>
+                    </div>
+                    <div class="member-list">
+                        <div class="member-item ketua-seksi">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Dandi Erdiman Putra">
+                            </div>
+                            <div class="member-info">
+                                <h4>Dandi Erdiman Putra</h4>
+                                <div class="role">Ketua</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Krisna Matulesy">
+                            </div>
+                            <div class="member-info">
+                                <h4>Krisna Matulesy</h4>
+                                <div class="role">Anggota</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Deni">
+                            </div>
+                            <div class="member-info">
+                                <h4>Deni</h4>
+                                <div class="role">Anggota</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Vanggi Beltin">
+                            </div>
+                            <div class="member-info">
+                                <h4>Vanggi Beltin</h4>
+                                <div class="role">Anggota</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seksi Sosial -->
+                <div class="department-container">
+                    <div class="department-header">
+                        <i class="fas fa-hands-helping"></i>
+                        <h3>Seksi Sosial</h3>
+                    </div>
+                    <div class="member-list">
+                        <div class="member-item ketua-seksi">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Rizky Perwira">
+                            </div>
+                            <div class="member-info">
+                                <h4>Rizky Perwira</h4>
+                                <div class="role">Ketua</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Yudhedri Mites">
+                            </div>
+                            <div class="member-info">
+                                <h4>Yudhedri Mites</h4>
+                                <div class="role">Anggota</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Delpiko Putra">
+                            </div>
+                            <div class="member-info">
+                                <h4>Delpiko Putra</h4>
+                                <div class="role">Anggota</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Doni">
+                            </div>
+                            <div class="member-info">
+                                <h4>Doni</h4>
+                                <div class="role">Anggota</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seksi Dana -->
+                <div class="department-container">
+                    <div class="department-header">
+                        <i class="fas fa-donate"></i>
+                        <h3>Seksi Dana dan Usaha</h3>
+                    </div>
+                    <div class="member-list">
+                        <div class="member-item ketua-seksi">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Riki eka saputra">
+                            </div>
+                            <div class="member-info">
+                                <h4>Riki eka saputra</h4>
+                                <div class="role">Ketua</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Indra">
+                            </div>
+                            <div class="member-info">
+                                <h4>Indra</h4>
+                                <div class="role">Anggota</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-photo">
+                                <img src="profil.jpg" alt="Genta">
+                            </div>
+                            <div class="member-info">
+                                <h4>Genta</h4>
+                                <div class="role">Anggota</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-container">
+            <button class="nav-btn" onclick="window.location.href='index.html'">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </button>
+            <a href="https://wa.me/628226890039" class="nav-btn">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <button class="nav-btn" onclick="showSekretariat()">
+                <i class="fas fa-building"></i>
+                <span>Sekretariat</span>
+            </button>
+            <a href="lapor.html" class="nav-btn">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Lapor</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Show Sekretariat Info
+        function showSekretariat() {
+            const message = `Kantor Sekretariat:\nKomplek Griya Maxima Permai\nJorong Ganting, Nagari Sijunjung\nKecamatan Sijunjung\nKabupaten Sijunjung\n\nJam Operasional:\nBuka Setiap Hari\n08.00 - 21.00 WIB\n\n*Untuk keperluan mendadak silakan konfirmasi terlebih dahulu\n\nHotline WhatsApp: 0822-6890-039`;
+            alert(message);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Profil Pengurus loaded successfully');
+            
+            // Add animation to cards on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'slideIn 0.5s ease forwards';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all cards
+            document.querySelectorAll('.leader-card, .department-container').forEach(card => {
+                observer.observe(card);
+            });
+        });
+
+        // Animation keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    opacity: 0;
+                    transform: translateX(-20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

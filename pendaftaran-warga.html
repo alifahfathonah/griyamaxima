@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Warga Baru - PTSP Griya Maxima Permai</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #8B0000, #DC143C, #FF6B6B, #FFB6C1, #FFF5EE);
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .app-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-button {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .back-button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            border: 3px solid #FFD700;
+            overflow: hidden;
+            background: white;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header h1 {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: #f5f5f5;
+            padding: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background: #ccc;
+            color: white;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .step.active .step-number {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+        }
+
+        .step.completed .step-number {
+            background: #4CAF50;
+        }
+
+        .step-label {
+            font-size: 0.75em;
+            color: #666;
+        }
+
+        .step.active .step-label {
+            color: #8B0000;
+            font-weight: bold;
+        }
+
+        /* Form Container */
+        .form-container {
+            padding: 25px 20px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #8B0000;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #DC143C;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .required {
+            color: #DC143C;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #DC143C;
+            box-shadow: 0 0 0 3px rgba(220,20,60,0.1);
+        }
+
+        .form-input.valid {
+            border-color: #4CAF50;
+            background: linear-gradient(to right, #f0fff0, white);
+        }
+
+        .form-input.invalid {
+            border-color: #DC143C;
+            background: linear-gradient(to right, #fff0f0, white);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        /* Error Messages */
+        .error-message {
+            color: #DC143C;
+            font-size: 0.8em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* File Upload */
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8B0000;
+            z-index: 1;
+        }
+
+        .input-with-icon input {
+            padding-left: 40px;
+        }
+
+        .file-info {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #FFF5EE, #FFE4E1);
+            border-left: 4px solid #DC143C;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .info-box h3 {
+            color: #8B0000;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .info-box ul, .info-box ol {
+            margin-left: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .info-box ul li, .info-box ol li {
+            margin-bottom: 5px;
+        }
+
+        /* Checkbox & Radio */
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-item input[type="checkbox"],
+        .radio-item input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label,
+        .radio-item label {
+            cursor: pointer;
+            font-size: 0.9em;
+            color: #333;
+        }
+
+        /* Digital Signature */
+        .signature-container {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+            margin-bottom: 10px;
+        }
+
+        #signatureCanvas {
+            width: 100%;
+            height: 200px;
+            display: block;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .signature-tools {
+            background: #f5f5f5;
+            padding: 10px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-tool {
+            padding: 8px 15px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-tool:hover {
+            background: linear-gradient(135deg, #FFE4E1, #FFF5EE);
+            border-color: #DC143C;
+            color: #8B0000;
+        }
+
+        /* Success/Error Messages */
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .message.success {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .message.error {
+            background: #f44336;
+            color: white;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139,0,0,0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139,0,0,0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #696969, #808080);
+            color: white;
+            box-shadow: 0 4px 15px rgba(105,105,105,0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(105,105,105,0.4);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 600px;
+            width: 100%;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            padding: 15px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            padding: 12px 8px;
+            border-radius: 15px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+            font-size: 0.85em;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            transform: translateY(-3px);
+            color: #8B0000;
+        }
+
+        .nav-btn i {
+            display: block;
+            font-size: 1.2em;
+            margin-bottom: 3px;
+        }
+
+        .nav-btn span {
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .app-container {
+                max-width: 100%;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .back-button {
+                padding: 8px 12px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                Kembali
+            </a>
+            <div class="logo">
+                <img src="maxima.png" alt="Logo Griya Maxima Permai">
+            </div>
+            <h1>Pendaftaran Warga Baru</h1>
+            <p>Formulir Pendaftaran Resmi Warga Perumahan</p>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="progress-container">
+            <div class="progress-steps">
+                <div class="step active">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Data Pribadi</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Dokumen</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Verifikasi</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Container -->
+        <div class="form-container">
+            <!-- Messages -->
+            <div class="message success" id="successMessage">
+                <i class="fas fa-check-circle"></i> <span id="successText">Data berhasil disimpan!</span>
+            </div>
+            
+            <div class="message error" id="errorMessage">
+                <i class="fas fa-exclamation-triangle"></i> <span id="errorText">Terjadi kesalahan!</span>
+            </div>
+
+            <!-- Info Box -->
+            <div class="info-box">
+                <h3><i class="fas fa-info-circle"></i> Informasi Penting</h3>
+                <ul>
+                    <li>Pastikan semua data yang diisi adalah benar dan sesuai dengan dokumen resmi</li>
+                    <li>Dokumen yang diunggah harus jelas dan dapat dibaca</li>
+                    <li>ID Warga akan diproses dalam 1-3 hari kerja setelah verifikasi</li>
+                    <li>Anda akan dihubungi melalui WhatsApp untuk konfirmasi</li>
+                </ul>
+            </div>
+
+            <form id="registrationForm" novalidate>
+                <!-- Data Pribadi Section -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-user"></i>
+                        Data Pribadi
+                    </h2>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Nama Lengkap <span class="required">*</span>
+                        </label>
+                        <input type="text" name="nama_lengkap" class="form-input" placeholder="Masukkan nama lengkap sesuai KTP" required>
+                        <div class="error-message">Nama lengkap harus diisi</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            NIK (Nomor Induk Kependudukan) <span class="required">*</span>
+                        </label>
+                        <input type="text" name="nik" class="form-input" placeholder="16 digit NIK" maxlength="16" pattern="[0-9]{16}" required>
+                        <div class="error-message">NIK harus 16 digit angka</div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                Tempat Lahir <span class="required">*</span>
+                            </label>
+                            <input type="text" name="tempat_lahir" class="form-input" placeholder="Kota/Kabupaten" required>
+                            <div class="error-message">Tempat lahir harus diisi</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                Tanggal Lahir <span class="required">*</span>
+                            </label>
+                            <input type="date" name="tanggal_lahir" class="form-input" required>
+                            <div class="error-message">Tanggal lahir harus diisi</div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                Jenis Kelamin <span class="required">*</span>
+                            </label>
+                            <select name="jenis_kelamin" class="form-select" required>
+                                <option value="">Pilih...</option>
+                                <option value="L">Laki-laki</option>
+                                <option value="P">Perempuan</option>
+                            </select>
+                            <div class="error-message">Jenis kelamin harus dipilih</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                Status Perkawinan <span class="required">*</span>
+                            </label>
+                            <select name="status_perkawinan" class="form-select" required>
+                                <option value="">Pilih...</option>
+                                <option value="belum">Belum Menikah</option>
+                                <option value="menikah">Menikah</option>
+                                <option value="cerai">Cerai</option>
+                                <option value="duda">Duda</option>
+                                <option value="janda">Janda</option>
+                            </select>
+                            <div class="error-message">Status perkawinan harus dipilih</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Pekerjaan <span class="required">*</span>
+                        </label>
+                        <input type="text" name="pekerjaan" class="form-input" placeholder="Contoh: PNS, Wiraswasta, Karyawan Swasta" required>
+                        <div class="error-message">Pekerjaan harus diisi</div>
+                    </div>
+                </div>
+
+                <!-- Kontak Section -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-phone-alt"></i>
+                        Informasi Kontak
+                    </h2>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Nomor WhatsApp <span class="required">*</span>
+                        </label>
+                        <input type="tel" name="no_whatsapp" class="form-input" placeholder="Contoh: 08123456789" required>
+                        <div class="error-message">Nomor WhatsApp harus diisi</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Email
+                        </label>
+                        <input type="email" name="email" class="form-input" placeholder="alamat@email.com">
+                        <div class="error-message">Format email tidak valid</div>
+                    </div>
+                </div>
+
+                <!-- Alamat Section -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-home"></i>
+                        Alamat Rumah di Perumahan
+                    </h2>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                Blok <span class="required">*</span>
+                            </label>
+                            <input type="text" name="blok" class="form-input" placeholder="Contoh: A" required>
+                            <div class="error-message">Blok harus diisi</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                Nomor Rumah <span class="required">*</span>
+                            </label>
+                            <input type="text" name="nomor_rumah" class="form-input" placeholder="Contoh: 12" required>
+                            <div class="error-message">Nomor rumah harus diisi</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Status Kepemilikan <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="milik" name="status_kepemilikan" value="milik" required>
+                                <label for="milik">Milik Sendiri</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="sewa" name="status_kepemilikan" value="sewa" required>
+                                <label for="sewa">Sewa/Kontrak</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="lainnya" name="status_kepemilikan" value="lainnya" required>
+                                <label for="lainnya">Lainnya</label>
+                            </div>
+                        </div>
+                        <div class="error-message">Status kepemilikan harus dipilih</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Jumlah Anggota Keluarga <span class="required">*</span>
+                        </label>
+                        <input type="number" name="jumlah_keluarga" class="form-input" min="1" placeholder="Termasuk kepala keluarga" required>
+                        <div class="error-message">Jumlah anggota keluarga harus diisi</div>
+                    </div>
+                </div>
+
+                <!-- Upload Dokumen Section -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-file-upload"></i>
+                        Upload Dokumen
+                    </h2>
+
+                    <div class="info-box" style="margin-bottom: 20px;">
+                        <h3><i class="fas fa-cloud"></i> Panduan Upload Dokumen</h3>
+                        <ol>
+                            <li>Upload dokumen Anda ke Google Drive</li>
+                            <li>Klik kanan pada file → Dapatkan link</li>
+                            <li>Ubah pengaturan ke "Siapa saja yang memiliki link"</li>
+                            <li>Salin link dan tempel di kolom yang tersedia</li>
+                        </ol>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Link Google Drive - Foto KTP <span class="required">*</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-link input-icon"></i>
+                            <input type="url" name="link_ktp" class="form-input" 
+                                   placeholder="https://drive.google.com/..." 
+                                   required>
+                        </div>
+                        <div class="error-message">Link Google Drive KTP harus diisi dan valid</div>
+                        <div class="file-info">
+                            <i class="fas fa-info-circle"></i> Format: JPG, PNG, PDF (Max. 2MB)
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Link Google Drive - Foto Kartu Keluarga <span class="required">*</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-link input-icon"></i>
+                            <input type="url" name="link_kk" class="form-input" 
+                                   placeholder="https://drive.google.com/..." 
+                                   required>
+                        </div>
+                        <div class="error-message">Link Google Drive Kartu Keluarga harus diisi dan valid</div>
+                        <div class="file-info">
+                            <i class="fas fa-info-circle"></i> Format: JPG, PNG, PDF (Max. 2MB)
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Link Google Drive - Dokumen Kepemilikan/Sewa Rumah <span class="required">*</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-link input-icon"></i>
+                            <input type="url" name="link_kepemilikan" class="form-input" 
+                                   placeholder="https://drive.google.com/..." 
+                                   required>
+                        </div>
+                        <div class="error-message">Link Google Drive dokumen kepemilikan harus diisi dan valid</div>
+                        <div class="file-info">
+                            <i class="fas fa-info-circle"></i> Upload sertifikat, akta jual beli, atau perjanjian sewa
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Link Google Drive - Pas Foto untuk ID Warga <span class="required">*</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-link input-icon"></i>
+                            <input type="url" name="link_foto" class="form-input" 
+                                   placeholder="https://drive.google.com/..." 
+                                   required>
+                        </div>
+                        <div class="error-message">Link Google Drive pas foto harus diisi dan valid</div>
+                        <div class="file-info">
+                            <i class="fas fa-info-circle"></i> Foto formal 3x4, wajah terlihat jelas (background merah/biru)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pernyataan Section -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-check-square"></i>
+                        Pernyataan
+                    </h2>
+
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="agree1" name="pernyataan[]" value="data_benar" required>
+                                <label for="agree1">
+                                    Saya menyatakan bahwa data yang saya isi adalah benar dan dapat dipertanggungjawabkan
+                                </label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="agree2" name="pernyataan[]" value="mengikuti_aturan" required>
+                                <label for="agree2">
+                                    Saya bersedia mengikuti peraturan yang berlaku di lingkungan Griya Maxima Permai
+                                </label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="agree3" name="pernyataan[]" value="setuju_penggunaan_data" required>
+                                <label for="agree3">
+                                    Saya setuju data saya digunakan untuk keperluan administrasi perumahan
+                                </label>
+                            </div>
+                        </div>
+                        <div class="error-message">Semua pernyataan harus disetujui</div>
+                    </div>
+                </div>
+
+                <!-- Digital Signature Section -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-signature"></i>
+                        Tanda Tangan Digital
+                    </h2>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Tanda Tangan Elektronik <span class="required">*</span>
+                        </label>
+                        <div class="signature-container">
+                            <canvas id="signatureCanvas"></canvas>
+                            <div class="signature-tools">
+                                <button type="button" class="btn-tool" onclick="clearSignature()">
+                                    <i class="fas fa-eraser"></i> Hapus
+                                </button>
+                                <button type="button" class="btn-tool" onclick="undoSignature()">
+                                    <i class="fas fa-undo"></i> Undo
+                                </button>
+                            </div>
+                        </div>
+                        <div class="error-message">Tanda tangan harus dibuat</div>
+                        <div class="file-info">
+                            <i class="fas fa-info-circle"></i> Gunakan mouse atau sentuhan untuk membuat tanda tangan
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                Nama Terang <span class="required">*</span>
+                            </label>
+                            <input type="text" name="nama_terang" class="form-input" placeholder="Nama sesuai KTP" required>
+                            <div class="error-message">Nama terang harus diisi</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                Tanggal <span class="required">*</span>
+                            </label>
+                            <input type="date" name="tanggal_ttd" class="form-input" id="signatureDate" required>
+                            <div class="error-message">Tanggal tanda tangan harus diisi</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database Integration Notice -->
+                <div class="info-box" style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-left-color: #4CAF50;">
+                    <h3><i class="fas fa-database"></i> Sistem Database Terintegrasi</h3>
+                    <p style="color: #2E7D32; font-size: 0.9em;">
+                        Data formulir ini akan otomatis tersimpan ke database MySQL 
+                        untuk memudahkan pengelolaan dan monitoring pendaftaran warga secara real-time.
+                    </p>
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="window.location.href='index.html'">
+                        <i class="fas fa-times"></i>
+                        Batal
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i>
+                        Kirim Pendaftaran
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-btn">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="https://wa.me/628226890039" class="nav-btn">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <button class="nav-btn" onclick="showSekretariat()">
+                <i class="fas fa-building"></i>
+                <span>Sekretariat</span>
+            </button>
+            <a href="lapor.html" class="nav-btn">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Lapor</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let signaturePaths = [];
+        let currentPath = [];
+        let isDrawing = false;
+        const canvas = document.getElementById('signatureCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeForm();
+            setupSignatureCanvas();
+            setupValidation();
+        });
+
+        // Form Initialization
+        function initializeForm() {
+            // Set today's date for signature
+            document.getElementById('signatureDate').valueAsDate = new Date();
+            
+            // Setup real-time validation
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('blur', validateField);
+                input.addEventListener('input', clearFieldError);
+            });
+
+            // Setup form submission
+            document.getElementById('registrationForm').addEventListener('submit', handleFormSubmission);
+        }
+
+        // Signature Canvas Setup
+        function setupSignatureCanvas() {
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            // Mouse events
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+
+            // Touch events
+            canvas.addEventListener('touchstart', handleTouch);
+            canvas.addEventListener('touchmove', handleTouch);
+            canvas.addEventListener('touchend', stopDrawing);
+        }
+
+        function resizeCanvas() {
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = 200;
+            redrawCanvas();
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            currentPath = [];
+            const point = getPoint(e);
+            currentPath.push(point);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const point = getPoint(e);
+            currentPath.push(point);
+            
+            ctx.beginPath();
+            ctx.moveTo(currentPath[currentPath.length - 2]?.x || point.x, 
+                      currentPath[currentPath.length - 2]?.y || point.y);
+            ctx.lineTo(point.x, point.y);
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+        }
+
+        function stopDrawing() {
+            if (isDrawing && currentPath.length > 0) {
+                signaturePaths.push([...currentPath]);
+                clearFieldError(document.querySelector('#signatureCanvas'));
+            }
+            isDrawing = false;
+        }
+
+        function handleTouch(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent(e.type.replace('touch', 'mouse'), {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            canvas.dispatchEvent(mouseEvent);
+        }
+
+        function getPoint(e) {
+            const rect = canvas.getBoundingClientRect();
+            const x = (e.clientX || e.touches?.[0]?.clientX) - rect.left;
+            const y = (e.clientY || e.touches?.[0]?.clientY) - rect.top;
+            return { x, y };
+        }
+
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            signaturePaths = [];
+            currentPath = [];
+        }
+
+        function undoSignature() {
+            signaturePaths.pop();
+            redrawCanvas();
+        }
+
+        function redrawCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            signaturePaths.forEach(path => {
+                ctx.beginPath();
+                path.forEach((point, index) => {
+                    if (index === 0) {
+                        ctx.moveTo(point.x, point.y);
+                    } else {
+                        ctx.lineTo(point.x, point.y);
+                    }
+                });
+                ctx.strokeStyle = '#000';
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+            });
+        }
+
+        // Validation Functions
+        function setupValidation() {
+            // NIK input restriction
+            document.querySelector('input[name="nik"]').addEventListener('input', function(e) {
+                this.value = this.value.replace(/\D/g, '').substring(0, 16);
+            });
+
+            // Phone number formatting
+            document.querySelector('input[name="no_whatsapp"]').addEventListener('input', function(e) {
+                this.value = this.value.replace(/\D/g, '');
+            });
+
+            // Google Drive link validation
+            document.querySelectorAll('input[name^="link_"]').forEach(input => {
+                input.addEventListener('input', validateDriveLink);
+                input.addEventListener('paste', function(e) {
+                    setTimeout(() => validateDriveLink.call(this, e), 100);
+                });
+            });
+        }
+
+        function validateField(e) {
+            const field = e.target;
+            const value = field.value.trim();
+            let isValid = true;
+
+            // Clear previous validation
+            clearFieldError(field);
+
+            // Required field validation
+            if (field.hasAttribute('required') && !value) {
+                showFieldError(field, 'Field ini harus diisi');
+                isValid = false;
+            }
+
+            // Specific validations
+            switch (field.name) {
+                case 'nik':
+                    if (value && !/^\d{16}$/.test(value)) {
+                        showFieldError(field, 'NIK harus 16 digit angka');
+                        isValid = false;
+                    }
+                    break;
+                    
+                case 'email':
+                    if (value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                        showFieldError(field, 'Format email tidak valid');
+                        isValid = false;
+                    }
+                    break;
+
+                case 'no_whatsapp':
+                    if (value && !/^0\d{8,12}$/.test(value)) {
+                        showFieldError(field, 'Format nomor WhatsApp tidak valid');
+                        isValid = false;
+                    }
+                    break;
+
+                case 'jumlah_keluarga':
+                    if (value && parseInt(value) < 1) {
+                        showFieldError(field, 'Jumlah anggota keluarga minimal 1');
+                        isValid = false;
+                    }
+                    break;
+            }
+
+            // Google Drive link validation
+            if (field.name.startsWith('link_') && value) {
+                if (!validateGoogleDriveUrl(value)) {
+                    showFieldError(field, 'Link Google Drive tidak valid');
+                    isValid = false;
+                }
+            }
+
+            return isValid;
+        }
+
+        function validateDriveLink(e) {
+            const field = e.target;
+            const value = field.value.trim();
+
+            if (value) {
+                if (validateGoogleDriveUrl(value)) {
+                    field.classList.add('valid');
+                    field.classList.remove('invalid');
+                    clearFieldError(field);
+                } else {
+                    field.classList.add('invalid');
+                    field.classList.remove('valid');
+                    showFieldError(field, 'Link Google Drive tidak valid');
+                }
+            } else {
+                field.classList.remove('valid', 'invalid');
+            }
+        }
+
+        function validateGoogleDriveUrl(url) {
+            const drivePattern = /^https:\/\/drive\.google\.com\/.*/;
+            return drivePattern.test(url);
+        }
+
+        function showFieldError(field, message) {
+            const errorElement = field.parentNode.querySelector('.error-message');
+            if (errorElement) {
+                errorElement.textContent = message;
+                errorElement.classList.add('show');
+            }
+            field.classList.add('invalid');
+        }
+
+        function clearFieldError(field) {
+            const errorElement = field.parentNode.querySelector('.error-message');
+            if (errorElement) {
+                errorElement.classList.remove('show');
+            }
+            field.classList.remove('invalid');
+        }
+
+        function validateForm() {
+            const form = document.getElementById('registrationForm');
+            let isValid = true;
+
+            // Validate all required fields
+            const requiredFields = form.querySelectorAll('[required]');
+            requiredFields.forEach(field => {
+                if (field.type === 'radio') {
+                    const radioGroup = form.querySelectorAll(`input[name="${field.name}"]`);
+                    const isChecked = Array.from(radioGroup).some(radio => radio.checked);
+                    if (!isChecked) {
+                        showFieldError(field, 'Field ini harus dipilih');
+                        isValid = false;
+                    }
+                } else if (field.type === 'checkbox') {
+                    const checkboxGroup = form.querySelectorAll(`input[name="${field.name}"]`);
+                    const checkedCount = Array.from(checkboxGroup).filter(cb => cb.checked).length;
+                    if (checkedCount === 0) {
+                        showFieldError(field, 'Minimal satu harus dipilih');
+                        isValid = false;
+                    }
+                } else {
+                    const fieldValid = validateField({ target: field });
+                    if (!fieldValid) isValid = false;
+                }
+            });
+
+            // Validate signature
+            if (signaturePaths.length === 0) {
+                showMessage('Mohon bubuhkan tanda tangan digital Anda', 'error');
+                canvas.style.borderColor = '#DC143C';
+                isValid = false;
+            }
+
+            // Validate checkboxes
+            const checkboxes = form.querySelectorAll('input[name="pernyataan[]"]');
+            const checkedBoxes = Array.from(checkboxes).filter(cb => cb.checked);
+            if (checkedBoxes.length !== checkboxes.length) {
+                showMessage('Semua pernyataan harus disetujui', 'error');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // Form Submission
+        async function handleFormSubmission(e) {
+            e.preventDefault();
+
+            // Validate form
+            if (!validateForm()) {
+                showMessage('Mohon periksa kembali data yang diisi', 'error');
+                return;
+            }
+
+            // Show loading state
+            const submitBtn = document.getElementById('submitBtn');
+            const originalContent = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<div class="spinner"></div> Mengirim...';
+            submitBtn.disabled = true;
+
+            try {
+                // Prepare form data
+                const formData = new FormData(e.target);
+                
+                // Add signature data
+                const signatureData = canvas.toDataURL('image/png');
+                formData.append('signature', signatureData);
+
+                // Add checkbox values properly
+                const checkboxes = document.querySelectorAll('input[name="pernyataan[]"]:checked');
+                const pernyataanValues = Array.from(checkboxes).map(cb => cb.value);
+                formData.delete('pernyataan[]');
+                formData.append('pernyataan', pernyataanValues.join(','));
+
+                // Submit to server
+                const response = await fetch('submit_form.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showMessage(`Pendaftaran berhasil! ID: ${result.id || 'Generated'}`, 'success');
+                    
+                    // Reset form
+                    e.target.reset();
+                    clearSignature();
+                    
+                    // Scroll to top
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    
+                    // Redirect after delay
+                    setTimeout(() => {
+                        if (confirm('Pendaftaran berhasil! Kembali ke halaman utama?')) {
+                            window.location.href = 'index.html';
+                        }
+                    }, 3000);
+                } else {
+                    showMessage(result.message || 'Terjadi kesalahan saat menyimpan data', 'error');
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('Terjadi kesalahan jaringan. Silakan coba lagi.', 'error');
+            } finally {
+                // Reset button
+                submitBtn.innerHTML = originalContent;
+                submitBtn.disabled = false;
+            }
+        }
+
+        // Utility Functions
+        function showMessage(message, type = 'success') {
+            const messageElement = document.getElementById(type === 'success' ? 'successMessage' : 'errorMessage');
+            const textElement = document.getElementById(type === 'success' ? 'successText' : 'errorText');
+            
+            // Hide other messages
+            document.querySelectorAll('.message').forEach(msg => msg.classList.remove('show'));
+            
+            // Show current message
+            textElement.textContent = message;
+            messageElement.classList.add('show');
+
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                messageElement.classList.remove('show');
+            }, 5000);
+        }
+
+        function showSekretariat() {
+            const message = `Kantor Sekretariat:\nKomplek Griya Maxima Permai\nJorong Ganting, Nagari Sijunjung\nKecamatan Sijunjung\nKabupaten Sijunjung\n\nJam Operasional:\nBuka Setiap Hari\n08.00 - 21.00 WIB\n\n*Untuk keperluan mendadak silakan konfirmasi terlebih dahulu\n\nHotline WhatsApp: 0822-6890-039`;
+            alert(message);
+        }
+
+        // Debugging helper (remove in production)
+        function debugFormData(formData) {
+            console.log('=== FORM DATA DEBUG ===');
+            for (let [key, value] of formData.entries()) {
+                console.log(`${key}: ${value}`);
+            }
+        }
+    </script>
+</body>
+</html>
